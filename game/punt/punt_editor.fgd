@@ -1,0 +1,28 @@
+@include "punt.fgd"
+
+@PointClass base(Targetname) iconsprite("editor/logic_relay") = logic_terminator : "Remove the named entity on request."
+[
+	TargetEntityName(target_destination) : "Target entity"
+	input TerminateTargetEntity(void) : "Remove the target from this level."
+]
+
+@PointClass base(Targetname) iconsprite("editor/info_target") = env_movie_rt : "Play local Bink or MPEG video on materials using the MovieRT proxy."
+[
+	moviename(string) : "Movie in media directory" : "puntbg.bik"
+	loop(boolean) : "Repeat" : 0
+	sound(boolean) : "Play sound" : 0
+	StartPaused(boolean) : "Start paused" : 0
+	input Play(void) : "Play or resume."
+	input Pause(void) : "Pause on the current frame."
+	input Restart(void) : "Return to the first frame and play."
+]
+
+@PointClass base(Targetname, Parentname, Angles) studio("models/props_cow/moooooooo.mdl") = prop_cow : "PUNT cow"
+[
+	input Explode(void) : "Play a particle effect and remove."
+]
+
+@PointClass base(Targetname, Parentname, Angles) studio("models/props_office/gel_fump_trophy.mdl") = prop_fump : "PUNT trophy"
+[
+	input Explode(void) : "Play a particle effect and remove."
+]
