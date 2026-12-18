@@ -1,0 +1,17 @@
+VertexLitGeneric
+{
+	$basetexture "models/weapons/arms_daniel/arms_daniel_diffuse"
+	$bumpmap "models/weapons/arms_daniel/arms_daniel_normal"
+
+	$lightwarptexture "models/weapons/arms_daniel/arms_lightwarp"
+
+	$phong 1
+	$phongexponenttexture "models/weapons/arms_daniel/arms_daniel_exponent"
+	$phongfresnelranges "[0.11 0.38 2]"
+	$phongtint "[1 0.94 0.77]"
+	$phongboost 2.3
+
+	"$detail"	"models/characters/punt_char_detail_skin"
+	"$detailscale"		26
+	"$detailblendfactor"	1
+}

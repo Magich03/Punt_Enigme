@@ -1,0 +1,15 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models\weapons\puntgun\disabled\puntgun_disabled"
+
+
+	$envmap "env_cubemap"
+	$normalmapalphaenvmapmask 1
+	$envmaptint "[0.02 0.02 0.02]"
+	$envmapcontrast 0.68
+	$fresnelreflection 0.9
+	$envmaplightscale 0.1
+	$envmapanisotropy 1
+	$envmapanisotropyscale 0.2
+
+}

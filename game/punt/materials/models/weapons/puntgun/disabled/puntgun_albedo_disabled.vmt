@@ -1,0 +1,29 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/weapons/puntgun/disabled/puntgun_albedo_disabled"
+	"$bumpmap" "models/weapons/puntgun/disabled/puntgun_normal_disabled"
+
+
+	$detail "models/weapons/puntgun/disabled/puntgun_ao_disabled"
+	$detailscale 1
+	$detailblendfactor 0.8
+
+	$envmap "env_cubemap"
+	$normalmapalphaenvmapmask 1
+	$envmaptint "[0.02 0.02 0.02]"
+	$envmapcontrast 0.68
+	$fresnelreflection 0.9
+	$envmaplightscale 0.1
+	$envmapanisotropy 1
+	$envmapanisotropyscale 0.2
+
+	$selfillum 1
+    	$selfillummask "models/weapons/puntgun/disabled/puntgun_selfilum_disabled"
+	
+	$phong 1
+	$phongexponenttexture "models/weapons/puntgun/disabled/puntgun_gloss_disabled"
+	"$phongboost"	"1"	
+	$phongfresnelranges	"[5 1 2]"
+
+	$model 1
+}

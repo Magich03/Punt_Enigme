@@ -1,0 +1,12 @@
+VertexLitGeneric
+{
+	$basetexture "models/weapons/puntgun/disabled/puntgun_albedo_disabled"
+	$bumpmap "models/weapons/puntgun/disabled/puntgun_normal_disabled"
+	$surfaceprop Metal
+
+	$detail "models/weapons/puntgun/disabled/puntgun_ao_disabled"
+	$detailscale 1
+	$detailblendfactor 0.8
+
+	$model 1
+}
