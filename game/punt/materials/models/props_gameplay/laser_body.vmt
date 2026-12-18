@@ -1,0 +1,17 @@
+"VertexlitGeneric"
+{
+	"$basetexture"	"models/props_gameplay/laser_body"
+	"$bumpmap"	"dev/flat_normal"
+
+	"$envmap"	"env_cubemap"
+	"$envmaptint"	"[ .25 .25 .25]"
+	$basealphaenvmapmask 1
+
+	"$phong"		"1"
+	"$phongexponent"	"5"
+	"$phongboost"	"1"
+	"$phongfresnelranges"	"[0 0.5 1]"
+	"$selfillum"	"1"
+	"$selfillumtint"	"[.5 .5 .5]"
+	"$softwareskin"	"1"
+}

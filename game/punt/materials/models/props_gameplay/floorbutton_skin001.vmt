@@ -1,0 +1,5 @@
+"vertexlitgeneric"
+{
+	"$basetexture" "models/props_gameplay/floorbutton_skin001"
+	"$selfillummask" "models/props_gameplay/floorbutton_selfilum"
+}
