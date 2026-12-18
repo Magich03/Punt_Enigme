@@ -1,0 +1,20 @@
+UnlitGeneric
+{
+	$basetexture "skybox/05_skydome_clouds"
+	$surfaceprop Default
+
+	$alpha 0.8
+	$translucent 1
+
+	$nofog 1
+	
+	Proxies
+	{
+		TextureScroll
+		{
+			texturescrollvar "$basetexturetransform"
+			texturescrollRate 0.0035
+			texturescrollangle 180
+		}
+	}
+}
