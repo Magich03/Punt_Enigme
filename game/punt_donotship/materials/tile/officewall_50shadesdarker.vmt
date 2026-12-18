@@ -1,0 +1,8 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "tile/officewall_50shadesdarker"
+	"$surfaceprop" "plastic"
+	"%keywords" "punt observation bts"
+	"$bumpmap" "tile/officewall_nrml"
+	"$ssbump" "1"
+}

@@ -1,0 +1,22 @@
+Refract
+{
+
+$surfaceprop upholstery
+$envmap env_cubemap
+$envmapcontrast ".75"
+$envmaptint "[ .15 .15 .15 ]"
+$ssbump 1
+
+	"$refractamount" "0.05"
+ 	"$bluramount" "1"
+	"$REFRACTTINT" "[1 1 1]"
+	"$scale" "[1 1]"
+	"$dudvmap" "plastic\plastic_ceda_00-ssbump_noalpha"
+	"$normalmap" "plastic\plastic_ceda_00-ssbump_noalpha"
+	"$refractoverlay" "plastic/plastic_ceda_00_overlay"
+	"$refractoverlaytint" "[0.3 0.3 0.3]"
+	"$refracttinttexture" "plastic/plastic_ceda_00_noalpha"
+
+	"$chromaticaberration" "1"
+	"$chromaticaberrationoffset" "[1.05 1 0.95]"
+}

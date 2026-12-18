@@ -1,0 +1,7 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "Metal/metalwall_light_diffuse"
+	"$surfaceprop" "metal"
+	"%keywords" "REMOVEME"
+	"$color" "[ 0.18 0.18 0.18]"
+}

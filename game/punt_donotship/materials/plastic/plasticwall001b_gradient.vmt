@@ -1,0 +1,10 @@
+LightmappedGeneric
+{
+	$basetexture "plastic/plasticwall001b_gradient"
+
+	$envmap "env_cubemap"
+	$envmaptint "[0.03 0.03 0.03]"
+	$envmapcontrast 0.5
+
+	$selfillum 1
+}
