@@ -1,0 +1,495 @@
+//
+//
+//	DEVELOPER TEST LINES AT TOP
+//
+//
+
+"LobbyLadyVO.Test"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_70dB"
+	"wave"		"vo/lobbylady/test.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+//
+//
+//	INTRODUCTION LOBBY
+//
+//
+
+"LobbyLadyVO.SP_00_pt01_Line1"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_70dB"
+	"wave"		"vo/punt_sp_00/intro_pt1_molly_1.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"LobbyLadyVO.SP_00_pt02_Line2"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_70dB"
+	"wave"		"vo/punt_sp_00/intro_pt2_molly_2.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"LobbyLadyVO.SP_00_pt03_Line3"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_70dB"
+	"wave"		"vo/punt_sp_00/intro_pt3_molly_3.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"LobbyLadyVO.SP_00_pt04_Line4"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_70dB"
+	"wave"		"vo/punt_sp_00/intro_pt4_molly_4.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"LobbyLadyVO.SP_00_pt05_Line5"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_70dB"
+	"wave"		"vo/punt_sp_00/intro_pt5_molly_5.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"LobbyLadyVO.SP_00_pt06_Line6"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_70dB"
+	"wave"		"vo/punt_sp_00/intro_pt6_molly_6.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"LobbyLadyVO.SP_00_pt07_Line7"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_70dB"
+	"wave"		"vo/punt_sp_00/intro_pt7_molly_7.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"LobbyLadyVO.SP_00_pt09_Line8"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_70dB"
+	"wave"		"vo/punt_sp_00/intro_pt9_molly_8.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"LobbyLadyVO.SP_00_pt11_Line9"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_70dB"
+	"wave"		"vo/punt_sp_00/intro_pt11_molly_9.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"LobbyLadyVO.SP_00_pt14_Line10"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt14_molly_10.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"LobbyLadyVO.SP_00_pt16_Line11"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt16_molly_11.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"LobbyLadyVO.SP_00_pt17_Line12_1"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt17_molly_12_1.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"LobbyLadyVO.SP_00_pt17_Line12_2"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt17_molly_12_2.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"LobbyLadyVO.SP_00_pt18_Line13"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt18_molly_13.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"LobbyLadyVO.SP_00_pt20_Line14"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt20_molly_14.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"LobbyLadyVO.SP_00_pt21_Line15"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt21_molly_15.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"LobbyLadyVO.SP_00_pt22_Line16"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt22_molly_16.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"LobbyLadyVO.SP_00_pt24_Line17"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt24_molly_17.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"LobbyLadyVO.SP_00_pt26_Line18"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt26_molly_18.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"LobbyLadyVO.SP_00_pt28_Line19"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt28_molly_19.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"LobbyLadyVO.SP_00_pt29_Line20"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt29_molly_20.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+//------------------------------------------------------------------------//
+//------------------------------------------------------------------------//
+//					OTHER SCENES
+//------------------------------------------------------------------------//
+//------------------------------------------------------------------------//
+
+
+"LobbyLadyVO.Finale_pt01"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/punt_sp_finale/finale_molly_pt1.wav" 
+}
+
+"LobbyLadyVO.Finale_pt02"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/punt_sp_finale/finale_molly_pt2.wav"
+}
+
+"LobbyLadyVO.Finale_pt03"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/punt_sp_finale/finale_molly_pt3.wav"
+}
+
+"LobbyLadyVO.Finale_pt04"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/punt_sp_finale/finale_molly_pt4.wav" 
+}
+
+"LobbyLadyVO.Finale_pt05"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/punt_sp_finale/finale_molly_pt5.wav"
+}
+
+"LobbyLadyVO.Finale_pt06"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/punt_sp_finale/finale_molly_pt6.wav"
+}
+
+"LobbyLadyVO.Finale_pt07"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/punt_sp_finale/finale_molly_pt7.wav" 
+}
+
+"LobbyLadyVO.Finale_pt08"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/punt_sp_finale/finale_molly_pt8.wav" 
+}
+
+"LobbyLadyVO.Finale_pt09"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/punt_sp_finale/finale_molly_pt9.wav"
+}
+
+"LobbyLadyVO.Finale_pt10"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/punt_sp_finale/finale_molly_pt10.wav"
+}
+
+"LobbyLadyVO.Finale_pt11"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/punt_sp_finale/finale_molly_pt11.wav"
+}
+
+"LobbyLadyVO.Finale_pt12"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/punt_sp_finale/finale_molly_pt12.wav" 
+}
+
+"LobbyLadyVO.Finale_pt13"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/punt_sp_finale/finale_molly_pt13.wav"
+}
+
+"LobbyLadyVO.Finale_pt14"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/punt_sp_finale/finale_molly_pt14.wav"
+}
+
+"LobbyLadyVO.Finale_pt15"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/punt_sp_finale/finale_molly_pt15.wav"
+}
+
+"LobbyLadyVO.Finale_pt16"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/punt_sp_finale/finale_molly_pt16.wav" 
+}
+
+"LobbyLadyVO.Finale_Final_00"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/punt_sp_finale/molly_gettoctrlroom.wav"
+}
+
+"LobbyLadyVO.Finale_Final_01"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/punt_sp_finale/molly_hitshutdown.wav"
+}

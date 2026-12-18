@@ -1,0 +1,36 @@
+//***************
+// Lobby Music
+//***************
+
+"PUNT.sp_00_01_Entrance"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+	
+	"soundlevel"	"SNDLVL_NONE"
+	
+	"wave"			"#music/punt_sp_00_1_Entrance.wav"
+}
+
+"PUNT.sp_01_02_Anticipation"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+	
+	"soundlevel"	"SNDLVL_NONE"
+	
+	"wave"		"#music/punt_sp_01_2_Anticipation.wav"
+}
+
+"PUNT.sp_02_03_HIDD"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+	
+	"soundlevel"	"SNDLVL_NONE"
+	
+	"wave"		"#music/punt_sp_02_3_Hope_in_the_Dark.wav"
+}

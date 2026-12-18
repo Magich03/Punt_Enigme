@@ -1,0 +1,6 @@
+weapon_manifest
+{
+	"file"		"scripts/weapon_echo.txt"
+	"file"		"scripts/weapon_cubemap.txt"
+	"file"		"scripts/weapon_gunless_wounded.txt"
+}

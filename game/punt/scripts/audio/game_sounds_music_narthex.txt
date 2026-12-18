@@ -1,0 +1,65 @@
+"PUNT.Narthex.Phase_0^1"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+
+	"soundlevel"		"SNDLVL_NONE"
+
+	"wave"			"music/worm_p0_1.wav"
+}
+
+"PUNT.Narthex.Phase_1"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+
+	"soundlevel"		"SNDLVL_NONE"
+
+	"wave"			"music/worm_p1.wav"
+}
+
+"PUNT.Narthex.Phase_1^2"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+
+	"soundlevel"		"SNDLVL_NONE"
+
+	"wave"			"music/worm_p1_2.wav"
+}
+
+"PUNT.Narthex.Phase_2"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+
+	"soundlevel"		"SNDLVL_NONE"
+
+	"wave"			"music/worm_p2.wav"
+}
+
+"PUNT.Narthex.Phase_2^3"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+
+	"soundlevel"		"SNDLVL_NONE"
+
+	"wave"			"music/worm_p2_3.wav"
+}
+
+"PUNT.Narthex.Phase_3"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+
+	"soundlevel"		"SNDLVL_NONE"
+
+	"wave"			"music/worm_p3.wav"
+}

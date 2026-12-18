@@ -1,0 +1,60 @@
+// Choreo version 1
+event loop "loop"
+{
+  time 16.733334 -1.000000
+  param "0.100000"
+  loopcount "-1"
+}
+actor "molly"
+{
+  channel "animations"
+  {
+    event sequence "lobbylady_scripted_intro_type_loop"
+    {
+      time 0.050000 16.883333
+      param "lobbylady_scripted_intro_type_loop"
+    }
+  }
+  channel "lookat"
+  {
+  }
+  channel "flex_face_up"
+  {
+  }
+  channel "flex_face_down"
+  {
+  }
+}
+
+actor "chair_actor"
+{
+  channel "animations"
+  {
+    event sequence "lobbylady_scripted_intro_type_loop"
+    {
+      time 0.050000 16.883333
+      param "lobbylady_scripted_intro_type_loop"
+    }
+  }
+  channel "lookat"
+  {
+  }
+  channel "flex_face_up"
+  {
+  }
+  channel "flex_face_down"
+  {
+  }
+}
+
+scalesettings
+{
+  "SceneRampTool" "100"
+  "GestureTool" "100"
+  "ExpressionTool" "2"
+  "RampTool" "10"
+  "CChoreoView" "36"
+}
+fps 60
+snap on
+ignorePhonemes off

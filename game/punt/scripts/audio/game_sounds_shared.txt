@@ -1,0 +1,534 @@
+"Player.WeaponSelected"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_NONE"
+	"volume"		"0.32"
+	"wave"		"common/wpn_select.wav"
+}
+
+"Player.PainSmall"
+{
+	"channel"		"CHAN_VOICE"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.00"
+	"rndwave"
+	{
+		"wave"		"player/pl_burnpain1_no_vo.wav"
+		"wave"		"player/pl_burnpain2_no_vo.wav"
+		"wave"		"player/pl_burnpain3_no_vo.wav"
+	}
+
+	"soundentry_version" "2"
+
+	"operator_stacks"
+	{
+		"start_stack"
+		{
+			"import_stack" 	"P2_exclusion_time_blocker_start"
+
+			"block_entries"
+			{
+				"match_entry" "Player.PainSmall"
+				"input_duration" "0.75"
+			}
+		}
+	}
+}
+
+"Instructor.LessonStart"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel" 		"SNDLVL_NORM"
+	"pitch"			"PITCH_NORM"
+	"volume"		"0.75"
+
+	"wave"			"#ui\beepclear.wav"
+}
+
+"Instructor.ImportantLessonStart"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel" 		"SNDLVL_NORM"
+	"pitch"			"PITCH_NORM"
+	"volume"		"0.75"
+
+	"wave"			"#ui\beep22.wav"
+}
+
+"Player.Swim"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_70dB"
+	"volume"		"0.6, 0.65"
+	"pitch"		"95,105"
+	"rndwave"
+	{
+		"wave"		"player/footsteps/fs_fm_water_wade_01.wav"
+		"wave"		"player/footsteps/fs_fm_water_wade_02.wav"
+		"wave"		"player/footsteps/fs_fm_water_wade_03.wav"
+		"wave"		"player/footsteps/fs_fm_water_wade_04.wav"
+		"wave"		"player/footsteps/fs_fm_water_wade_05.wav"
+		"wave"		"player/footsteps/fs_fm_water_wade_06.wav"
+		"wave"		"player/footsteps/fs_fm_water_wade_07.wav"
+		"wave"		"player/footsteps/fs_fm_water_wade_08.wav"
+		"wave"		"player/footsteps/fs_fm_water_wade_09.wav"
+		"wave"		"player/footsteps/fs_fm_water_wade_10.wav"
+	}
+}
+
+"Player.Wade"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_70dB"
+	"volume"		"0.6, 0.65"
+	"pitch"		"95,105"
+	"rndwave"
+	{
+		"wave"		"player/footsteps/fs_fm_water_wade_01.wav"
+		"wave"		"player/footsteps/fs_fm_water_wade_02.wav"
+		"wave"		"player/footsteps/fs_fm_water_wade_03.wav"
+		"wave"		"player/footsteps/fs_fm_water_wade_04.wav"
+		"wave"		"player/footsteps/fs_fm_water_wade_05.wav"
+		"wave"		"player/footsteps/fs_fm_water_wade_06.wav"
+		"wave"		"player/footsteps/fs_fm_water_wade_07.wav"
+		"wave"		"player/footsteps/fs_fm_water_wade_08.wav"
+		"wave"		"player/footsteps/fs_fm_water_wade_09.wav"
+		"wave"		"player/footsteps/fs_fm_water_wade_10.wav"
+	}
+}
+
+"Player.AmbientUnderWater"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.22"
+	"wave"		"ambient/water/underwater.wav"
+}
+
+"Player.DrownStart"
+{
+	"channel"		"CHAN_VOICE"
+	"soundlevel"		"SNDLVL_NORM"
+	"pitch"		"90,110"
+	"wave"		"player/pl_drown1.wav"
+}
+
+"Player.DrownContinue"
+{
+	"channel"		"CHAN_VOICE"
+	"soundlevel"		"SNDLVL_NORM"
+	"pitch"		"90,110"
+	"rndwave"
+	{
+		"wave"		"player/pl_drown1.wav"
+		"wave"		"player/pl_drown2.wav"
+		"wave"		"player/pl_drown3.wav"
+	}
+}
+
+"Player.FallDamage"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.75"
+	"pitch"		"90,110"
+	"rndwave"
+	{
+		"wave"		"player/pl_fallpain1.wav"
+		"wave"		"player/pl_fallpain3.wav"
+	}
+}
+
+"Player.SonicDamage"
+{
+	"channel"		"CHAN_BODY"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.70"
+	"rndwave"
+	{
+		"wave"		"player/pl_pain5.wav"
+		"wave"		"player/pl_pain6.wav"
+		"wave"		"player/pl_pain7.wav"
+	}
+}
+
+"PortalPlayer.FallRecover"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"1.0"
+	"pitch"		"95,105"
+	"soundlevel"	"SNDLVL_NORM"
+
+	"rndwave"
+	{
+		"wave"		"player/footsteps/longfall_land_01.wav"
+		"wave"		"player/footsteps/longfall_land_02.wav"
+		"wave"		"player/footsteps/longfall_land_03.wav"
+	}
+}
+
+"PortalPlayer.ObjectUse"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"  "SNDLVL_75dB"
+	"volume"		"0.8"
+	"wave"		"player/object_use_lp_01.wav"
+
+	"soundentry_version" "2"
+
+	"operator_stacks"
+	{
+		"update_stack"
+		{
+			"import_stack"	"p2_update_default_pitch_ramp"
+			
+			"source_info"
+			{
+				"source"   "entity"
+			}
+		
+			"volume_get_map_name"
+			{
+				"input_execute" "1.0"
+				"map_name" "sp_a1_wakeup" //your map name here
+			}	
+			
+			"volume_map_name_scalar"
+			{
+				"input_map_min" "0.8" //This is the map-specific volume scalar
+			}
+		
+			"volume_fade_initial"
+			{
+				"input_execute" "1.0"
+				"input_min" "3.0"
+				"input_max" "15.0"
+				"input_map_min" "0.0"
+				"input_map_max" "0.5"	
+			}				
+			
+			"volume_mult"
+			{
+				"input1" "@volume_map_name_scalar.output"
+			}
+
+			// "volume_apply_falloff"
+			// {
+				// "input2" "1.0" //no falloff
+			// }
+
+			"volume_fade_in"
+			{
+				"input_max" "0.15" //fade in time
+			}			
+			
+			"volume_fade_out"
+			{
+				"input_max" "0.7" //fade out time
+			}
+			
+			"pitch_fade_in"
+			{
+				"input_map_min" "0.7" //pitch to fade in from
+				"input_map_max" "1.0" //pitch to fade in to
+				"default_to_max" "false"	
+			}
+			
+			"save_restore_output"
+			{
+				"operator" "sys_output"
+				"execute_once" "true"
+				"input_float" "1.0"
+				"output" "save_restore"
+			}
+		}
+		
+		"stop_stack"
+		{
+			"import_stack" "stop_and_play"
+		
+			"play_entry"
+			{
+				"entry_name" "PortalPlayer.ObjectUseStop"
+			}		
+		}
+	}
+}
+
+"PortalPlayer.UseDeny"
+{
+	"channel"	"CHAN_ITEM"
+	"volume"	"0.3"
+	"soundlevel"  "SNDLVL_75dB"
+
+	"wave"	"player/object_use_failure_01.wav"
+}
+
+"PortalPlayer.ObjectUseNoGun"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"  "SNDLVL_75dB"
+	"volume"		"0.00"
+	"wave"		"player/object_use_no_gun_01.wav"
+}
+
+"PortalPlayer.UseDenyNoGun"
+{
+	"channel"	"CHAN_ITEM"
+	"volume"	"0.15"
+	"soundlevel"  "SNDLVL_75dB"
+
+	"wave"	"player/object_use_failure_no_gun_01.wav"
+}
+
+"Player.DenyWeaponSelection"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_NONE"
+	"volume"		"0.32"
+	"wave"		"common/wpn_denyselect.wav"
+}
+
+"Player.WeaponSelectionMoveSlot"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_NONE"
+	"volume"		"0.32"
+	"wave"		"common/wpn_moveselect.wav"
+}
+
+"Player.WeaponSelectionClose"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_NONE"
+	"volume"		"0.32"
+	"wave"		"common/wpn_hudoff.wav"
+}
+
+"PortalPlayer.ObjectUseStop"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"  "SNDLVL_75dB"
+	"volume"		"0.5"
+	"wave"		"player/object_use_stop_01.wav"
+
+	"soundentry_version" "2"
+
+	"operator_stacks"
+	{
+		"update_stack"
+		{
+			"import_stack" "p2_update_default"
+		}
+	}
+}
+
+"Prop.Fizzled"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_100dB"
+	"volume"		"0.60"
+	"pitch"		"90,110"
+	"wave"		")ambient/puntbox/dissolve.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+	{
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	}
+}
+
+"puntexplode_1"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"VOL_NORM"
+	"pitch"			"95, 105"
+
+	"soundlevel"	"SNDLVL_GUNFIRE"
+
+	"wave"			"ambient/explode/explo_generic_med_01.wav"
+}
+
+
+"World.ElevatorDepartLp"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"	"SNDLVL_85dB"
+	"volume"		"0.55"
+	"wave"			"plats\elevator_depart_lp_01.wav"
+}
+
+"World.ElevatorArrive"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"	"SNDLVL_85dB"
+	"volume"		"0.55"
+	"wave"			"plats\elevator_arrive_01.wav"
+}
+
+"World.ElevatorArriveStop"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"	"SNDLVL_85dB"
+	"volume"		"0.7"
+	"wave"			"plats\elevator_arrive_stop_01.wav"
+}
+
+
+"World.PlatformStart"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.85"
+	"soundlevel"	"SNDLVL_90db"
+
+	"wave"		"ambient/machines/floating_platform_loop.wav"
+}
+
+"World.PlatformStop"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.85"
+	"soundlevel"	"SNDLVL_90db"
+
+	"wave"		")ambient/machines/floating_platform_down.wav"
+}
+
+"Player.PlasmaDamage"
+{
+	"channel"		"CHAN_BODY"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.50"
+	"wave"		"player/general/flesh_burn.wav"
+}
+
+"Player.SlowTime_Start"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.85"
+	"pitch"			"PITCH_NORM"
+
+	"soundlevel"	"SNDLVL_NONE"
+
+	"wave" "common/null.wav"	
+// 	"rndwave"
+// 	{
+// 		"wave"	"weapons/physcannon/energy_disintegrate4.wav"
+// 		"wave"	"weapons/physcannon/energy_disintegrate5.wav"
+// 	}
+}
+
+"Player.SlowTime_Stop"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.85"
+	"pitch"			"PITCH_NORM"
+
+	"soundlevel"	"SNDLVL_NONE"
+
+	"wave"	"physics/nearmiss/whoosh_large4.wav"
+}
+
+"Portal.elevator_chime"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.4"
+	"soundlevel"		"SNDLVL_80db"
+	"pitch"			"100"
+	"wave"			"ambient/alarms/portal_elevator_chime.wav"
+}
+
+"catapult.powerdown"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1.0"
+	"pitch"			"PITCH_NORM"
+	"soundlevel"	"SNDLVL_70dB"
+	"wave"		"world\laser_node_power_off.wav"
+}
+
+"GameUI.UiCoopHudActivate"
+{
+	"channel" "CHAN_STATIC"
+	"soundlevel" "SNDLVL_NONE"
+	"wave" "ui/menu_accept.wav"
+}
+
+"GameUI.UiCoopHudClick"
+{
+	"channel" "CHAN_STATIC"
+	"soundlevel" "SNDLVL_NONE"
+	"wave" "ui/menu_accept.wav"
+}
+
+"GameUI.UiCoopHudClickHigh"
+{
+	"channel" "CHAN_STATIC"
+	"soundlevel" "SNDLVL_NONE"
+	"wave" "ui/menu_accept.wav"
+}
+
+"GameUI.UiCoopHudClickLow"
+{
+	"channel" "CHAN_STATIC"
+	"soundlevel" "SNDLVL_NONE"
+	"wave" "ui/menu_accept.wav"
+}
+
+"GameUI.UiCoopHudDeactivate"
+{
+	"channel" "CHAN_STATIC"
+	"soundlevel" "SNDLVL_NONE"
+	"wave" "ui/menu_back.wav"
+}
+
+"GameUI.UiCoopHudFocus"
+{
+	"channel" "CHAN_STATIC"
+	"soundlevel" "SNDLVL_NONE"
+	"wave" "ui/menu_focus.wav"
+}
+
+"GameUI.UiCoopHudUnfocus"
+{
+	"channel" "CHAN_STATIC"
+	"soundlevel" "SNDLVL_NONE"
+	"wave" "ui/menu_focus.wav"
+}
+
+"SprayCan.Paint"
+{
+	"channel"		"CHAN_VOICE"
+	"soundlevel"		"SNDLVL_NORM"
+	"wave"		"player/sprayer.wav"
+}
+
+"PortalPlayer.EnterPortal"
+{
+	"channel" "CHAN_BODY"
+	"wave" "physics/nearmiss/whoosh_large4.wav"
+}
+
+"PortalPlayer.ExitPortal"
+{
+	"channel" "CHAN_BODY"
+	"wave" "physics/nearmiss/whoosh_large4.wav"
+}
+
+"World.Electrocution"
+{
+	"channel"		"CHAN_VOICE"
+	"soundlevel"		"SNDLVL_NONE"
+	"volume"		"1.0"
+	"pitch"		"100"
+	"wave"	")vfx\sparks_quick\sparks_quick_high_intensity\sparks_quick_high_intensity_01.wav"
+}
+
+"Player.SlowTime_Loop"
+{
+	"channel" "CHAN_STATIC"
+	"soundlevel" "SNDLVL_NONE"
+	"volume" "0.25"
+	"wave" "ambient/levels/canals/tunnel_wind_loop1.wav"
+}

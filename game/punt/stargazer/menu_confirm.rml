@@ -1,0 +1,19 @@
+<rml>
+	<head>
+		<link type="text/rcss" href="assets/style_base.rcss"/>
+		<link type="text/rcss" href="assets/style_punt.rcss"/>
+		<link type="text/rcss" href="assets/style_menu.rcss"/>
+	</head>
+	<body>
+		<div class="modal" data-if="confirm">
+			<div class="dialog">
+				<h1>{{ confirm_title }}</h1>
+				<p>{{ confirm_text }}</p>
+				<div class="footer">
+					<button id="menu-confirm-cancel" class="small" data-if="confirm_cancel" data-event-click="confirm_dismiss()">Cancel</button>
+					<button id="menu-confirm" class="small primary" data-event-click="confirm_accept()">{{ confirm_ok }}</button>
+				</div>
+			</div>
+		</div>
+	</body>
+</rml>

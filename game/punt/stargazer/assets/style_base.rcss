@@ -1,0 +1,330 @@
+/* 
+------------------------------
+ Base style used by Stargazer
+ Written from https://mikke89.github.io/RmlUiDoc/pages/style_guide.html
+------------------------------ 
+*/
+
+div {
+	display: block;
+}
+
+p {
+	display: block;
+	
+	margin-top: 6dp;
+	margin-bottom: 6dp;
+}
+
+h1 {
+	display: block;
+}
+
+em {
+	font-style: italic;
+}
+
+strong {
+	font-weight: bold;
+}
+
+datagrid {
+	display: block;
+}
+
+select, dataselect, datacombo {
+	text-align: left;
+}
+
+tabset tabs {
+	display: block;
+}
+
+table {
+	box-sizing: border-box;
+	display: table;
+}
+tr {
+	box-sizing: border-box;
+	display: table-row;
+}
+td {
+	box-sizing: border-box;
+	display: table-cell;
+}
+col {
+	box-sizing: border-box;
+	display: table-column;
+}
+colgroup {
+	display: table-column-group;
+}
+thead, tbody, tfoot {
+	display: table-row-group;
+}
+
+
+/* 
+------------------------------
+ button
+------------------------------ 
+*/
+
+button
+{
+	display: block;
+	
+	padding-top: 6dp;
+	padding-bottom: 6dp;
+	
+	margin-top: 6dp;
+	margin-bottom: 6dp;
+	
+	font-size: 16dp;
+	text-align: center;
+
+	background-color: grey;
+}
+
+button:hover,
+input.submit:hover
+{
+	background-color: #555555;
+}
+
+button:active,
+input.submit:active
+{
+	background-color: #888888;
+}
+
+
+/* 
+------------------------------
+ progress bar
+------------------------------ 
+*/
+
+progress {
+	background-color: grey;
+}
+
+progress fill {
+	background-color: #555555;
+}
+
+/* 
+------------------------------
+ checkbox input
+------------------------------ 
+*/
+
+input.checkbox
+{
+	background-color: grey;
+
+	margin-top: 6dp;
+	margin-bottom: 6dp;
+	margin-left: 12dp;
+	margin-right: 12dp;
+
+}
+
+input.checkbox:hover
+{
+	background-color: #444444;
+}
+
+input.checkbox:checked
+{
+	background-color: #CCCCCC;
+	
+	decorator: image( check_on.tga );
+}
+
+input.checkbox:active
+{
+	background-color: #888888;
+	
+	decorator: image( check_on.tga );
+}
+
+/* 
+------------------------------
+ input label margin definitions cause it's pissing me off
+------------------------------ 
+*/
+
+label
+{
+	margin-top: 6dp;
+	margin-bottom: 6dp;
+	margin-left: 12dp;
+	margin-right: 12dp;
+}
+
+/* 
+------------------------------
+ selection input (dropdown box) 
+------------------------------ 
+*/
+
+select,
+dataselect
+{
+	margin-top: 6px;
+	margin-bottom: 6px;
+	
+	padding-top: 6dp;
+	padding-bottom: 6dp;
+	padding-left: 12dp;
+	padding-right: 12dp;
+
+	background-color: grey;
+	border: 3px #444444;
+	
+	/* loosely matches size of selectbox option */
+	height: 20dp;
+}
+
+select selectarrow,
+dataselect selectarrow
+{
+	width: 20dp;
+	height: 20dp;
+	
+	decorator: image( selectarrow.tga );
+}
+
+select selectbox option,
+dataselect selectbox option
+{
+	padding-top: 6dp;
+	padding-bottom: 6dp;
+	padding-left: 12dp;
+	padding-right: 12dp;
+
+	background: #555555;
+}
+
+select selectbox,
+dataselect selectbox,
+datagrid datagridbody,
+tbody
+{
+	border: 3px #444444;
+	border-top: 0px; /* no top border, looks nicer */
+	background-color: #555555;
+}
+
+select selectbox option:nth-child(even),
+dataselect selectbox option:nth-child(even),
+datagrid datagridrow:nth-child(even),
+tr:nth-child(even)
+{
+	background: #444444;
+}
+
+select selectbox option:checked,
+dataselect selectbox option:checked
+{
+	font-weight: bold;
+}
+
+select selectbox option:hover,
+dataselect selectbox option:hover
+{
+	background: #FF5D5D;
+}
+
+select selectbox option:active,
+dataselect selectbox option:active
+{
+	background: #888888;
+}
+
+/* 
+------------------------------
+ range input (slider)
+------------------------------ 
+*/
+
+input.range
+{
+	width: 100%;
+	height: 24dp;
+	
+	margin-top: 6dp;
+	
+	padding-top: 6dp;
+	padding-bottom: 6dp;
+	padding-left: 12dp;
+	padding-right: 12dp;
+}
+
+input.range slidertrack 
+{
+	width: 100%;
+	height: 20%;
+	
+	margin-top: 40%;
+	margin-bottom: 40%;
+
+	background-color: #CCCCCC;
+}
+
+input.range sliderbar 
+{
+	height: 60%;
+	width: 14.4dp;
+	
+	margin-top: 20%;
+	margin-bottom: 20%;
+	
+	/* because we set a circular border, we want to push the element a little overboard, looks nicer */
+	margin-left: -3dp;
+	margin-right: -3dp;	
+	border-radius: 24dp;
+	
+	align-items: center;
+  
+	background-color: grey;
+	
+}
+
+input.range:hover sliderbar 
+{
+	background-color: #555555;
+}
+
+input.range sliderbar:active 
+{
+	background-color: #888888;
+}
+
+
+input.range sliderarrowdec, input.range sliderarrowinc {
+	height: 60%;
+	width: 14.4dp;
+	
+	margin-top: 20%;
+	margin-bottom: 20%;
+
+	margin-left: 12dp;
+	margin-right: 12dp;
+	
+	image-color: grey;
+}
+
+input.range sliderarrowdec {
+	decorator: image( sliderarrow.tga ); 
+}
+
+input.range sliderarrowinc { 
+	decorator: image( sliderarrow.tga flip-horizontal ); 
+}
+
+input.range sliderarrowdec:hover  { image-color: #555555; }
+input.range sliderarrowinc:hover  { image-color: #555555; }
+input.range sliderarrowdec:active { image-color: #888888; }
+input.range sliderarrowinc:active { image-color: #888888; }

@@ -1,0 +1,182 @@
+//***************
+// Music for PUNT (Might have to move all this to a game_sounds_music.txt file!)
+//***************
+
+//ID@XBOX music. DONT SHIP WITH THIS!
+
+"Punt.idxShowSong1"			//For the 03 showcase
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+
+	"soundlevel"		"SNDLVL_NONE"
+
+	"wave"			"*#music/Rux_Ton/RX_Organs.wav"
+}
+
+"PUNT.Radio1"			//Tram Room Radio
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+
+	"soundlevel"		"SNDLVL_80dB"
+
+	"wave"			"*#music/tha/ph-radio.wav"
+}
+
+"PUNT.Pickup01"			// Plays when the player aquires the gun for the first time.
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+
+	"soundlevel"		"SNDLVL_NONE"
+
+	"wave"			"*#music/pickup_01.wav"
+}
+
+// Summer
+
+// punt_sp_06
+"PUNT.Summer.06_Warmth"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.65"
+	"pitch"			"100"
+
+	"soundlevel"		"SNDLVL_NONE"
+	
+	"wave"			"#music/summer/warmth.wav"
+}
+
+// Placeholer music that I think fits for fall / winter
+
+"PUNT.FW.Ambient1"		// Placeholer music that I think fits for fall / winter
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+
+	"soundlevel"		"SNDLVL_NONE"
+
+	"wave"			"*#music/ph-fw_GenericMood1.wav"
+}
+
+"PUNT.FW.Ambient2"		// Placeholer music that I think fits for fall / winter
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+
+	"soundlevel"		"SNDLVL_NONE"
+
+	"wave"			"*#music/ph-fw_GenericMood2.wav"
+}
+
+"PUNT.FW.Ambient3"		// Placeholer music that I think fits for fall / winter
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+
+	"soundlevel"		"SNDLVL_NONE"
+
+	"wave"			"*#music/ph-fw_GenericMood3.wav"
+}
+
+"PUNT.FW.Ambient4"		// Placeholer music that I think fits for fall / winter
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+
+	"soundlevel"		"SNDLVL_NONE"
+
+	"wave"			"*#music/ph-fw_GenericMood4.wav"
+}
+
+"PUNT.FW.Ambient5"		// Placeholer music that I think fits for fall / winter
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+
+	"soundlevel"		"SNDLVL_NONE"
+
+	"wave"			"*#music/ph-fw_GenericMood5.wav"
+}
+
+"PUNT.W.Ambient1"		// PLACEHOLDER
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+
+	"soundlevel"		"SNDLVL_NONE"
+
+	"wave"			"*#music/ph-WinterMood6.wav"
+}
+
+"PUNT.W.Ambient2"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+
+	"soundlevel"		"SNDLVL_NONE"
+
+	"wave"			"*#music/ph-WinterMood7.wav"
+}
+
+// BTS
+
+
+"PUNT.UnsureAmbient"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+
+	"soundlevel"		"SNDLVL_NONE"
+
+	"wave"			"*#music/ph-nqr.wav"
+
+}
+
+"PUNT.Trains_Under"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+	
+	"soundlevel"	"SNDLVL_NONE"
+	
+	"wave"			"#music/offices.wav"
+}
+
+// ENDING TUNDRA
+"PUNT.VistaTraverse"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+
+	"soundlevel"		"SNDLVL_NONE"
+
+	"wave"			"*#music/wasteland/vista_descend.wav"
+
+}
+
+"PUNT.VistaApproach"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+
+	"soundlevel"		"SNDLVL_NONE"
+
+	"wave"			"*#music/wasteland/vista_farview.wav"
+
+}

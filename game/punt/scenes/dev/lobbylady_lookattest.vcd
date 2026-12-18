@@ -1,0 +1,372 @@
+// Choreo version 1
+actor "molly"
+{
+  channel "VO"
+  {
+    event speak "LobbyLadyVO.Test"
+    {
+      time 0.900000 7.296417
+      param "LobbyLadyVO.Test"
+      fixedlength
+      cctype "cc_master"
+      cctoken ""
+    }
+  }
+  channel "animations"
+  {
+    event gesture "lobbylady_scripted_intro_type_loop"
+    {
+      time 0.016667 8.350000
+      param "lobbylady_scripted_intro_type_loop"
+      sequenceduration 8.333334
+    }
+    event gesture "lobbylady_scripted_intro_type_to_sit"
+    {
+      time 8.050000 10.716666
+      param "lobbylady_scripted_intro_type_to_sit"
+      event_ramp
+      {
+        0.2333 0.9883
+        2.0000 1.0000
+        2.5500 0.9825
+      }
+      sequenceduration 2.666667
+    }
+    event gesture "lobbylady_scripted_intro_sit_loop"
+    {
+      time 10.516666 11.666667
+      param "lobbylady_scripted_intro_sit_loop"
+      sequenceduration 0.333333
+    }
+    event gesture "lobbylady_scripted_intro_sit_to_binder"
+    {
+      time 11.650000 17.816668
+      param "lobbylady_scripted_intro_sit_to_binder"
+      sequenceduration 6.166667
+    }
+    event gesture "lobbylady_scripted_intro_getPuntGun"
+    {
+      time 19.416666 30.416666
+      param "lobbylady_scripted_intro_getPuntGun"
+    }
+    event gesture "lobbylady_scripted_intro_sit_binder_loop"
+    {
+      time 17.799999 19.466667
+      param "lobbylady_scripted_intro_sit_binder_loop"
+      sequenceduration 1.666667
+    }
+  }
+  channel "gestures"
+  {
+  }
+  channel "lookat"
+  {
+    event lookat "Look at !player"
+    {
+      time 0.033334 6.920702
+      param "!player"
+      event_ramp
+      {
+        0.4740 1.0000
+        6.2217 1.0000
+      }
+    }
+  }
+  channel "flexes_face"
+  {
+    event expression "pretalk big"
+    {
+      time 6.600000 7.300000
+      param "expressions"
+      param2 "pretalk big"
+      event_ramp
+      {
+        0.4667 0.1405
+      }
+    }
+    event expression "pretalk small"
+    {
+      time 0.716667 1.133333
+      param "expressions"
+      param2 "pretalk small"
+      event_ramp
+      {
+        0.1396 0.6351
+        0.3271 0.7784
+      }
+    }
+    event expression "pretalk small"
+    {
+      time 2.400000 2.733333
+      param "expressions"
+      param2 "pretalk small"
+      event_ramp
+      {
+        0.1396 0.4865
+        0.2489 0.6676
+      }
+    }
+    event expression "pretalk small"
+    {
+      time 1.900000 2.316667
+      param "expressions"
+      param2 "pretalk small"
+      event_ramp
+      {
+        0.1396 0.6351
+        0.3271 0.7784
+      }
+    }
+    event expression "happy_mild"
+    {
+      time 0.633333 2.616667
+      param "expressions"
+      param2 "happy_mild"
+      event_ramp
+      {
+        0.5000 1.0000
+        1.0180 0.6946
+        1.1091 0.6730
+        1.2948 0.6216
+        1.4500 0.9865
+        1.6448 0.5162
+      }
+    }
+    event flexanimation "Facial Animation"
+    {
+      time 2.800000 4.283333
+      param ""
+      event_ramp
+      {
+        0.4167 0.9730
+        0.7167 1.0000
+        1.0333 0.9324
+      }
+      flexanimations samples_use_time defaultcurvetype=curve_catmullrom_normalize_x_to_curve_catmullrom_normalize_x
+      {
+        "lid_raiser" combo 
+        {
+          0.0833 0.0000
+        }
+        {
+          0.0833 0.5000
+        }
+        "lid_tightener" combo 
+        {
+          0.0833 0.0000
+        }
+        {
+          0.0833 0.5000
+        }
+        "lid_droop" combo 
+        {
+          0.0833 0.0000
+        }
+        {
+          0.0833 0.5000
+        }
+        "lid_closer" combo 
+        {
+          0.0833 0.0000
+        }
+        {
+          0.0833 0.5000
+        }
+        "half_closed" 
+        {
+          0.0833 0.0500
+          0.3833 0.0900
+          1.1500 0.1100
+          1.3167 0.1000
+        }
+        "blink" 
+        {
+          0.0833 0.0000
+        }
+        "lid_squinter" combo 
+        {
+          0.0833 0.0500
+        }
+        {
+          0.0833 0.5000
+        }
+        "inner_raiser" combo 
+        {
+          0.0833 0.4000
+          0.3167 0.4800
+          1.1333 0.4900
+          1.2167 0.4900
+          1.3500 0.2900
+        }
+        {
+          0.0833 0.0000
+        }
+        "lowerer" combo 
+        {
+          0.0833 0.6600
+          1.3500 0.8900
+        }
+        {
+          0.0833 1.0000
+        }
+      }
+    }
+  }
+}
+
+actor "!viewmodel"
+{
+  channel "gesture_L"
+  {
+    event gesture "g_puntgun_thumbsup"
+    {
+      time 0.333333 1.233333
+      param "g_puntgun_thumbsup"
+      absolutetags playback_time
+      {
+        "in" 0.076923
+        "out" 0.923077
+      }
+      absolutetags shifted_time
+      {
+        "in" 0.076923
+        "out" 0.923077
+      }
+    }
+    event gesture "g_puntgun_radio_in"
+    {
+      time 2.183333 2.816667
+      param "g_puntgun_radio_in"
+      absolutetags playback_time
+      {
+        "in" 0.111111
+        "out" 1.000000
+      }
+      absolutetags shifted_time
+      {
+        "in" 0.111111
+        "out" 1.111111
+      }
+    }
+    event gesture "g_puntgun_radio_loop"
+    {
+      time 2.816667 6.016667
+      param "g_puntgun_radio_loop"
+      absolutetags playback_time
+      {
+        "in" 0.000000
+        "out" 1.000000
+      }
+      absolutetags shifted_time
+      {
+        "in" 0.000000
+        "out" 1.020408
+      }
+      sequenceduration 3.300000
+    }
+    event gesture "g_puntgun_radio_out"
+    {
+      time 5.933333 6.500000
+      param "g_puntgun_radio_out"
+      absolutetags playback_time
+      {
+        "in" 0.000000
+        "out" 0.309235
+      }
+      absolutetags shifted_time
+      {
+        "in" 0.111111
+        "out" 0.388889
+      }
+      sequenceduration 0.633333
+    }
+  }
+  channel "gesture_R"
+  {
+    event gesture "g_puntgun_thumbsup_r"
+    {
+      time 0.333333 1.566667
+      param "g_puntgun_thumbsup_r"
+      absolutetags playback_time
+      {
+        "in" 0.055556
+        "out" 0.972222
+      }
+      absolutetags shifted_time
+      {
+        "in" 0.055556
+        "out" 0.972222
+      }
+    }
+    event gesture "g_puntgun_radio_in_r"
+    {
+      time 2.200000 2.833333
+      param "g_puntgun_radio_in_r"
+      absolutetags playback_time
+      {
+        "in" 0.222222
+        "out" 1.000000
+      }
+      absolutetags shifted_time
+      {
+        "in" 0.222222
+        "out" 1.111111
+      }
+      sequenceduration 0.633333
+    }
+    event gesture "g_puntgun_radio_loop_r"
+    {
+      time 2.816667 6.100000
+      param "g_puntgun_radio_loop_r"
+      event_ramp
+      {
+        0.0000 1.0000
+        3.1375 0.9811
+      }
+      absolutetags playback_time
+      {
+        "in" 0.000000
+        "out" 0.986539
+      }
+      absolutetags shifted_time
+      {
+        "in" 0.000000
+        "out" 1.020408
+      }
+      sequenceduration 3.300000
+    }
+    event gesture "g_puntgun_radio_out_r"
+    {
+      time 5.950000 6.516667
+      param "g_puntgun_radio_out_r"
+      event_ramp
+      {
+        0.1833 0.9973
+        0.2333 1.0000
+      }
+      absolutetags playback_time
+      {
+        "in" 0.135207
+        "out" 0.814687
+      }
+      absolutetags shifted_time
+      {
+        "in" 0.222222
+        "out" 0.833333
+      }
+      sequenceduration 0.633333
+    }
+  }
+}
+
+scalesettings
+{
+  "SceneRampTool" "100"
+  "GestureTool" "100"
+  "ExpressionTool" "22"
+  "RampTool" "18"
+  "CChoreoView" "28"
+}
+fps 60
+snap on
+ignorePhonemes off

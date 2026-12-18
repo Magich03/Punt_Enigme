@@ -1,0 +1,36 @@
+//***************
+// Winter Music
+//***************
+
+"PUNT.sp_12_14_BelowZero"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+	
+	"soundlevel"	"SNDLVL_NONE"
+	
+	"wave"			"#music/punt_sp_12_14_Below_Zero.wav"
+}
+
+"PUNT.sp_13_15_Abyss"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+	
+	"soundlevel"	"SNDLVL_NONE"
+	
+	"wave"			"#music/punt_sp_13_15_Abyss.wav"
+}
+
+"PUNT.sp_14_16_HeavyBlanket"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+	
+	"soundlevel"	"SNDLVL_NONE"
+	
+	"wave"			"#music/punt_sp_14_16_Heavy_Blanket.wav"
+}

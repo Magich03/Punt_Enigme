@@ -1,0 +1,70 @@
+<rml>
+	<head>
+		<link type="text/rcss" href="assets/style_base.rcss"/>
+		<link type="text/rcss" href="assets/style_punt.rcss"/>
+		<link type="text/rcss" href="assets/style_menu.rcss"/>
+	</head>
+	<body>
+		<div id="options-panel" class="panel wide translucent-panel" data-if="!confirm &amp;&amp; page == 'options'">
+			<h1 class="heading">Options</h1>
+			<div class="tabs">
+				<button id="tab-video" class="tab" data-class-active="tab == 'video'" data-event-click="set_tab('video')">Video</button>
+				<button id="tab-audio" class="tab" data-class-active="tab == 'audio'" data-event-click="set_tab('audio')">Audio</button>
+				<button id="tab-controls" class="tab" data-class-active="tab == 'controls'" data-event-click="set_tab('controls')">Mouse</button>
+				<button id="tab-keys" class="tab" data-class-active="tab == 'keys'" data-event-click="set_tab('keys')">Keyboard</button>
+				<button id="tab-game" class="tab" data-class-active="tab == 'game'" data-event-click="set_tab('game')">Game</button>
+			</div>
+			<div class="scroll" data-if="tab == 'video'">
+				<div class="row"><span class="name">Resolution</span><div class="spinner"><button id="resolution-prev" class="arrow" data-event-click="cycle('resolution', -1)">&lt;</button><span class="value">{{ resolution }}</span><button id="resolution-next" class="arrow" data-event-click="cycle('resolution', 1)">&gt;</button></div></div>
+				<div class="row"><span class="name">Display mode</span><div class="spinner"><button id="displaymode-prev" class="arrow" data-event-click="cycle('displaymode', -1)">&lt;</button><span class="value">{{ displaymode }}</span><button id="displaymode-next" class="arrow" data-event-click="cycle('displaymode', 1)">&gt;</button></div></div>
+				<div class="row"><span class="name">Vertical sync</span><div class="spinner"><button id="vsync-prev" class="arrow" data-event-click="cycle('vsync', -1)">&lt;</button><span class="value">{{ vsync }}</span><button id="vsync-next" class="arrow" data-event-click="cycle('vsync', 1)">&gt;</button></div></div>
+				<div class="row"><span class="name">Anti-aliasing</span><div class="spinner"><button id="antialias-prev" class="arrow" data-event-click="cycle('antialias', -1)">&lt;</button><span class="value">{{ antialias }}</span><button id="antialias-next" class="arrow" data-event-click="cycle('antialias', 1)">&gt;</button></div></div>
+				<div class="row"><span class="name">Texture filtering</span><div class="spinner"><button id="filtering-prev" class="arrow" data-event-click="cycle('filtering', -1)">&lt;</button><span class="value">{{ filtering }}</span><button id="filtering-next" class="arrow" data-event-click="cycle('filtering', 1)">&gt;</button></div></div>
+				<div class="row"><span class="name">Texture detail</span><div class="spinner"><button id="textures-prev" class="arrow" data-event-click="cycle('textures', -1)">&lt;</button><span class="value">{{ textures }}</span><button id="textures-next" class="arrow" data-event-click="cycle('textures', 1)">&gt;</button></div></div>
+				<div class="row"><span class="name">Shader detail</span><div class="spinner"><button id="shaders-prev" class="arrow" data-event-click="cycle('shaders', -1)">&lt;</button><span class="value">{{ shaders }}</span><button id="shaders-next" class="arrow" data-event-click="cycle('shaders', 1)">&gt;</button></div></div>
+				<div class="row"><span class="name">Effect detail</span><div class="spinner"><button id="effects-prev" class="arrow" data-event-click="cycle('effects', -1)">&lt;</button><span class="value">{{ effects }}</span><button id="effects-next" class="arrow" data-event-click="cycle('effects', 1)">&gt;</button></div></div>
+				<div class="row"><span class="name">Volumetric sunlight</span><div class="spinner"><button id="volumetric_sunlight-prev" class="arrow" data-event-click="cycle('volumetric_sunlight', -1)">&lt;</button><span class="value">{{ volumetric_sunlight }}</span><button id="options-volumetric-sunlight-next" class="arrow" data-event-click="cycle('volumetric_sunlight', 1)">&gt;</button></div></div>
+				<div class="row"><span class="name">Sunlight quality</span><div class="spinner"><button id="sunlight_quality-prev" class="arrow" data-event-click="cycle('sunlight_quality', -1)">&lt;</button><span class="value">{{ sunlight_quality }}</span><button id="options-sunlight-quality-next" class="arrow" data-event-click="cycle('sunlight_quality', 1)">&gt;</button></div></div>
+				<div class="row"><span class="name">Chromatic refraction</span><div class="spinner"><button id="chromatic-prev" class="arrow" data-event-click="cycle('chromatic', -1)">&lt;</button><span class="value">{{ chromatic }}</span><button id="chromatic-next" class="arrow" data-event-click="cycle('chromatic', 1)">&gt;</button></div></div>
+				<div class="row"><span class="name">Cubemap correction</span><div class="spinner"><button id="cubemap_correction-prev" class="arrow" data-event-click="cycle('cubemap_correction', -1)">&lt;</button><span class="value">{{ cubemap_correction }}</span><button id="cubemap_correction-next" class="arrow" data-event-click="cycle('cubemap_correction', 1)">&gt;</button></div></div>
+				<div class="row"><span class="name">First-person shadows</span><div class="spinner"><button id="viewmodel_shadows-prev" class="arrow" data-event-click="cycle('viewmodel_shadows', -1)">&lt;</button><span class="value">{{ viewmodel_shadows }}</span><button id="viewmodel_shadows-next" class="arrow" data-event-click="cycle('viewmodel_shadows', 1)">&gt;</button></div></div>
+				<div class="row"><span class="name">Motion blur</span><div class="spinner"><button id="motionblur-prev" class="arrow" data-event-click="cycle('motionblur', -1)">&lt;</button><span class="value">{{ motionblur }}</span><button id="motionblur-next" class="arrow" data-event-click="cycle('motionblur', 1)">&gt;</button></div></div>
+				<div class="row"><span class="name">Power saving mode</span><div class="spinner"><button id="powersaving-prev" class="arrow" data-event-click="cycle('powersaving', -1)">&lt;</button><span class="value">{{ powersaving }}</span><button id="powersaving-next" class="arrow" data-event-click="cycle('powersaving', 1)">&gt;</button></div></div>
+				<div class="row"><span class="name">Brightness</span><div class="slider"><input type="range" min="1.6" max="2.6" step="0.05" data-value="gamma"/><span class="readout">{{ gamma | format(2) }}</span></div></div>
+			</div>
+			<div class="scroll" data-if="tab == 'audio'">
+				<div class="row"><span class="name">Master volume</span><div class="slider"><input type="range" min="0" max="1" step="0.05" data-value="volume"/><span class="readout">{{ volume * 100 | format(0) }}%</span></div></div>
+				<div class="row"><span class="name">Music volume</span><div class="slider"><input type="range" min="0" max="1" step="0.05" data-value="music"/><span class="readout">{{ music * 100 | format(0) }}%</span></div></div>
+				<div class="row"><span class="name">Video volume</span><div class="slider"><input type="range" min="0" max="1" step="0.05" data-value="movie_volume"/><span class="readout">{{ movie_volume * 100 | format(0) }}%</span></div></div>
+				<div class="row"><span class="name">Subtitles</span><div class="spinner"><button id="subtitles-prev" class="arrow" data-event-click="cycle('subtitles', -1)">&lt;</button><span class="value">{{ subtitles }}</span><button id="subtitles-next" class="arrow" data-event-click="cycle('subtitles', 1)">&gt;</button></div></div>
+				<div class="row"><span class="name">Mute when unfocused</span><div class="spinner"><button id="mutefocus-prev" class="arrow" data-event-click="cycle('mutefocus', -1)">&lt;</button><span class="value">{{ mutefocus }}</span><button id="mutefocus-next" class="arrow" data-event-click="cycle('mutefocus', 1)">&gt;</button></div></div>
+			</div>
+			<div class="scroll" data-if="tab == 'controls'">
+				<div class="row"><span class="name">Mouse sensitivity</span><div class="slider"><input type="range" min="0.5" max="10" step="0.1" data-value="sensitivity"/><span class="readout">{{ sensitivity | format(1) }}</span></div></div>
+				<div class="row"><span class="name">Invert mouse</span><div class="spinner"><button id="invert-prev" class="arrow" data-event-click="cycle('invert', -1)">&lt;</button><span class="value">{{ invert }}</span><button id="invert-next" class="arrow" data-event-click="cycle('invert', 1)">&gt;</button></div></div>
+				<div class="row"><span class="name">Raw mouse input</span><div class="spinner"><button id="rawinput-prev" class="arrow" data-event-click="cycle('rawinput', -1)">&lt;</button><span class="value">{{ rawinput }}</span><button id="rawinput-next" class="arrow" data-event-click="cycle('rawinput', 1)">&gt;</button></div></div>
+			</div>
+			<div class="scroll" data-if="tab == 'keys'">
+				<div class="row"><span class="name">Keyboard look</span><div class="spinner"><button id="keyboard_look-prev" class="arrow" data-event-click="cycle('keyboard_look', -1)">&lt;</button><span class="value">{{ keyboard_look }}</span><button id="keyboard_look-next" class="arrow" data-event-click="cycle('keyboard_look', 1)">&gt;</button></div></div>
+				<div class="row bind" data-for="b, i : bindings">
+					<span class="name">{{ b.label }}</span>
+					<button class="key" data-class-capturing="i == capture_index" data-event-click="bind_key(i)">{{ i == capture_index ? 'Press a key...' : b.key }}</button>
+					<button class="clear" data-event-click="clear_key(i)">x</button>
+				</div>
+			</div>
+			<div class="scroll" data-if="tab == 'game'">
+				<div class="row"><span class="name">Field of view</span><div class="slider"><input type="range" min="75" max="90" step="1" data-value="fov"/><span class="readout">{{ fov | format(0) }}</span></div></div>
+				<div class="row"><span class="name">Crosshair</span><div class="spinner"><button id="crosshair-prev" class="arrow" data-event-click="cycle('crosshair', -1)">&lt;</button><span class="value">{{ crosshair }}</span><button id="crosshair-next" class="arrow" data-event-click="cycle('crosshair', 1)">&gt;</button></div></div>
+				<div class="row"><span class="name">Camera shake strength</span><div class="slider"><input type="range" min="0" max="1" step="0.05" data-value="shake_strength"/><span class="readout">{{ shake_strength * 100 | format(0) }}%</span></div></div>
+				<div class="row"><span class="name">Camera shake speed</span><div class="slider"><input type="range" min="0" max="1" step="0.05" data-value="shake_speed"/><span class="readout">{{ shake_speed * 100 | format(0) }}%</span></div></div>
+				<div class="row"><span class="name">Animated light speed</span><div class="slider"><input type="range" min="0" max="1" step="0.05" data-value="light_speed"/><span class="readout">{{ light_speed * 100 | format(0) }}%</span></div></div>
+				<div class="row"><span class="name">Developer console</span><div class="spinner"><button id="console-prev" class="arrow" data-event-click="cycle('console', -1)">&lt;</button><span class="value">{{ console }}</span><button id="console-next" class="arrow" data-event-click="cycle('console', 1)">&gt;</button></div></div>
+			</div>
+			<div class="footer">
+				<button id="options-back" class="small" data-event-click="back()">Back</button>
+				<button id="options-reset" class="small" data-if="tab == 'keys'" data-event-click="reset_keys()">Reset to defaults</button>
+				<button id="options-apply-video" class="small primary" data-if="tab == 'video' &amp;&amp; video_dirty" data-event-click="apply_video()">Apply</button>
+			</div>
+		</div>
+	</body>
+</rml>

@@ -1,0 +1,105 @@
+"Laser.BeamLoop"
+{
+	"channel"		"CHAN_VOICE"
+	"soundlevel"		"SNDLVL_65dB"
+	"volume"		"0.3"
+	"rndwave"
+	{
+		"wave"		"vfx/laser_beam_lp_02.wav"
+	}
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Laser.BeamLoopMega"
+{
+	"channel"		"CHAN_VOICE"
+	"soundlevel"		"SNDLVL_60dB"
+	"volume"		"0.35"
+	"rndwave"
+	{
+		"wave"		"vfx/laser_beam_lp_02.wav"
+	}
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"prop_laser_catcher.poweron"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_80dB"
+	"volume"		"0.7"
+	"wave"		")world\laser_node_power_on.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"prop_laser_catcher.poweroff"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_80dB"
+	"volume"		"0.7"
+	"wave"		")world\laser_node_power_off.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"prop_laser_catcher.powerloop"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_80dB"
+	"volume"		"0.40"
+	"wave"		")world\laser_node_lp_01.wav"
+
+	"soundentry_version" "2"
+
+	"operator_stacks"
+	{		
+	
+		"update_stack"
+		{
+			"import_stack"	"p2_update_default_pitch_ramp"
+
+			"volume_fade_in"
+			{
+				"input_max" "0.75" //fade in time
+			}			
+			
+			"volume_fade_out"
+			{
+				"input_max" "1.0" //fade out time
+			}
+			
+			"pitch_fade_in"
+			{
+				"input_map_min" "0.5" //pitch to fade in from
+				"input_map_max" "1.0" //pitch to fade in to
+				"default_to_max" "false"	
+			}
+		}
+	}
+}

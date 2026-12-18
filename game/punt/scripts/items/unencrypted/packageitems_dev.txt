@@ -1,0 +1,840 @@
+"packageitems"
+{
+	// the list of all items we want to give away to users that own a particular 
+	// steam package. 
+	
+	// all item packages must be unique and the numbers may never change. 
+	// If you are adding a new package, add it at the end
+// 	"1"
+// 	{
+// 		"name"				"Valve Employee"
+// 		"packages"
+// 		{	// steam package IDs as keys and "1" for all values. Set a package to "0" to turn off drops for that package
+// 			"37"
+// 			{
+// 				"start"		"10/21/2000 17:00:00"
+// 				"end"		"10/22/2011 18:00:00"
+// 			}
+// 		}
+// 		
+// 		"items"
+// 		{
+// 			// item descriptions as used in Upload Item
+// 			
+// 			// item descriptions must be unique and may never be renumbered. 
+// 			// If you are adding one, add it at the end
+// 			"35"
+// 			{
+// 				"defname"		"The Kritzkrieg"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"36"
+// 			{
+// 				"defname"		"The Blutsauger"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"37"
+// 			{
+// 				"defname"		"The Ubersaw"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"38"
+// 			{
+// 				"defname"		"The Axtinguisher"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"39"
+// 			{
+// 				"defname"		"The Flare Gun"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"40"
+// 			{
+// 				"defname"		"The Backburner"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"41"
+// 			{
+// 				"defname"		"Natascha"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"42"
+// 			{
+// 				"defname"		"The Sandvich"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"43"
+// 			{
+// 				"defname"		"The Killing Gloves of Boxing"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"44"
+// 			{
+// 				"defname"		"The Sandman"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"45"
+// 			{
+// 				"defname"		"The Force-a-Nature"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"46"
+// 			{
+// 				"defname"		"Bonk! Atomic Punch"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"47"
+// 			{
+// 				"defname"		"Demoman's Fro"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"48"
+// 			{
+// 				"defname"		"Mining Light"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"49"
+// 			{
+// 				"defname"		"Football Helmet"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"50"
+// 			{
+// 				"defname"		"Prussian Pickelhaube"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"51"
+// 			{
+// 				"defname"		"Pyro's Beanie"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"52"
+// 			{
+// 				"defname"		"Batter's Helmet"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"53"
+// 			{
+// 				"defname"		"Trophy Belt"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"54"
+// 			{
+// 				"defname"		"Soldier's Stash"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"55"
+// 			{
+// 				"defname"		"Fancy Fedora"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"56"
+// 			{
+// 				"defname"		"The Huntsman"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"57"
+// 			{
+// 				"defname"		"The Razorback"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"58"
+// 			{
+// 				"defname"		"Jarate"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"59"
+// 			{
+// 				"defname"		"The Dead Ringer"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"60"
+// 			{
+// 				"defname"		"The Cloak and Dagger"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"61"
+// 			{
+// 				"defname"		"The Ambassador"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"94"
+// 			{
+// 				"defname"		"Texas Ten Gallon"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"95"
+// 			{
+// 				"defname"		"Engineer's Cap"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"96"
+// 			{
+// 				"defname"		"Officer's Ushanka"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"97"
+// 			{
+// 				"defname"		"Tough Guy's Toque"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"98"
+// 			{
+// 				"defname"		"Stainless Pot"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"99"
+// 			{
+// 				"defname"		"Tyrant's Helm"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"100"
+// 			{
+// 				"defname"		"Glengarry Bonnet"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"101"
+// 			{
+// 				"defname"		"Vintage Tyrolean"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"102"
+// 			{
+// 				"defname"		"Respectless Rubber Glove"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"103"
+// 			{
+// 				"defname"		"Camera Beard"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"104"
+// 			{
+// 				"defname"		"Otolaryngologist's Mirror"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"105"
+// 			{
+// 				"defname"		"Brigade Helm"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"106"
+// 			{
+// 				"defname"		"Bonk Helm"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"107"
+// 			{
+// 				"defname"		"Ye Olde Baker Boy"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"108"
+// 			{
+// 				"defname"		"Backbiter's Billycock"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"109"
+// 			{
+// 				"defname"		"Professional's Panama"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"110"
+// 			{
+// 				"defname"		"Master's Yellow Belt"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"111"
+// 			{
+// 				"defname"		"Baseball Bill's Sports Shine"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"115"
+// 			{
+// 				"defname"		"Mildly Disturbing Halloween Mask"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"116"
+// 			{
+// 				"defname"		"Ghastly Gibus"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"117"
+// 			{
+// 				"defname"		"Ritzy Rick's Hair Fixative"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"118"
+// 			{
+// 				"defname"		"Texas Slim's Dome Shine"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"120"
+// 			{
+// 				"defname"		"Scotsman's Stove Pipe"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"127"
+// 			{
+// 				"defname"		"The Direct Hit"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"128"
+// 			{
+// 				"defname"		"The Equalizer"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"129"
+// 			{
+// 				"defname"		"The Buff Banner"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"130"
+// 			{
+// 				"defname"		"The Scottish Resistance"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"131"
+// 			{
+// 				"defname"		"The Chargin' Targe"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"132"
+// 			{
+// 				"defname"		"The Eyelander"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"133"
+// 			{
+// 				"defname"		"The Gunboats"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"135"
+// 			{
+// 				"defname"		"Towering Pillar of Hats"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"137"
+// 			{
+// 				"defname"		"Noble Amassment of Hats"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"139"
+// 			{
+// 				"defname"		"Modest Pile of Hat"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"140"
+// 			{
+// 				"defname"		"The Wrangler"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"141"
+// 			{
+// 				"defname"		"The Frontier Justice"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"142"
+// 			{
+// 				"defname"		"The Gunslinger"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"143"
+// 			{
+// 				"defname"		"OSX Item"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"144"
+// 			{
+// 				"defname"		"Medic Mask"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"145"
+// 			{
+// 				"defname"		"Heavy Hair"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"146"
+// 			{
+// 				"defname"		"Demoman Hallmark"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"147"
+// 			{
+// 				"defname"		"Spy Noble Hair"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"148"
+// 			{
+// 				"defname"		"Engineer Welding Mask"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"150"
+// 			{
+// 				"defname"		"Scout Beanie"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"151"
+// 			{
+// 				"defname"		"Pyro Brain Sucker"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"152"
+// 			{
+// 				"defname"		"Soldier Samurai Hat"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"153"
+// 			{
+// 				"defname"		"The Homewrecker"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"154"
+// 			{
+// 				"defname"		"The Pain Train"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"155"
+// 			{
+// 				"defname"		"The Southern Hospitality"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"158"
+// 			{
+// 				"defname"		"Sniper Pith Helmet"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"159"
+// 			{
+// 				"defname"		"The Dalokohs Bar"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"163"
+// 			{
+// 				"defname"		"Crit-a-Cola"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"171"
+// 			{
+// 				"defname"		"The Tribalman's Shiv"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"172"
+// 			{
+// 				"defname"		"The Scotsman's Skullcutter"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"173"
+// 			{
+// 				"defname"		"The Vita-Saw"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"174"
+// 			{
+// 				"defname"		"Scout Whoopee Cap"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"175"
+// 			{
+// 				"defname"		"Pyro Monocle"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"177"
+// 			{
+// 				"defname"		"Medic Goggles"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"178"
+// 			{
+// 				"defname"		"Engineer Earmuffs"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"179"
+// 			{
+// 				"defname"		"Demoman Tricorne"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"180"
+// 			{
+// 				"defname"		"Spy Beret"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"181"
+// 			{
+// 				"defname"		"Sniper Fishing Hat"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"182"
+// 			{
+// 				"defname"		"Pyro Helm"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"183"
+// 			{
+// 				"defname"		"Soldier Drill Hat"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"184"
+// 			{
+// 				"defname"		"Medic Gatsby"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"185"
+// 			{
+// 				"defname"		"Heavy Do-rag"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"189"
+// 			{
+// 				"defname"		"Parasite Hat"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"213"
+// 			{
+// 				"defname"		"The Attendant"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"214"
+// 			{
+// 				"defname"		"The Powerjack"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"215"
+// 			{
+// 				"defname"		"The Degreaser"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"216"
+// 			{
+// 				"defname"		"Rimmed Raincatcher"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"219"
+// 			{
+// 				"defname"		"The Milkman"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"220"
+// 			{
+// 				"defname"		"The Shortstop"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"221"
+// 			{
+// 				"defname"		"The Holy Mackerel"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"222"
+// 			{
+// 				"defname"		"Mad Milk"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"223"
+// 			{
+// 				"defname"		"The Familiar Fez"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"224"
+// 			{
+// 				"defname"		"L'Etranger"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"225"
+// 			{
+// 				"defname"		"Your Eternal Reward"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"226"
+// 			{
+// 				"defname"		"The Battalion's Backup"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"227"
+// 			{
+// 				"defname"		"The Grenadier's Softcap"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"228"
+// 			{
+// 				"defname"		"The Black Box"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"229"
+// 			{
+// 				"defname"		"Ol' Snaggletooth"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"230"
+// 			{
+// 				"defname"		"The Sydney Sleeper"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"231"
+// 			{
+// 				"defname"		"Darwin's Danger Shield"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"232"
+// 			{
+// 				"defname"		"The Bushwacka"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"237"
+// 			{
+// 				"defname"		"Rocket Jumper"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"239"
+// 			{
+// 				"defname"		"Gloves of Running Urgently"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"246"
+// 			{
+// 				"defname"		"Pugilist's Protector"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"247"
+// 			{
+// 				"defname"		"Old Guadalajara"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"248"
+// 			{
+// 				"defname"		"Napper's Respite"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"249"
+// 			{
+// 				"defname"		"Bombing Run"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"250"
+// 			{
+// 				"defname"		"Chieftain's Challenge"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"251"
+// 			{
+// 				"defname"		"Stout Shako"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"252"
+// 			{
+// 				"defname"		"Dr's Dapper Topper"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"253"
+// 			{
+// 				"defname"		"Handyman's Handle"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"254"
+// 			{
+// 				"defname"		"Hard Counter"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"255"
+// 			{
+// 				"defname"		"Sober Stuntman"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"259"
+// 			{
+// 				"defname"		"Carouser's Capotain"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"261"
+// 			{
+// 				"defname"		"Mann Co. Cap"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"265"
+// 			{
+// 				"defname"		"Stickybomb Jumper"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"266"
+// 			{
+// 				"defname"		"The Horseless Headless Horseman's Headtaker"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"278"
+// 			{
+// 				"defname"		"Horseless Headless Horseman's Head"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"279"
+// 			{
+// 				"defname"		"Ghastly Gibus 2010"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"287"
+// 			{
+// 				"defname"		"Spine-Chilling Skull"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 			"289"
+// 			{
+// 				"defname"		"Voodoo Juju"
+// 				"flag_cannot_trade"		"1"
+// 			}
+// 		}
+// 		
+// 	}
+// 
+// 	"2"
+// 	{
+// 		"name"				"Cyber Cafe or School Accounts"
+// 		"packages"
+// 		{	// steam package IDs as keys and "1" for all values. Set a package to "0" to turn off drops for that package
+// 			"4"		"1"	 // cyber cafe
+// 			"49"	"1"	 // school
+// 		}
+// 		
+// 		"items"
+// 		{
+// 			// item descriptions as used in Upload Item
+// 			
+// 			// item descriptions must be unique and may never be renumbered. 
+// 			// If you are adding one, add it at the end
+// 			"35"
+// 			{
+// 				"defname"		"The Kritzkrieg"
+// 			}
+// 			"36"
+// 			{
+// 				"defname"		"The Blutsauger"
+// 			}
+// 			"37"
+// 			{
+// 				"defname"		"The Ubersaw"
+// 			}
+// 			"38"
+// 			{
+// 				"defname"		"The Axtinguisher"
+// 			}
+// 			"39"
+// 			{
+// 				"defname"		"The Flare Gun"
+// 			}
+// 			"40"
+// 			{
+// 				"defname"		"The Backburner"
+// 			}
+// 			"41"
+// 			{
+// 				"defname"		"Natascha"
+// 			}
+// 			"42"
+// 			{
+// 				"defname"		"The Sandvich"
+// 			}
+// 			"43"
+// 			{
+// 				"defname"		"The Killing Gloves of Boxing"
+// 			}
+// 			"44"
+// 			{
+// 				"defname"		"The Sandman"
+// 			}
+// 			"45"
+// 			{
+// 				"defname"		"The Force-a-Nature"
+// 			}
+// 			"46"
+// 			{
+// 				"defname"		"Bonk! Atomic Punch"
+// 			}
+// 			"56"
+// 			{
+// 				"defname"		"The Huntsman"
+// 			}
+// 			"57"
+// 			{
+// 				"defname"		"The Razorback"
+// 			}
+// 			"58"
+// 			{
+// 				"defname"		"Jarate"
+// 			}
+// 			"59"
+// 			{
+// 				"defname"		"The Dead Ringer"
+// 			}
+// 			"60"
+// 			{
+// 				"defname"		"The Cloak and Dagger"
+// 			}
+// 			"61"
+// 			{
+// 				"defname"		"The Ambassador"
+// 			}
+// 			"127"
+// 			{
+// 				"defname"		"The Direct Hit"
+// 			}
+// 			"128"
+// 			{
+// 				"defname"		"The Equalizer"
+// 			}
+// 			"129"
+// 			{
+// 				"defname"		"The Buff Banner"
+// 			}
+// 			"130"
+// 			{
+// 				"defname"		"The Scottish Resistance"
+// 			}
+// 			"131"
+// 			{
+// 				"defname"		"The Chargin' Targe"
+// 			}
+// 			"132"
+// 			{
+// 				"defname"		"The Eyelander"
+// 			}
+// 			"140"
+// 			{
+// 				"defname"		"The Wrangler"
+// 			}
+// 			"141"
+// 			{
+// 				"defname"		"The Frontier Justice"
+// 			}
+// 			"142"
+// 			{
+// 				"defname"		"The Gunslinger"
+// 			}
+// 		}
+// 	}
+// 	
+// 	"13"
+// 	{
+// 		"name"				"Rift Developer Package"
+// 		"packages"
+// 		{	// steam package IDs as keys and "1" for all values. Set a package to "0" to turn off drops for that package
+// 			"500069"	"1"
+// 		}
+// 		
+// 		"items"
+// 		{
+// 			// item descriptions as used in Upload Item
+// 			
+// 			// item descriptions must be unique and may never be renumbered. 
+// 			// If you are adding one, add it at the end
+// 			"1"
+// 			{
+// 				"defname"		"Sharpened Volcano Fragment"
+// 				"qualityname"		"selfmade"
+// 			}
+// 			
+// 			"2"
+// 			{
+// 				"defname"		"Sun-on-a-Stick"
+// 				"qualityname"		"selfmade"
+// 			}
+// 		}
+// 	}
+}
+
+

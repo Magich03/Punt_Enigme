@@ -1,0 +1,27 @@
+// Choreo version 1
+actor "molly"
+{
+  channel "vo"
+  {
+    event speak "LobbyLadyVO.Finale_Final_00"
+    {
+      time 0.113333 2.597868
+      param "LobbyLadyVO.Finale_Final_00"
+      fixedlength
+      cctype "cc_master"
+      cctoken ""
+    }
+  }
+}
+
+scalesettings
+{
+  "CChoreoView" "100"
+  "RampTool" "100"
+  "ExpressionTool" "100"
+  "GestureTool" "100"
+  "SceneRampTool" "100"
+}
+fps 60
+snap off
+ignorePhonemes off

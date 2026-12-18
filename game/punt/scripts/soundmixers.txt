@@ -1,0 +1,202 @@
+// Halflife 2 custom sound mixers.
+// These Sound Mixers are referenced by name from Soundscapes, and are used to provide
+// custom volume control over various sound categories, called 'mix groups'
+
+// "GROUPRULES" specifies the rules for inclusion of a sound in a mix group.
+// Rules are checked sequentially (from top to bottom). All fields must match
+// in a row in order for a sound to match the group.  A sound my be included 
+// in up to 8 mix groups.
+
+// LIMITS: 
+//		up to 64 unique mix groups
+//		up to 76 group rules entries
+//		up to 32 sound mixers
+//		all strings are limited to 31 characters!
+
+// NOTE2: at runtime, you can display the classname of the sound source by
+// setting snd_showclassname 1 in the console.
+
+// NOTE3: main character dialog during critical scenes is ducked using a separate code path which, when
+// active, temporarilly disables mixer ducking (prevent double ducking).  
+// Lower priority sounds are ducked by higher priority sounds, if "is ducked" is enabled. 
+// Only sounds with "causes ducking" enabled can cause a lower priority sound to be ducked.
+
+"MixGroups"
+{
+// NOTE: order these from least general to most general
+
+//							directory or .wav		classname									
+//	group name				name substring			substring	chan		sndlvl_min	sndlvl_max	priority	Ducked	Ducking	Percent	 Threshold
+//  ---------				------------------		---------	-----------	----------	----------	--------	------	-------	-------	 ---------
+
+	"VOIP"					"?VoiceSfx"				""			""				""		""			"60"		"0"		"0"		"100"	"40"
+	"UI"					"ui/"					""			""				""		""			"60"		"0"		"0"		"100"	"40"
+	"Commentary"			"commentary/"			""			""				""		""			"60"		"0"     "0"		"100"	"40"
+	"AnnouncerVO"			"vo/announcer/"			""			""				""		""			"60"		"0"		"0"		"100"	"40"
+	"NarthexVOX"	"vo/vox/"	""	""	""	""	"60"	"0"	"0"	"100"	"40"
+	"RadioComms"			"vo/punt_sp_finale/"	""			""				""		""			"60"		"0"		"0"		"100"	"40"
+	"MollyVO"			"molly_"	""			""				""		""			"60"		"0"		"0"		"100"	"40"
+	"Music"					"music/"				""			""				""		""			"60"		"0"		"0"		"75"	"40"
+
+	"Bullethit"				"impact_bullet"			""			""				""		""			"60"		"0"		"0"		"100"	"40"
+	"Bulletmiss"			"nearmiss"				""			""				""		""			"60"		"0"		"0"		"100"	"40"
+	"Explosions"			"explo"					""			""				"120"	""			"60"		"0"		"0"		"100"	"40"
+
+	"Footsteps"				"Step"					""			""				""		""			"20"		"0"		"0"		"1"		"1"
+	"Footsteps"				"player/footsteps/"		""			""				""		""			"20"		"0"		"0"		"1"		"1"
+
+	"Player_Fall"			"player_fall_whoosh_lp"	""			""				""		""			"20"		"1"		"0"		"1"		"1"
+	"Player_Weapons_Loud"	"echo_launch_var"		""			""				""		""			"99"		"0"		"1"		"100"	"4"
+	"Player_Weapons_Tail"	"echo_launchtail"		""			""				""		""			"70"		"0"		"0"		"100"	"40"
+	"Player_Weapons"		"weapon"				""			""				""		""			"20"		"0"		"0"		"1"		"1"
+	"Player"				"player/"				"Player"	""				""		""			"20"		"1"		"0"		"1"		"1"
+
+	"NPC_Voice"				"vo"					""			""				""		""			"20"		"1"		"0"		"1"		"1"
+	"NPC_Weapons_Loud"		""						"NPC"		"CHAN_WEAPON"	"140"	""			"60"		"0"		"0"		"100"	"40"
+	"NPC_Weapons"			""						"NPC"		""				""		""			"20"		"1"		"0"		"1"		"1"
+	"NPC_Body"				""						"NPC"		""				""		""			"20"		"1"		"0"		"1"		"1"
+	"NPC_Looping"			""						"NPC"		""				""		""			"20"		"1"		"0"		"1"		"1"
+	"NPC"					""						"NPC"		""				""		""			"60"		"0"		"0"		"100"	"40"
+
+	"Beams"					"beam"					""			""				"40"	""			"60"		"0"		"1"		"100"	"30"
+	"Beams"					"laser"					""			""				"40"	""			"60"		"0"		"0"		"100"	"40"
+
+	"Ambient"				"ambien"				""			""				""		""			"20"		"1"		"0"		"1"		"1"
+	"Trains"				"plats/"				""			""				""		""			"60"		"0"		"0"		"100"	"40"
+	"Doors"					"doors/"				""			""				""		""			"20"		"1"		"0"		"1"		"1"
+	"Buttons"				"buttons/"				""			""				""		""			"20"		"1"		"0"		"1"		"1"
+	"Items"					"items/"				""			""				""		""			"20"		"1"		"0"		"1"		"1"
+	"Vehicles"				"vehicles/"				""			""				""		""			"60"		"0"		"0"		"68"	"40"
+
+	"Physics"				"physics/"				""			""				""		""			"20"		"1"		"0"		"1"		"1"
+
+	"Dialog"				"combined/"				""			""				""		""			"60"		"0"		"0"		"100"	"20"
+	"Combat"				"explo"					""			""				"110"	""			"60"		"0"		"0"		"110"	"15"
+	"Weapons"				"weapon"				""			""				"120"	""			"60"		"0"		"1"		"110"	"15"
+
+	"All"					""						""			""				""		""			"60"		"0"		"0"		"100"	"40"
+}
+
+
+//----------------------------------------------------------------
+// first 3 fields are multipliers, last 2 are additive
+//							vol		level	dsp		solo mute
+"SoundMixers"
+{
+	"Default_Mix"
+	{
+	"NarthexVOX"	"0.95"	"1.0"	"0.0"	"0"	"0"
+	"VOIP"					"0.6"	"1.0"	"2.0"	"0"	"0"
+	"Commentary"			"0.7"	"1.0"	"1.0"	"0"	"0"
+	"AnnouncerVO"			"0.9"	"1.0"	"2.0"	"0"	"0"
+	"RadioComms"			"0.9"	"1.0"	"0.0"	"0"	"0"
+	"MollyVO"			"0.9"	"1.0"	"0.0"	"0"	"0"
+	"Music"					"0.5"	"1.0"	"0.0"	"0"	"0"
+
+	"Bullethit"				"0.6"	"1.0"	"2.0"	"0"	"0"
+	"Bulletmiss"			"0.6"	"1.0"	"1.0"	"0"	"0"
+	"Explosions"			"0.6"	"1.0"	"1.0"	"0"	"0"
+
+	"Footsteps"				"0.13"	"1.0"	"3.0"	"0"	"0"
+
+	"Player_Fall"			"0.6"	"1.0"	"0.0"	"0"	"0"
+	"Player_Weapons_Loud"	"0.65"	"1.0"	"2.25"	"0"	"0"
+	"Player_Weapons_Tail"	"0.9"	"1.0"	"1.15"	"0"	"0"
+	"Player_Weapons"		"0.5"	"1.0"	"1.5"	"0"	"0"
+	"Player"				"0.7"	"1.0"	"1.3"	"0"	"0"
+
+	"NPC_Voice"				"0.6"	"1.0"	"1.5"	"0"	"0"
+	"NPC_Weapons_Loud"		"0.6"	"1.0"	"2.0"	"0"	"0"
+	"NPC_Weapons"			"0.6"	"1.0"	"2.0"	"0"	"0"
+	"NPC_Body"				"0.6"	"1.0"	"2.0"	"0"	"0"
+	"NPC_Looping"			"0.6"	"1.0"	"2.0"	"0"	"0"
+	"NPC"					"0.6"	"1.0"	"2.0"	"0"	"0"
+
+	"Ambient"				"0.3"	"1.0"	"1.5"	"0"	"0"
+	"Trains"				"0.6"	"1.0"	"2.0"	"0"	"0"
+	"Doors"					"0.6"	"1.0"	"2.2"	"0"	"0"
+
+	"Beep"					"0.6"	"1.0"	"2.0"	"0"	"0"
+	"Buttons"				"0.6"	"1.0"	"2.0"	"0"	"0"
+	"Items"					"0.6"	"1.0"	"1.5"	"0"	"0"
+	"Beams"					"0.6"	"1.0"	"2.0"	"0"	"0"
+	"Vehicles"				"0.6"	"1.0"	"1.5"	"0"	"0"
+
+	"UI"					"1.0"	"1.0"	"0.0"	"0"	"0"
+
+	"Physics"				"1.0"	"1.0"	"3.0"	"0"	"0"
+	"Dialog"				"0.6"	"1.0"	"2.3"	"0"	"0"
+	"Combat"				"0.6"	"1.0"	"1.0"	"0"	"0"
+	"Weapons"				"0.7"	"1.0"	"1.5"	"0"	"0"
+
+	"All"					"0.6"	"1.0"	"1.5"	"0"	"0"
+	}
+
+//
+//
+
+	"Silent_Mix"
+	{
+	"NarthexVOX"	"0.0"	"0.0"	"0.0"	"0"	"0"
+	"RadioComms"	"0.0"	"0.0"	"0.0"	"0"	"0"
+	"MollyVO"	"0.0"	"0.0"	"0.0"	"0"	"0"
+	"VOIP"					"0.0"	"0.0"	"0.0"	"0"	"0"
+	"Commentary"			"0.0"	"0.0"	"0.0"	"0"	"0"
+	"AnnouncerVO"			"0.0"	"0.0"	"0.0"	"0"	"0"
+	"Music"					"0.6"	"1.0"	"0.0"	"0"	"0"
+
+	"Bullethit"				"0.0"	"0.0"	"0.0"	"0"	"0"
+	"Bulletmiss"			"0.0"	"0.0"	"0.0"	"0"	"0"
+	"Explosions"			"0.0"	"0.0"	"0.0"	"0"	"0"
+
+	"Player_Fall"			"0.0"	"0.0"	"0.0"	"0"	"0"
+	"Player_Weapons_Loud"	"0.0"	"0.0"	"0.0"	"0"	"0"
+	"Player_Weapons"		"0.0"	"0.0"	"0.0"	"0"	"0"
+	"Player"				"0.0"	"0.0"	"0.0"	"0"	"0"
+
+	"NPC_Voice"				"0.0"	"0.0"	"0.0"	"0"	"0"
+	"NPC_Weapons_Loud"		"0.0"	"0.0"	"0.0"	"0"	"0"
+	"NPC_Weapons"			"0.0"	"0.0"	"0.0"	"0"	"0"
+	"NPC_Body"				"0.0"	"0.0"	"0.0"	"0"	"0"
+	"NPC_Looping"			"0.0"	"0.0"	"0.0"	"0"	"0"
+	"NPC"					"0.0"	"0.0"	"0.0"	"0"	"0"
+
+	"Ambient"				"0.0"	"0.0"	"0.0"	"0"	"0"
+	"Trains"				"0.0"	"0.0"	"0.0"	"0"	"0"
+	"Doors"					"0.0"	"0.0"	"0.0"	"0"	"0"
+	"Beep"					"0.0"	"0.0"	"0.0"	"0"	"0"
+	"Buttons"				"0.0"	"0.0"	"0.0"	"0"	"0"
+	"Items"					"0.0"	"0.0"	"0.0"	"0"	"0"
+	"Beams"					"0.0"	"0.0"	"0.0"	"0"	"0"
+	"Vehicles"				"0.0"	"0.0"	"0.0"	"0"	"0"
+
+	"UI"					"1.0"	"1.0"	"0.0"	"0"	"0"
+
+	"Physics"				"0.0"	"0.0"	"0.0"	"0"	"0"
+	"Dialog"				"0.0"	"0.0"	"0.0"	"0"	"0"
+	"Combat"				"0.0"	"0.0"	"0.0"	"0"	"0"
+	"Weapons"				"0.0"	"0.0"	"0.0"	"0"	"0"
+
+	"All"					"0.0"	"0.0"	"0.0"	"0"	"0"
+	}
+}
+
+//----------------------------------------------------------------
+// first 3 fields are multipliers, last 2 are additive
+//                 vol level dsp solo mute
+
+"MixLayers"
+{
+	"NarthexDialogue"
+	{
+		"Music"	"0.45"	"1.0"	"1.0"	"0"	"0"
+	}
+}
+
+"LayerTriggers"
+{
+	"NarthexDialogue"	"MollyVO"	"0.001"	"1.0"	"0.12"	"0.75"
+	"NarthexDialogue"	"RadioComms"	"0.001"	"1.0"	"0.12"	"0.75"
+	"NarthexDialogue"	"NarthexVOX"	"0.001"	"1.0"	"0.12"	"0.75"
+	"NarthexDialogue"	"AnnouncerVO"	"0.001"	"1.0"	"0.12"	"0.75"
+}

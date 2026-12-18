@@ -1,0 +1,32 @@
+// Xbox Audio Configuration
+
+"AudioRules"
+{
+	"sound/music/"
+	{
+		"xmaQuality"	"75"
+		"xmaSeekTable"	"1"
+	}
+
+
+	"sound/commentary/"
+	{
+		"forceto22K"	"1"
+	}
+
+	"sound/ambient/"
+	{
+		"forceto22K"	"1"
+	}
+
+	"sound/vo"
+	{
+		"forceto22K"	"1"
+		"xmaSeekTable"	"1"
+	}
+	
+	"sound/playonce"
+	{
+		"xmaSeekTable"	"1"
+	}
+}

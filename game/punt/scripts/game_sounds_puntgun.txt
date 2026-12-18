@@ -1,0 +1,85 @@
+"Weapon_punt.Equip"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.25"
+	"soundlevel"		"SNDLVL_50db"
+	"pitch"			"PITCH_NORM"
+	"wave"			"weapon_ambient/wpn_portalgun_activation_01.wav"
+}
+
+"Weapon_Puntgun.Pickup"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1.0"
+	"soundlevel"		"SNDLVL_50db"
+	"pitch"			"PITCH_NORM"
+	"wave"			"weapons/echo/echo_pickup.wav"
+}
+
+"Weapon_Puntgun.Launch"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1.0"
+	"soundlevel"		"SNDLVL_20db"
+	"pitch"	  "95,110"
+	"rndwave"
+	{
+		"wave"	"weapons/echo/echo_launch_var1.wav"
+		"wave"	"weapons/echo/echo_launch_var2.wav"
+		"wave"	"weapons/echo/echo_launch_var3.wav"
+		"wave"	"weapons/echo/echo_launch_var4.wav"
+		"wave"	"weapons/echo/echo_launch_var5.wav"
+		"wave"	"weapons/echo/echo_launch_var6.wav"
+		"wave"	"weapons/echo/echo_launch_var7.wav"
+		"wave"	"weapons/echo/echo_launch_var8.wav"
+	}
+}
+
+
+"Weapon_Puntgun.TooHeavy"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.5"
+	"soundlevel"		"SNDLVL_50db"
+	"pitch"			"PITCH_NORM"
+	"wave"			"weapons/echo/tooheavy.wav"
+}
+
+"Weapon_Puntgun.HoldSound"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"2.0"
+	"soundlevel"		"SNDLVL_50db"
+	"pitch"			"PITCH_NORM"
+	"wave"			"weapons/echo/hold_loop.wav"
+}
+
+
+"Weapon_Puntgun.DryFire"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.5"
+	"soundlevel"		"SNDLVL_50db"
+	"pitch"			"PITCH_NORM"
+	"wave"			"weapons/echo/echo_dryfire.wav"
+}
+
+
+"Weapon_Puntgun.NoPickup"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1.0"
+	"soundlevel"		"SNDLVL_50db"
+	"pitch"			"PITCH_NORM"
+	"wave"			"buttons/combine_button2.wav"
+}
+
+
+"Weapon_Puntgun.Fizzle"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1.0"
+	"soundlevel"		"SNDLVL_50db"
+	"pitch"			"PITCH_NORM"
+	"wave"			"weapons/echo/fizzle.wav"
+}

@@ -1,0 +1,12 @@
+//--------------------------------------------------------
+//
+// This file contains all the scripted lessons used by 
+// the game instructor.
+//
+//--------------------------------------------------------
+
+
+"instructor_lessons"
+{
+
+}

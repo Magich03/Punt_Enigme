@@ -1,0 +1,5 @@
+soundscapes_manifest
+{
+	"file"		"scripts/soundscapes/soundscapes_dev.txt"
+	"file"		"scripts/soundscapes/soundscapes_punt.txt"
+}

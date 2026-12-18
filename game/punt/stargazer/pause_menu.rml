@@ -1,0 +1,22 @@
+<rml>
+	<head>
+		<title>PUNT</title>
+		<link type="text/rcss" href="assets/style_base.rcss"/>
+		<link type="text/rcss" href="assets/style_punt.rcss"/>
+	</head>
+	<body data-model="punt">
+		<div class="centered-max-size-flex transparent-background">
+			<div class="dark-background centerbox actions">
+				<h1 class="paused">The game is paused.</h1>
+				<button id="resume" data-event-click="resume()">Resume</button>
+				<button id="save" data-event-click="go('save')">Save Game</button>
+				<button id="load" data-event-click="go('load')">Load Game</button>
+				<button id="restart" data-event-click="restart_level()">Restart Level</button>
+				<button id="chapters" data-event-click="go('chapters')">Chapter Select</button>
+				<button id="options" data-event-click="go('options')">Options</button>
+				<button id="disconnect" data-event-click="main_menu()">Exit to Menu</button>
+				<button id="exit" data-event-click="quit()">Quit Game</button>
+			</div>
+		</div>
+	</body>
+</rml>

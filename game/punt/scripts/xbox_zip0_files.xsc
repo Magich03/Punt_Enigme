@@ -1,0 +1,8 @@
+"sound/plats/*.*"
+"sound/playonce/scripted_sequences/*.*"
+"sound/world/robot_parts/*.*"
+"sound/physics/*.*"                                               
+"sound/player/*.*"                                               
+"sound/buttons/*.*"
+
+"*.ani"

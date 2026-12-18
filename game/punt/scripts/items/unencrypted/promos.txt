@@ -1,0 +1,163 @@
+"promos"
+{
+	// the list of all promotional item giveaways we have run with the
+	// promo system. Do not reuse numbers. If you need to disable a
+	// promo, just set the max item count to 0 in that promo's config block.
+	"1"
+	{
+		"name"				"Potato Pack - Amnesia"
+		"max_item_count"	"100000"
+		"webapi_key_id"		"3217" // public
+		"item"
+		{
+			"level"	"50"
+			"quantity"	"1"
+			"defname"	"Flag Amnesia"
+			"qualityname"	"unique"			
+		}
+	}
+	"2"
+	{
+		"name"				"Potato Pack - Audiosurf"
+		"max_item_count"	"100000"
+		"webapi_key_id"		"3217" // public
+		"item"
+		{
+			"level"	"50"
+			"quantity"	"1"
+			"defname"	"Flag Audiosurf"
+			"qualityname"	"unique"			
+		}
+	}
+	"3"
+	{
+		"name"				"Potato Pack - Bittrip"
+		"max_item_count"	"100000"
+		"webapi_key_id"		"3217" // public
+		"item"
+		{
+			"level"	"50"
+			"quantity"	"1"
+			"defname"	"Flag Bittrip"
+			"qualityname"	"unique"			
+		}
+	}
+	"4"
+	{
+		"name"				"Potato Pack - Cogs"
+		"max_item_count"	"100000"
+		"webapi_key_id"		"3217" // public
+		"item"
+		{
+			"level"	"50"
+			"quantity"	"1"
+			"defname"	"Flag Cogs"
+			"qualityname"	"unique"			
+		}
+	}
+	"5"
+	{
+		"name"				"Potato Pack - Dejobaan"
+		"max_item_count"	"100000"
+		"webapi_key_id"		"3217" // public
+		"item"
+		{
+			"level"	"50"
+			"quantity"	"1"
+			"defname"	"Flag Dejobaan"
+			"qualityname"	"unique"			
+		}
+	}
+	"6"
+	{
+		"name"				"Potato Pack - Hiddenpath"
+		"max_item_count"	"100000"
+		"webapi_key_id"		"3217" // public
+		"item"
+		{
+			"level"	"50"
+			"quantity"	"1"
+			"defname"	"Flag HiddenPath"
+			"qualityname"	"unique"			
+		}
+	}
+	"7"
+	{
+		"name"				"Potato Pack - KillingFloor"
+		"max_item_count"	"100000"
+		"webapi_key_id"		"3217" // public
+		"item"
+		{
+			"level"	"50"
+			"quantity"	"1"
+			"defname"	"Flag KillingFloor"
+			"qualityname"	"unique"			
+		}
+	}
+
+	"8"
+	{
+		"name"				"Potato Pack - Flag aaaAA"
+		"max_item_count"	"100000"
+		"webapi_key_id"		"3217" // public
+		"item"
+		{
+			"level"	"50"
+			"quantity"	"1"
+			"defname"	"Flag aaaAA"
+			"qualityname"	"unique"			
+		}
+	}
+	"9"
+	{
+		"name"				"Potato Pack - Flag The Ball"
+		"max_item_count"	"100000"
+		"webapi_key_id"		"3217" // public
+		"item"
+		{
+			"level"	"50"
+			"quantity"	"1"
+			"defname"	"Flag The Ball"
+			"qualityname"	"unique"			
+		}
+	}
+	"10"
+	{
+		"name"				"Potato Pack - Flag Super Meat Boy"
+		"max_item_count"	"100000"
+		"webapi_key_id"		"3217" // public
+		"item"
+		{
+			"level"	"50"
+			"quantity"	"1"
+			"defname"	"Flag Super Meat Boy"
+			"qualityname"	"unique"			
+		}
+	}
+	"11"
+	{
+		"name"				"Potato Pack - Flag Toki Tori"
+		"max_item_count"	"100000"
+		"webapi_key_id"		"3217" // public
+		"item"
+		{
+			"level"	"50"
+			"quantity"	"1"
+			"defname"	"Flag Toki Tori"
+			"qualityname"	"unique"			
+		}
+	}
+	"12"
+	{
+		"name"				"Potato Pack - Flag The Wonderful"
+		"max_item_count"	"100000"
+		"webapi_key_id"		"3217" // public
+		"item"
+		{
+			"level"	"50"
+			"quantity"	"1"
+			"defname"	"Flag The Wonderful"
+			"qualityname"	"unique"			
+		}
+	}
+}

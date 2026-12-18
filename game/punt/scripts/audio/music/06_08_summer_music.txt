@@ -1,0 +1,36 @@
+//***************
+// Summer Music
+//***************
+
+"PUNT.sp_06_07_Warmth"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+	
+	"soundlevel"	"SNDLVL_NONE"
+	
+	"wave"			"#music/punt_sp_06_7_Warmth.wav"
+}
+
+"PUNT.sp_07_08_Wonder"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+	
+	"soundlevel"	"SNDLVL_NONE"
+	
+	"wave"			"#music/punt_sp_07_8_Wonder.wav"
+}
+
+"PUNT.sp_08_09_SecretWaters"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+	
+	"soundlevel"	"SNDLVL_NONE"
+	
+	"wave"			"#music/punt_sp_08_9_Secret_Waters.wav"
+}

@@ -1,0 +1,34 @@
+// Gunless Wounded Weapon
+
+WeaponData
+{
+	// Weapon data is loaded by both the Game and Client DLLs.
+	"printname"					"Wounded"
+	"viewmodel"					"models/weapons/gunless/v_gunless_wounded.mdl"
+	"playermodel"				"models/weapons/puntgun/w_puntgun.mdl"
+	"anim_prefix"				"mp5"
+	"PlayerAnimationExtension"	"mp5"
+	"bucket"					"0"
+	"bucket_position"			"1"
+	"bucket_360"				"2"
+	"bucket_position_360"		"1"
+	"clip_size"					"1"
+	"clip2_size"				"0"
+	"primary_ammo"				"None"
+	"secondary_ammo"			"None"
+	"default_clip"				"0"
+	"default_clip2"				"0"
+	"weight"					"0"
+	"autoswitchto"				"0"
+	"autoswitchfrom"			"0"
+	"item_flags"				"2"
+
+	SoundData
+	{
+	}
+
+	// Weapon Sprite data is loaded by the Client DLL.
+	TextureData
+	{
+	}
+}

@@ -1,0 +1,49 @@
+<rml>
+	<head>
+		<link type="text/rcss" href="assets/style_base.rcss"/>
+		<link type="text/rcss" href="assets/style_punt.rcss"/>
+		<link type="text/rcss" href="assets/style_menu.rcss"/>
+	</head>
+	<body>
+		<div id="chapter-screen" class="chapter-screen" data-if="!confirm &amp;&amp; page == 'chapters'">
+			<div class="chapter-header">
+				<h1 class="chapter-heading">Select Chapter</h1>
+				<button id="other-maps" class="small extra-maps" data-if="extra_chapter >= 0"
+					data-class-active="chapter_index == extra_chapter"
+					data-event-click="select_chapter(extra_chapter)">{{ extra_title }}</button>
+			</div>
+			<div class="chapter-content" data-if="chapter_index >= 0">
+				<div class="chapter-nav">
+					<button class="chapter-choice" data-for="ch, idx : chapters"
+						data-attr-id="'chapter-choice-' + idx" data-class-current="idx == chapter_index" data-class-extra="idx == extra_chapter"
+						data-event-click="select_chapter(idx)">{{ ch.title }}</button>
+				</div>
+				<div class="chapter-main">
+					<div class="chapter-levels">
+						<h2 class="chapter-title">{{ chapter_title }}</h2>
+						<button class="mission-choice" data-for="mission, idx : chapter_missions"
+							data-attr-id="'mission-choice-' + idx" data-class-current="idx == mission_index"
+							data-event-click="select_mission(idx)">{{ mission.label }}</button>
+					</div>
+					<div id="chapter-preview" class="chapter-preview" data-if="mission_preview != ''">
+						<img id="mission-preview-image" class="mission-image" alt="" data-attr-src="mission_preview"/>
+						<div class="chapter-selection">
+							<span class="mission-title">{{ mission_title }}</span>
+						</div>
+					</div>
+				</div>
+			</div>
+			<p class="empty chapter-empty" data-if="chapter_index < 0">No chapters are installed.</p>
+			<div class="chapter-footer">
+				<button id="chapters-back" class="small" data-event-click="back()">Back</button>
+				<div class="map-pages" data-if="mission_pages > 1">
+					<button class="small" id="maps-prev" data-attr-disabled="mission_page == 0" data-event-click="mission_page_step(-1)">Prev</button>
+					<span>{{ mission_page + 1 }} / {{ mission_pages }}</span>
+					<button class="small" id="maps-next" data-attr-disabled="mission_page + 1 >= mission_pages" data-event-click="mission_page_step(1)">Next</button>
+				</div>
+				<button id="play-chapter-level" class="small primary" data-if="mission_index >= 0"
+					data-event-click="play_mission()">Play Level</button>
+			</div>
+		</div>
+	</body>
+</rml>

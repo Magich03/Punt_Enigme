@@ -1,0 +1,24 @@
+<rml>
+	<head>
+		<link type="text/rcss" href="assets/style_base.rcss"/>
+		<link type="text/rcss" href="assets/style_punt.rcss"/>
+		<link type="text/rcss" href="assets/style_menu.rcss"/>
+	</head>
+	<body>
+		<div class="panel" data-if="!confirm &amp;&amp; page == 'load'">
+			<div class="save-header"><h1 class="heading">Load Game</h1><span class="save-status">{{ save_status }}</span></div>
+			<div class="scroll save-list" id="load-list">
+				<button class="save" data-attr-id="'load-row-' + i" data-for="s, i : saves" data-class-selected="i == selected_save" data-event-click="select_save(i)" data-event-dblclick="load_save()">
+					<span class="title">{{ s.title }}</span><span class="kind">{{ s.kind }}</span>
+					<span class="comment">{{ s.comment }}</span><span class="time">{{ s.time }}</span>
+				</button>
+				<p class="empty" data-if="!has_saves">No saved games.</p>
+			</div>
+			<div class="footer">
+				<button id="load-back" class="small" data-event-click="back()">Back</button>
+				<button id="load-delete" class="small danger" data-if="selected_save >= 0" data-event-click="delete_save()">Delete</button>
+				<button id="load-accept" class="small primary" data-if="selected_save >= 0" data-event-click="load_save()">Load</button>
+			</div>
+		</div>
+	</body>
+</rml>

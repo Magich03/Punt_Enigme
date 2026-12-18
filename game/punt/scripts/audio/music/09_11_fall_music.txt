@@ -1,0 +1,47 @@
+//***************
+// Fall Music
+//***************
+
+"PUNT.sp_09_10_Sinister"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+	
+	"soundlevel"	"SNDLVL_NONE"
+	
+	"wave"			"#music/punt_sp_09_10_Sinister.wav"
+}
+
+"PUNT.sp_10_11_ClassicMystery"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+	
+	"soundlevel"	"SNDLVL_NONE"
+	
+	"wave"			"#music/punt_sp_10_11_Classic_Mystery.wav"
+}
+
+"PUNT.sp_11_1_12_Despair"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+	
+	"soundlevel"	"SNDLVL_NONE"
+	
+	"wave"			"#music/punt_sp_11_1_12_Despair.wav"
+}
+
+"PUNT.sp_11_2_13_Despair"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+	
+	"soundlevel"	"SNDLVL_NONE"
+	
+	"wave"			"#music/punt_sp_11_2_13_Despair.wav"
+}

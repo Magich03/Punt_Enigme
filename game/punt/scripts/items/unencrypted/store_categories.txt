@@ -1,0 +1,37 @@
+"categories"
+{
+	"1"
+	{
+		"Home"
+		{
+			"home"	"1"
+			"tab_text" "#Store_Home"
+			"page_res" "Resource/UI/econ/StoreHome.res"
+		}
+		"Skin"
+		{
+			"tab_text"	"#Store_Skins"
+			"page_class"	"CStorePage"
+		}
+		"Headgear"
+		{
+			"tab_text"	"#Store_Headgear"
+			"page_class"	"CStorePage"
+		}
+		"Misc"
+		{
+			"tab_text"	"#Store_Misc"
+			"page_class"	"CStorePage"
+		}
+		"Gesture"
+		{
+			"tab_text"	"#Store_Gestures"
+			"page_class"	"CStorePage"
+		}
+		"Bundle"
+		{
+			"tab_text"	"#Store_Bundles"
+			"page_class"	"CStorePage"
+		}
+	}
+}

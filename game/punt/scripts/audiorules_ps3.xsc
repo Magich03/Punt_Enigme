@@ -1,0 +1,52 @@
+// PS3 Audio Configuration
+
+"AudioRules"
+{
+		
+	"sound/"
+	{
+		// Downsample 44.1 KHz sounds. This is not used during MP3 compression.
+		"forceTo22K"	"1"
+
+		// PS3 specific:
+		
+		// Convert the WAV file to MP3
+		// When a sound is converted to MP3, the original WAV file is used (before any down conversion to 22 KHz).
+		"convertToMp3"	"1"
+
+		// Don't convert to MP3 if the file is too small.
+		// On PS3, minimum optimal load size is 64 Kb.
+		// If the file is too small, there is no reason to encode it in MP3, we should rather keep it in WAV file.
+		"skipMp3ConversionIfSizeIsLessThan" "65536"
+
+		// Don't convert to MP3 if the sound is looping
+		// Due to encoding reasons, looping on MP3 is trickier.
+		// As such, we may want to disable MP3 conversion if the sound is looping.
+		// Also the SONY encoder crashes for some looped sounds, and for the other sounds the looping point is incorrect.
+		// Has to be disabled until we use an MP3 encoder that can handle loops gracefully.
+		"skipMp3ConversionIfLoopedSound" "1"
+
+		// Don't convert to MP3 if the sound is not looping from the beginning.
+		// MP3 frames are interdependant, if the sound is looping,
+		// the tool MSEnc will stretch the sound so it is aligned on MP3 frames (and thus the context
+		// from the previous frame will be preserved).
+		// However this only works if the looping point is at the position 0.
+		"skipMp3ConversionIfSoundNotLoopingFromBeginning" "1"
+
+		// Encoding quality for MP3.
+		// IMPORTANT NOTE:
+		// Note that this bitrate is valid for a stereo sound at 44.1 KHz.
+		// If the sound is mono, this bitrate will be divided by 2.
+		// If the sound is at 22 KHz or less, this bitrate will be divided by 2.
+		// So for a mono sound at 22 KHz, the bit rate will be divided by 4.
+		// And these values have to work with the various frequencies too.
+		// Suitable values are: 320 256 224 192 160 128 96 64
+		"mp3BitRate" "160"
+
+		// Use a temporary framed format (used to debug MP3 frame related issues).
+		// "useFakeMp3" "0"
+
+		// MP3 Encoder
+		"mp3Encoder" "../../tools/bin/MSEnc.exe"
+	}
+}

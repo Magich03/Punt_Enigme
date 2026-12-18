@@ -1,0 +1,741 @@
+"PUNT.Dissolve"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_100dB"
+	"volume"		"0.60"
+	"pitch"		"90,110"
+	"wave"		")ambient/puntbox/dissolve.wav"
+}
+
+"PUNT.CubeActivate"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_85dB"
+	"volume"		"0.90"
+	"wave"		"ambient/puntbox/puntbox_activate.wav"
+}
+
+"PUNT.CubeDeactivate"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_85dB"
+	"volume"		"0.90"
+	"wave"		"ambient/puntbox/puntbox_deactivate.wav"
+}
+
+"PUNT.ElevatorDing"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_85dB"
+	"volume"		"0.90"
+	"wave"		"ambient/machines/elevator_ding.wav"
+}
+
+"PUNTPlayer.Woosh"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_85dB"
+	"wave"		"player/player_fall_whoosh_lp_01.wav"
+}
+
+"PUNTPlayer.FallRecover"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_NORM"
+	"pitch"		"95,105"
+	"rndwave"
+	{
+		"wave"		"player/footsteps/longfall_land_01.wav"
+		"wave"		"player/footsteps/longfall_land_02.wav"
+		"wave"		"player/footsteps/longfall_land_03.wav"
+	}
+}
+
+"Punt.Door1Open"
+{
+	"channel"		"CHAN_BODY"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.80"
+	"wave"		"doors/door1open.wav"
+}
+
+"Punt.Door1Close"
+{
+	"channel"		"CHAN_BODY"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.80"
+	"wave"		"doors/door1close.wav"
+}
+
+"Punt.Door1StopClose"
+{
+	"channel"		"CHAN_BODY"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.80"
+	"wave"		"doors/door1stopclose.wav"
+}
+
+"Punt.Door2Open"
+{
+	"channel"		"CHAN_BODY"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.80"
+	"wave"		"doors/door2open.wav"
+}
+
+"Punt.Door2Close"
+{
+	"channel"		"CHAN_BODY"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.80"
+	"wave"		"doors/door2close.wav"
+}
+
+"Punt.Door2StopClose"
+{
+	"channel"		"CHAN_BODY"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.80"
+	"wave"		"doors/door2stopclose.wav"
+}
+
+"Punt.Door3Open"
+{
+	"channel"		"CHAN_BODY"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.80"
+	"wave"		"doors/door3open.wav"
+}
+
+"Punt.Door3Close"
+{
+	"channel"		"CHAN_BODY"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.80"
+	"wave"		"doors/door3close.wav"
+}
+
+"Punt.Door3StopClose"
+{
+	"channel"		"CHAN_BODY"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.80"
+	"wave"		"doors/door3stopclose.wav"
+}
+
+"Punt.ChamberDoorOpen"
+{
+	"channel"		"CHAN_BODY"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.80"
+	"wave"		"doors/door2open.wav"
+}
+
+"Punt.ChamberDoorClose"
+{
+	"channel"		"CHAN_BODY"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.80"
+	"wave"		"doors/bulkheadstop.wav"
+}
+
+"Punt.ChamberGlassDoorOpen"
+{
+	"channel"		"CHAN_BODY"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.80"
+	"wave"		"ambient\machines\lift_start.wav"
+}
+
+"Punt.ChamberGlassDoorClose"
+{
+	"channel"		"CHAN_BODY"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.80"
+	"wave"		"ambient\machines\lift_start.wav"
+}
+
+"Punt.BulkheadMoving"
+{
+	"channel"		"CHAN_BODY"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.80"
+	"wave"		"doors/bulkheadstartandloop.wav"
+}
+
+"Punt.BulkheadStop"
+{
+	"channel"		"CHAN_BODY"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.80"
+	"wave"		"doors/bulkheadstop.wav"
+}
+
+"Punt.ButtonDown"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.60"
+	"wave"		"doors/door3open.wav"
+}
+
+"Punt.ButtonUp"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.60"
+	"wave"		"doors/door3close.wav"
+}
+
+"Punt.SwitchDown"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.60"
+	"wave"		"doors/door3open.wav"
+}
+
+"Punt.SwitchUp"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_NORM"
+	"wave"		"doors/door3close.wav"
+}
+
+"Punt.Fizzle"
+{
+	"channel"		"CHAN_VOICE"
+	"soundlevel"		"SNDLVL_NORM"
+	"pitch"		"120"
+	"wave"		"ambient/puntbox/puntbox_fizzle.wav"
+}
+
+"Punt.TickTock"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.80"
+	"wave"		"ambient/machines/ticktock1.wav"
+}
+
+"Punt.TickTock_Loop"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.80"
+	"wave"		"ambient/machines/ticktock1_loop.wav"
+}
+
+"Punt.Clock"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_100dB"
+	"wave"		"ambient/machines/tick1.wav"
+}
+
+"Punt.Laser"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.50"
+	"pitch"		"200"
+	"wave"		"ambient/energy/force_field_loop1.wav"
+}
+
+"Punt.LaserLoop"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_100dB"
+	"volume"		"0.20"
+	"wave"		"ambient/levels/citadel/zapper_loop1.wav"
+}
+
+"Punt.BoxActivate"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.80"
+	"pitch"		"90,110"
+	"%keywords"		"soundscape"
+	"wave"		"ambient/puntbox/puntbox_activate.wav"
+}
+
+"Punt.BoxDeactivate"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.80"
+	"wave"		"ambient/puntbox/puntbox_deactivate.wav"
+}
+
+"Punt.LauchpadIdle"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.30"
+	"wave"		"ambient/machines/launchpad_idle.wav"
+}
+
+"Punt.LauchpadShoot"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_NORM"
+	"wave"		"ambient/machines/launchpad_launch.wav"
+}
+
+"Punt.Filter"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_NORM"
+	"wave"		"ambient/machines/filter_loop.wav"
+}
+
+"Punt.FilterActivate"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_NORM"
+	"wave"		"ambient/machines/filter_activate.wav"
+}
+
+"Punt.FilterDeactivate"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_NORM"
+	"wave"		"ambient/machines/filter_deactivate.wav"
+}
+
+"Punt.Filterloop"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.15"
+	"pitch"		"85"
+	"wave"		"ambient/machines/launchpad_idle.wav"
+}
+
+"Punt.PlatformUp"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_NORM"
+	"wave"		"ambient/machines/floating_platform_up.wav"
+}
+
+"Punt.PlatformDown"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_NORM"
+	"wave"		"ambient/machines/floating_platform_up.wav"
+}
+
+"Punt.PlatformUp_loop"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_TALKING"
+	"volume"		"0.80"
+	"wave"		"ambient/machines/floating_platform_loop.wav"
+}
+
+"Punt.Platformdidle"
+{
+	"channel"		"CHAN_ITEM"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.60"
+	"pitch"		"25"
+	"wave"		"ambient/machines/launchpad_idle.wav"
+}
+
+"2Tech_Box.StepLeft"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_NORM"
+	"rndwave"
+	{
+		"wave"		"physics/metal/metal_box_footstep1.wav"
+		"wave"		"physics/metal/metal_box_footstep3.wav"
+	}
+}
+
+"2Tech_Box.StepRight"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_NORM"
+	"rndwave"
+	{
+		"wave"		"physics/metal/metal_box_footstep2.wav"
+		"wave"		"physics/metal/metal_box_footstep4.wav"
+	}
+}
+
+"2Tech_Box.BulletImpact"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.70"
+	"rndwave"
+	{
+		"wave"		"physics/metal/metal_box_impact_bullet1.wav"
+		"wave"		"physics/metal/metal_box_impact_bullet2.wav"
+		"wave"		"physics/metal/metal_box_impact_bullet3.wav"
+	}
+}
+
+"2Tech_Box.ImpactSoft"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.60"
+	"pitch"		"98,100"
+	"rndwave"
+	{
+		"wave"		"physics/metal/physics_cube_impact_soft_01.wav"
+		"wave"		"physics/metal/physics_cube_impact_soft_02.wav"
+		"wave"		"physics/metal/physics_cube_impact_soft_03.wav"
+		"wave"		"physics/metal/physics_cube_impact_soft_04.wav"
+	}
+}
+
+"2Tech_Box.ImpactHard"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_NORM"
+	"volume"		"0.60"
+	"pitch"		"98,100"
+	"rndwave"
+	{
+		"wave"		"physics/metal/physics_cube_impact_hard_01.wav"
+		"wave"		"physics/metal/physics_cube_impact_hard_02.wav"
+		"wave"		"physics/metal/physics_cube_impact_hard_03.wav"
+		"wave"		"physics/metal/physics_cube_impact_hard_04.wav"
+	}
+}
+
+"2Tech_Box.ScrapeRough"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_70dB"
+	"volume"		"0.20"
+	"pitch"		"96,104"
+	"wave"		"physics/metal/physics_cube_scrape_01.wav"
+}
+
+"2Tech_Box.ScrapeSmooth"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_70dB"
+	"volume"		"0.20"
+	"pitch"		"96,104"
+	"wave"		"physics/metal/physics_cube_scrape_01.wav"
+}
+
+"2Tech_Box.Break"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_85dB"
+	"volume"		"0.80"
+	"pitch"		"98,100"
+	"rndwave"
+	{
+		"wave"		"physics/metal/metal_box_break1.wav"
+		"wave"		"physics/metal/metal_box_break2.wav"
+	}
+}
+
+"2Tech_Box.Strain"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_85dB"
+	"volume"		"0.60"
+	"pitch"		"98,100"
+	"rndwave"
+	{
+		"wave"		"physics/metal/metal_box_strain1.wav"
+		"wave"		"physics/metal/metal_box_strain2.wav"
+		"wave"		"physics/metal/metal_box_strain3.wav"
+		"wave"		"physics/metal/metal_box_strain4.wav"
+	}
+}
+
+"World.LightPowerOff"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_95dB"
+	"volume"		"0.45"
+	"pitch"		"95,100"
+	"rndwave"
+	{
+		"wave"		"world\light_power_off_01.wav"
+		"wave"		"world\light_power_off_02.wav"
+		"wave"		"world\light_power_off_03.wav"
+		"wave"		"world\light_power_off_04.wav"
+	}
+}
+
+"World.LightPowerOff01"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_95dB"
+	"volume"		"0.45"
+	"pitch"		"90,95"
+	"rndwave"
+	{
+		"wave"		"world\light_power_off_01.wav"
+		"wave"		"world\light_power_off_02.wav"
+		"wave"		"world\light_power_off_03.wav"
+		"wave"		"world\light_power_off_04.wav"
+	}
+}
+
+"World.LightPowerOff02"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_95dB"
+	"volume"		"0.45"
+	"pitch"		"85,90"
+	"rndwave"
+	{
+		"wave"		"world\light_power_off_01.wav"
+		"wave"		"world\light_power_off_02.wav"
+		"wave"		"world\light_power_off_03.wav"
+		"wave"		"world\light_power_off_04.wav"
+	}
+}
+
+"World.LightPowerOff03"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_95dB"
+	"volume"		"0.45"
+	"pitch"		"80,85"
+	"rndwave"
+	{
+		"wave"		"world\light_power_off_01.wav"
+		"wave"		"world\light_power_off_02.wav"
+		"wave"		"world\light_power_off_03.wav"
+		"wave"		"world\light_power_off_04.wav"
+	}
+}
+
+"World.LightPowerOff04"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_95dB"
+	"volume"		"0.45"
+	"pitch"		"75,80"
+	"rndwave"
+	{
+		"wave"		"world\light_power_off_01.wav"
+		"wave"		"world\light_power_off_02.wav"
+		"wave"		"world\light_power_off_03.wav"
+		"wave"		"world\light_power_off_04.wav"
+	}
+}
+
+"World.LightPowerOff05"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_95dB"
+	"volume"		"0.50"
+	"pitch"		"70,75"
+	"rndwave"
+	{
+		"wave"		"world\light_power_off_01.wav"
+		"wave"		"world\light_power_off_02.wav"
+		"wave"		"world\light_power_off_03.wav"
+		"wave"		"world\light_power_off_04.wav"
+	}
+}
+
+"World.StalemateIrisClose"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_65dB"
+	"volume"		"0.70"
+	"pitch"		"75"
+	"wave"		"world\dropper_iris_close_01.wav"
+}
+
+"World.LightPowerOnLg"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_105dB"
+	"wave"		"world\light_power_on_01.wav"
+}
+
+"World.LightFlickerPowerOn"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_105dB"
+	"volume"		"0.70"
+	"wave"		"world\light_power_on_01.wav"
+}
+
+"World.LightPowerOnMd"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_100dB"
+	"rndwave"
+	{
+		"wave"		")world\light_power_on_02.wav"
+		"wave"		")world\light_power_on_03.wav"
+		"wave"		")world\light_power_on_04.wav"
+	}
+}
+
+"World.Signage_light_hum"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_50dB"
+	"volume"		"0.30"
+	"wave"		"ambient/machines/signagehum_loop.wav"
+}
+
+"World.MonitorHum1"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_45dB"
+	"volume"		"0.5"
+	"wave"		")world\monitor_hum_draft_1.wav"
+}
+
+"World.MonitorHum2"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_45dB"
+	"volume"		"0.5"
+	"wave"		")world\monitor_hum_draft_2.wav"
+}
+
+"World.MonitorHum3"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_45dB"
+	"volume"		"0.5"
+	"wave"		")world\monitor_hum_draft_3.wav"
+}
+
+"World.MonitorHum4"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_45dB"
+	"volume"		"0.5"
+	"wave"		")world\monitor_hum_draft_4.wav"
+}
+
+"World.MonitorHum5"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_45dB"
+	"volume"		"0.5"
+	"wave"		")world\monitor_hum_draft_5.wav"
+}
+
+"PUNT.Camera_rotate"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_55dB"
+	"volume"		"0.90"
+	"wave"		"ambient/machines/camera_rotate_loop1.wav"
+}
+
+// Obs. Room Camera sounds. Replace these with original sounds! - Greg
+"PUNT.ObsCamera.WindUp1"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_65dB" // Tweak this?
+	"volume"	"0.5,0.8"
+	"pitch"		"90, 120"
+	"rndwave"
+	{
+		"wave"		")ambient/levels/canals/headcrab_canister_ambient2.wav"
+		//"wave"		")ambient/levels/canals/headcrab_canister_ambient4.wav"
+		//"wave"		")ambient/levels/canals/headcrab_canister_ambient5.wav"
+		//"wave"		")ambient/levels/canals/headcrab_canister_ambient6.wav"
+	}
+	
+
+}
+
+"PUNT.ObsCamera.WindUp2"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_65dB" // Tweak this?
+	"volume"	"0.5,0.8"
+	"pitch"		"90, 120"
+	"rndwave"
+	{
+		//"wave"		")ambient/levels/canals/headcrab_canister_ambient2.wav"
+		"wave"		")ambient/levels/canals/headcrab_canister_ambient4.wav"
+		//"wave"		")ambient/levels/canals/headcrab_canister_ambient5.wav"
+		//"wave"		")ambient/levels/canals/headcrab_canister_ambient6.wav"
+	}
+	
+
+}
+
+"PUNT.ObsCamera.WindUp3"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_65dB" // Tweak this?
+	"volume"	"0.5,0.8"
+	"pitch"		"90, 120"
+	"rndwave"
+	{
+		//"wave"		")ambient/levels/canals/headcrab_canister_ambient2.wav"
+		//"wave"		")ambient/levels/canals/headcrab_canister_ambient4.wav"
+		"wave"		")ambient/levels/canals/headcrab_canister_ambient5.wav"
+		//"wave"		")ambient/levels/canals/headcrab_canister_ambient6.wav"
+	}
+	
+
+}
+
+"PUNT.ObsCamera.WindUp4"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_65dB" // Tweak this?
+	"volume"	"0.5,0.8"
+	"pitch"		"90, 120"
+	"rndwave"
+	{
+		//"wave"		")ambient/levels/canals/headcrab_canister_ambient2.wav"
+		//"wave"		")ambient/levels/canals/headcrab_canister_ambient4.wav"
+		//"wave"		")ambient/levels/canals/headcrab_canister_ambient5.wav"
+		"wave"		")ambient/levels/canals/headcrab_canister_ambient6.wav"
+	}
+	
+
+}
+
+"PUNT.Airlock_Alarm"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_NONE" // Tweak this?
+	"volume"		"0.9"
+	"pitch"			"100"
+	
+	"wave"			"mechanical/airlock_lockdown.wav"
+}
+
+// you win the game!
+"PUNT.Victory"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_NONE"
+	"volume"		"1.0"
+	"pitch"			"100"
+	
+	"wave"			"odenkirk.wav"
+}
+
+"PUNT.Failure"
+{
+	"channel"		"CHAN_STATIC"
+	"soundlevel"		"SNDLVL_NONE"
+	"volume"		"0.75"
+	"pitch"			"100"
+	
+	"wave"			"fail.wav"
+}
+
+
+

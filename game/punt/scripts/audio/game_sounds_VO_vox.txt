@@ -1,0 +1,55 @@
+"VOX.Narthex_5MinutesLeft"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/vox/5minutesremain.wav"
+}
+
+"VOX.Narthex_4MinutesLeft"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/vox/4minutesremain.wav"
+}
+
+"VOX.Narthex_3MinutesLeft"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/vox/3minutesremain.wav"
+}
+
+"VOX.Narthex_2MinutesLeft"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/vox/2minutesremain.wav"
+}
+
+"VOX.Narthex_1MinuteLeft"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/vox/1minuteremains.wav"
+}
+
+"VOX.Narthex_30SecondsLeft"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/vox/30secondsremain.wav"
+}
+
+"VOX.Narthex_Detonation"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"soundlevel"		"SNDLVL_NONE"
+	"wave"			"vo/vox/detonation.wav"
+}

@@ -1,0 +1,34 @@
+"EntryExitElevator.Interior"
+{
+	"dsp"	"104"
+
+	"playlooping"
+	{
+		"volume"	"0.78"
+		"wave"		"ambient/industrial/amb_industrial_medium_lp_01.wav"
+		"pitch"		"85"
+		"attenuation"	"0"
+	}
+}
+
+"EntryExitElevator.Exterior"
+{
+	"dsp"	"105"
+	"fadetime" "1"
+
+	"playlooping"
+	{
+		"volume"	"0.78"
+		"wave"		"ambient/industrial/amb_industrial_medium_lp_01.wav"
+		"pitch"		"85"
+		"attenuation"	"0"
+	}
+
+	"playlooping"
+	{
+		"volume"	"0.23"
+		"wave"		"ambient/industrial/amb_heavy_mach_lp_02.wav"
+		"pitch"		"65"
+
+	}
+}

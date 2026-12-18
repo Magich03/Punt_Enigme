@@ -1,0 +1,20 @@
+// 
+"featured_item_index" "0"
+
+// store home page--default is 0
+"store_home_index"	"0"
+
+// first time you purchase something, you get an item for free
+//"promotion_first_time_purchase_gift"	"Mann Co. Cap"
+
+// for every $xxx you spend, you get a free item
+//"promotion_spend_for_free_item"
+//{
+//	"price_threshold"
+//	{
+//		"USD" "2000"
+//		"EUR" "2000"
+//		"GBP" "1500"
+//	}
+//	"loot_list"		"store_promotion_loot_list"
+//}

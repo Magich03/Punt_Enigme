@@ -1,0 +1,350 @@
+// Choreo version 1
+actor "molly"
+{
+  channel "VO"
+  {
+    event speak "LobbyLadyVO.SP_00_pt01_Line1"
+    {
+      time 0.916667 8.539917
+      param "LobbyLadyVO.SP_00_pt01_Line1"
+      fixedlength
+      cctype "cc_master"
+      cctoken ""
+    }
+    event speak "LobbyLadyVO.SP_00_pt02_Line2"
+    {
+      time 11.450000 13.442791
+      param "LobbyLadyVO.SP_00_pt02_Line2"
+      fixedlength
+      cctype "cc_master"
+      cctoken ""
+    }
+    event speak "LobbyLadyVO.SP_00_pt03_Line3"
+    {
+      time 14.233334 23.343271
+      param "LobbyLadyVO.SP_00_pt03_Line3"
+      fixedlength
+      cctype "cc_master"
+      cctoken ""
+    }
+    event speak "LobbyLadyVO.SP_00_pt04_Line4"
+    {
+      time 25.433332 28.058769
+      param "LobbyLadyVO.SP_00_pt04_Line4"
+      fixedlength
+      cctype "cc_master"
+      cctoken ""
+    }
+    event speak "LobbyLadyVO.SP_00_pt05_Line5"
+    {
+      time 28.350000 34.022625
+      param "LobbyLadyVO.SP_00_pt05_Line5"
+      fixedlength
+      cctype "cc_master"
+      cctoken ""
+    }
+    event speak "LobbyLadyVO.SP_00_pt06_Line6"
+    {
+      time 34.333332 38.698521
+      param "LobbyLadyVO.SP_00_pt06_Line6"
+      fixedlength
+      cctype "cc_master"
+      cctoken ""
+    }
+    event speak "LobbyLadyVO.SP_00_pt07_Line7"
+    {
+      time 39.116665 41.415249
+      param "LobbyLadyVO.SP_00_pt07_Line7"
+      fixedlength
+      cctype "cc_master"
+      cctoken ""
+    }
+    event speak "LobbyLadyVO.SP_00_pt09_Line8"
+    {
+      time 46.750000 47.941875
+      param "LobbyLadyVO.SP_00_pt09_Line8"
+      fixedlength
+      cctype "cc_master"
+      cctoken ""
+    }
+    event speak "DanielVO.SP_00_pt08_Line1"
+    {
+      time 41.883335 46.488003
+      param "DanielVO.SP_00_pt08_Line1"
+      fixedlength
+      cctype "cc_master"
+      cctoken ""
+    }
+    event speak "DanielVO.SP_00_pt10_Line2"
+    {
+      time 49.466667 50.433647
+      param "DanielVO.SP_00_pt10_Line2"
+      fixedlength
+      cctype "cc_master"
+      cctoken ""
+    }
+    event speak "LobbyLadyVO.SP_00_pt11_Line9"
+    {
+      time 50.733334 60.290123
+      param "LobbyLadyVO.SP_00_pt11_Line9"
+      fixedlength
+      cctype "cc_master"
+      cctoken ""
+    }
+    event speak "DanielVO.SP_00_pt12_Line3"
+    {
+      time 60.500000 61.081333
+      param "DanielVO.SP_00_pt12_Line3"
+      fixedlength
+      cctype "cc_master"
+      cctoken ""
+    }
+  }
+  channel "animations"
+  {
+  }
+  channel "gestures"
+  {
+  }
+  channel "lookat"
+  {
+    event lookat "Look at !player"
+    {
+      time 0.416667 22.966667
+      param "!player"
+      event_ramp
+      {
+        0.5000 1.0000
+        21.1000 1.0000
+        21.8667 0.9811
+      }
+    }
+    event lookat "Look at !player"
+    {
+      time 25.183332 48.183334
+      param "!player"
+      event_ramp
+      {
+        1.0333 1.0000
+        22.0000 1.0000
+      }
+    }
+    event lookat "Look at !player"
+    {
+      time 50.366665 61.966667
+      param "!player"
+      event_ramp
+      {
+        0.7000 1.0000
+        11.0333 0.9919
+      }
+    }
+  }
+  channel "flex_face_up"
+  {
+    event flexanimation "Facial Animation"
+    {
+      time 0.450000 23.000000
+      param ""
+      flexanimations samples_use_time defaultcurvetype=curve_catmullrom_normalize_x_to_curve_catmullrom_normalize_x
+      {
+        "lid_raiser" combo 
+        {
+          0.7167 1.0000
+          1.5667 0.8812
+          3.4333 0.7000
+          4.3000 0.1051
+          4.8500 0.0000
+        }
+        {
+          0.7167 0.5000
+          1.5667 0.5000
+          4.3000 0.5000
+          4.8500 0.5000
+        }
+        "lid_tightener" combo 
+        {
+          0.7167 0.0300
+          1.5667 0.0264
+          4.3000 0.0031
+          4.8500 0.0000
+        }
+        {
+          0.7167 0.5000
+          1.5667 0.5000
+          4.3000 0.5000
+          4.8500 0.5000
+        }
+        "lid_squinter" combo 
+        {
+          0.7167 0.0000
+          1.5667 0.0000
+          4.3000 0.0000
+          4.8500 0.3500
+          5.4333 0.3900
+          7.3167 0.3400
+        }
+        {
+          0.7167 0.5000
+          1.5667 0.5000
+          4.3000 0.5000
+          4.8500 0.5000
+        }
+        "inner_raiser" combo 
+        {
+          0.7167 0.4500
+          1.5667 0.3966
+          4.3000 0.0000
+          4.8500 0.3900
+          5.4333 0.4400
+          7.3500 0.4400
+        }
+        {
+          0.7167 0.6500
+          1.5667 0.6322
+          4.3000 0.5069
+          4.8500 0.4900
+        }
+        "lowerer" combo 
+        {
+          0.7167 0.0000
+          1.5667 0.0000
+          4.3000 0.0000
+          4.8500 0.0000
+        }
+        {
+          0.7167 0.4900
+          1.5667 0.4900
+          4.3000 0.4900
+          4.8500 0.4900
+        }
+        "cheek_raiser" combo 
+        {
+          0.7167 0.6300
+          1.5667 0.5552
+          4.3000 0.5000
+          4.8500 0.4900
+          7.3000 0.4800
+        }
+        {
+          0.7167 0.3800
+          1.5667 0.3943
+          4.3000 0.4963
+          4.8500 0.5100
+        }
+        "wrinkler" combo 
+        {
+          0.7167 0.0000
+          1.5667 0.0000
+          3.8667 0.0800
+          4.3000 0.4869
+          4.8500 0.5500
+          6.1000 0.5200
+          7.8000 0.5000
+        }
+        {
+          0.7167 0.5000
+          1.5667 0.5000
+          4.3000 0.5000
+          4.8500 0.5000
+        }
+        "puckerer" combo 
+        {
+          0.7167 0.0600
+          1.5667 0.0529
+          4.3000 0.0063
+          4.8500 0.0000
+        }
+        {
+          0.7167 0.5000
+          1.5667 0.5000
+          4.3000 0.5000
+          4.8500 0.5000
+        }
+        "funneler" combo range 0.0 2.0 
+        {
+          0.7167 0.0000
+          1.5667 0.0000
+          4.3000 0.0000
+          4.8500 0.0000
+        }
+        {
+          0.7167 0.5000
+          1.5667 0.5000
+          4.3000 0.5000
+          4.8500 0.5000
+        }
+        "stretcher" combo 
+        {
+          0.7167 0.0800
+          1.5667 0.0705
+          3.3000 0.0900
+          4.3000 0.0084
+          4.8500 0.0000
+        }
+        {
+          0.7167 0.5000
+          1.5667 0.5000
+          4.3000 0.5000
+          4.8500 0.5000
+        }
+        "cheek_puffer" combo 
+        {
+          0.7167 0.0000
+          1.5667 0.0000
+          4.3000 0.0000
+          4.8500 0.0000
+        }
+        {
+          0.7167 0.5000
+          1.5667 0.5000
+          4.3000 0.5000
+          4.8500 0.5000
+        }
+        "mouth_sideways" range -1.0 1.0 
+        {
+          0.7167 0.4400
+          1.5667 0.4471
+          4.3000 0.4607
+          4.8500 0.4627
+          6.6000 0.4900
+          7.5000 0.4800
+        }
+        "corner_puller" combo 
+        {
+          4.3000 0.0000
+          4.8500 0.7600
+        }
+        {
+          4.3000 0.4800
+          4.8500 0.3400
+        }
+      }
+    }
+  }
+  channel "flex_face_down"
+  {
+  }
+}
+
+actor "!player"
+{
+  channel "gesture_L"
+  {
+  }
+  channel "gesture_R"
+  {
+  }
+}
+
+scalesettings
+{
+  "SceneRampTool" "100"
+  "GestureTool" "100"
+  "ExpressionTool" "2"
+  "RampTool" "10"
+  "CChoreoView" "12"
+}
+fps 60
+snap on
+ignorePhonemes off

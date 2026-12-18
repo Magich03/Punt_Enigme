@@ -1,0 +1,32 @@
+// "<Original>" "<Alternate>"
+// Original's data is replaced with Alternate's data using Original's name
+
+"models/container_ride/fineDebris_part11.360.ani"			"models/container_ride_360/fineDebris_part11.360.ani"
+"models/container_ride/fineDebris_part11.dx90.360.vtx"		"models/container_ride_360/fineDebris_part11.dx90.360.vtx"
+"models/container_ride/fineDebris_part11.360.mdl"			"models/container_ride_360/fineDebris_part11.360.mdl"
+"models/container_ride/fineDebris_part11.360.vvd"			"models/container_ride_360/fineDebris_part11.360.vvd"
+
+"models/container_ride/fineDebris_part12.360.ani"			"models/container_ride_360/fineDebris_part12.360.ani"
+"models/container_ride/fineDebris_part12.dx90.360.vtx"		"models/container_ride_360/fineDebris_part12.dx90.360.vtx"
+"models/container_ride/fineDebris_part12.360.mdl"			"models/container_ride_360/fineDebris_part12.360.mdl"
+"models/container_ride/fineDebris_part12.360.vvd"			"models/container_ride_360/fineDebris_part12.360.vvd"
+
+"models/container_ride/fineDebris_part13.360.ani"			"models/container_ride_360/fineDebris_part13.360.ani"
+"models/container_ride/fineDebris_part13.dx90.360.vtx"		"models/container_ride_360/fineDebris_part13.dx90.360.vtx"
+"models/container_ride/fineDebris_part13.360.mdl"			"models/container_ride_360/fineDebris_part13.360.mdl"
+"models/container_ride/fineDebris_part13.360.vvd"			"models/container_ride_360/fineDebris_part13.360.vvd"
+
+"models/container_ride/fineDebris_part3_door.360.ani"		"models/container_ride_360/fineDebris_part3_door.360.ani"
+"models/container_ride/fineDebris_part3_door.dx90.360.vtx"	"models/container_ride_360/fineDebris_part3_door.dx90.360.vtx"
+"models/container_ride/fineDebris_part3_door.360.mdl"		"models/container_ride_360/fineDebris_part3_door.360.mdl"
+"models/container_ride/fineDebris_part3_door.360.vvd"		"models/container_ride_360/fineDebris_part3_door.360.vvd"
+
+"models/container_ride/fineDebris_part5.360.ani"			"models/container_ride_360/fineDebris_part5.360.ani"
+"models/container_ride/fineDebris_part5.dx90.360.vtx"		"models/container_ride_360/fineDebris_part5.dx90.360.vtx"
+"models/container_ride/fineDebris_part5.360.mdl"			"models/container_ride_360/fineDebris_part5.360.mdl"
+"models/container_ride/fineDebris_part5.360.vvd"			"models/container_ride_360/fineDebris_part5.360.vvd"
+
+"models/container_ride/MasterTransform.360.ani"				"models/container_ride_360/MasterTransform.360.ani"
+"models/container_ride/MasterTransform.dx90.360.vtx"		"models/container_ride_360/MasterTransform.dx90.360.vtx"
+"models/container_ride/MasterTransform.360.mdl"				"models/container_ride_360/MasterTransform.360.mdl"
+"models/container_ride/MasterTransform.360.vvd"				"models/container_ride_360/MasterTransform.360.vvd"

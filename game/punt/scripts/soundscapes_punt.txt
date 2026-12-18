@@ -1,0 +1,1041 @@
+ 
+// Soundscapes for Punt - Test Chamber
+//---------------------------
+
+// !!!REMINDER TO REMOVE PORTAL LEFTOVERS WHEN WE SHIP!!! - Greg
+
+//What is this used for?
+"2Tech.TestChamber"
+{
+    "dsp"	"1"
+
+	"playlooping"
+	{
+		"wave"		"ambient/levels/citadel/citadel_drone_loop3.wav"
+		"pitch"		"100"
+		"volume"	"0.1"
+	}
+	"playrandom"
+	{
+		"pitch"			"90,110"
+		"volume"		"0.1"
+		"time"			"5,15"
+		"rndwave"
+		{
+			"wave"	"ambient/machines/combine_terminal_idle1.wav"
+			"wave"	"ambient/machines/combine_terminal_idle2.wav"
+			"wave"	"ambient/machines/combine_terminal_idle4.wav"
+		}
+	}
+	"playrandom"
+	{
+		"pitch"		"150,175"
+		"volume"	"0.15"
+		"time"		"3,9"
+		"rndwave"
+		{
+			"wave"	"physics/metal/metal_box_strain1.wav"
+			"wave"	"physics/metal/metal_box_strain2.wav"
+			"wave"	"physics/metal/metal_box_strain3.wav"
+			"wave"	"physics/metal/metal_box_strain4.wav" 
+		}
+	}
+	"playrandom"
+	{
+		"pitch"		"20,300"
+		"volume"	"0.2"
+		"time"		"5,10"
+		"rndwave"
+		{
+			"wave"	"ambient\levels\citadel\portal_beam_shoot1.wav"
+			"wave"	"ambient\machines\portal_fizzle2.wav"
+			"wave"	"ambient/atmosphere/cave_hit3.wav"
+		}
+	}
+	"playrandom"
+	{
+		"pitch"		"80,140"
+		"volume"	"0.1"
+		"time"		"4"
+		"rndwave"
+		{
+			"wave"	"ambient\atmosphere\cave4.wav"
+		}
+	}
+}
+
+//Redo
+"PUNT.Elevator"
+{
+    "dsp"	"1"
+
+	"playlooping"
+	{
+		"volume"	"0.7"
+		"wave"		"ambient/atmosphere/ambience_base.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+	"playrandom"
+	{
+		"pitch"			"90,110"
+		"volume"		"0.1"
+		"time"			"5,15"
+		"rndwave"
+		{
+			"wave"	"ambient/machines/combine_terminal_idle1.wav"
+			"wave"	"ambient/machines/combine_terminal_idle2.wav"
+			"wave"	"ambient/machines/combine_terminal_idle4.wav"
+		}
+	}
+	"playrandom"
+	{
+		"pitch"		"150,175"
+		"volume"	"0.15"
+		"time"		"3,9"
+		"rndwave"
+		{
+			"wave"	"physics/metal/metal_box_strain1.wav"
+			"wave"	"physics/metal/metal_box_strain2.wav"
+			"wave"	"physics/metal/metal_box_strain3.wav"
+			"wave"	"physics/metal/metal_box_strain4.wav" 
+		}
+	}
+	"playrandom"
+	{
+		"pitch"		"80,140"
+		"volume"	"0.1"
+		"time"		"4"
+		"rndwave"
+		{
+			"wave"	"ambient\atmosphere\hole_hit1.wav"
+		}
+	}
+}
+
+//Cut(?)
+"PUNT.Bedroom"
+{
+    "dsp"	"1"
+
+	"playlooping"
+	{
+		"volume"	"0.1"
+		"wave"		"ambient/machines/signagehum_loop.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+	"playrandom"
+	{
+		"pitch"		"150,175"
+		"volume"	"0.15"
+		"time"		"3,12"
+		"rndwave"
+		{
+			"wave"	"physics/metal/metal_box_strain1.wav"
+			"wave"	"physics/metal/metal_box_strain2.wav"
+			"wave"	"physics/metal/metal_box_strain3.wav"
+			"wave"	"physics/metal/metal_box_strain4.wav" 
+		}
+	}
+}
+
+//Cut(?)
+"PUNT.Hallwayintro"
+{
+	"dsp"	"1"
+
+	"playlooping"
+	{
+		"volume"	"0.2"
+		"wave"		"ambient/atmosphere/ambience_base.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+
+	"playrandom"
+	{
+		"pitch"		"150,175"
+		"volume"	"0.15"
+		"time"		"3,12"
+		"rndwave"
+		{
+			"wave"	"physics/metal/metal_box_strain1.wav"
+			"wave"	"physics/metal/metal_box_strain2.wav"
+			"wave"	"physics/metal/metal_box_strain3.wav"
+			"wave"	"physics/metal/metal_box_strain4.wav" 
+		}
+	}
+}
+
+//Cut(?)
+"PUNT.DisplayHallwayintro"
+{
+	"dsp"	"1"
+
+	"playlooping"
+	{
+		"volume"	"0.2"
+		"wave"		"ambient/atmosphere/Drone4LP.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+
+	"playlooping"
+	{
+		"volume"	"0.2"
+		"wave"		"ambient/atmosphere/indoor1.wav"
+		"pitch"		"90"
+		"attenuation"	"0"
+	}
+
+	"playrandom"
+	{
+		"pitch"		"150,175"
+		"volume"	"0.15"
+		"time"		"3,12"
+		"rndwave"
+		{
+			"wave"	"physics/metal/metal_box_strain1.wav"
+			"wave"	"physics/metal/metal_box_strain2.wav"
+			"wave"	"physics/metal/metal_box_strain3.wav"
+			"wave"	"physics/metal/metal_box_strain4.wav" 
+		}
+	}
+}
+
+//Mess around with the postion values here. (Use it do guide player?)
+
+"PUNT.Spring"
+{
+    "dsp"	"1"
+
+	"playlooping"
+	{
+		//"position"	"0"
+		"wave"		"ambient/wind/icy_wind02.wav" //change this after showcase?
+		"pitch"		"125"
+		"volume"	"0.1"
+		// "channel"	"CHAN_AUTO"
+	}
+	"playrandom"
+	{
+		"pitch"			"90,110" //90,110
+		"volume"		"0.1"
+		"time"			"8,30" 
+
+		"rndwave"
+		{
+			"wave"	"ambient/soundscape/bird1.wav"
+			"wave"	"ambient/soundscape/bird2.wav"
+			"wave"	"ambient/soundscape/bird3.wav"
+		}
+	}
+	"playrandom"
+	{
+		"pitch"		"90,100"
+		"volume"	"0.1"
+		"time"		"6,12"
+		// "channel"    "CHAN_AUTO"
+		"position"	"2"
+
+		"rndwave"
+		{
+			"wave"	"world/light_power_on_02.wav"
+			"wave"	"world/light_power_on_03.wav"
+			"wave"	"world/light_power_on_04.wav"
+
+		}
+	}
+	"playrandom"
+	{
+		"pitch"		"150,175"
+		"volume"	"0.2"
+		"time"		"5,15"
+		"rndwave"
+		{
+			//"wave"	"ambient\levels\citadel\portal_beam_shoot1.wav"
+			"wave"	"ambient/atmosphere/cave_hit3.wav"
+		}
+	}
+	"playrandom"
+	{
+		"pitch"		"80,140"
+		"volume"	"0.1"
+		"time"		"4"
+		"rndwave"
+		{
+			//"wave"	"ambient\atmosphere\hole_hit1.wav"
+		}
+	}
+}
+
+"PUNT.Summer"
+{
+    "dsp"	"1"
+
+	"playlooping"
+	{
+		//"wave"		"ambient/levels/citadel/field_loop3.wav"
+		"pitch"		"100"
+		"volume"	"1.2"
+	}
+	"playrandom"
+	{
+		"pitch"			"100,115"
+		"volume"		"0.1"
+		"time"			"8,30"
+		"rndwave"
+		{
+			"wave"	"ambient/soundscape/bird1.wav"
+			"wave"	"ambient/soundscape/bird2.wav"
+			"wave"	"ambient/soundscape/bird3.wav"
+		}
+	}
+
+	"playrandom"
+	{
+		"pitch"			"90,110"
+		"volume"		"0.090, 0.1"
+		"time"			"5,15"
+		"rndwave"
+		{
+			"wave"	"ambient/levels/coast/seagulls_ambient1.wav"
+			"wave"	"ambient/levels/coast/seagulls_ambient2.wav"
+			"wave"	"ambient/levels/coast/seagulls_ambient3.wav"
+			"wave"	"ambient/levels/coast/seagulls_ambient4.wav"
+		}
+	}
+
+	"playrandom"
+	{
+		"volume"	"0.1,0.2"
+		"pitch"		"75, 100"
+		"time"		"5, 30"
+		"rndwave"
+		{
+			"wave"	"ambient/wind/wind_snippet1.wav"
+		}
+	}
+}
+
+
+"PUNT.Autumn"
+{
+    "dsp"	"1"
+
+	"playlooping"
+	{
+		"volume"	"0.6"
+		"wave"		"ambient/atmosphere/ambience_base.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+
+	"playlooping"
+	{
+		"volume"	"0.2"
+		"wave"		"ambient/atmosphere/tone_alley.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+
+	"playrandom"
+	{
+		"volume"	"0.1,0.2"
+		"pitch"		"75, 100"
+		"time"		"5, 30"
+		"rndwave"
+		{
+			"wave"	"ambient/wind/wind_snippet1.wav"
+			"wave"	"ambient/wind/wind_snippet2.wav"
+			"wave"	"ambient/wind/wind_snippet3.wav"
+			"wave"	"ambient/wind/wind_snippet4.wav"
+			"wave"	"ambient/wind/wind_snippet5.wav"
+		}
+	}
+}
+
+"PUNT.Winter"
+{
+    "dsp"	"1"
+
+	"playlooping"
+	{
+		"wave"		"ambient/soundscape/windwinterinside.wav"
+		"pitch"		"100"
+		"volume"	"0.8"
+	}
+	"playrandom"
+	{
+		"pitch"		"90,100"
+		"volume"	"0.1"
+		"time"		"6,12"
+		"rndwave"
+		{
+			//"wave"	"world/light_power_off_02.wav"
+			//"wave"	"world/light_power_off_03.wav"
+			//"wave"	"world/light_power_off_04.wav"
+
+		}
+	}
+	"playrandom"
+	{
+		"volume"	"0.1,0.2"
+		"pitch"		"75, 100"
+		"time"		"5, 30"
+		"rndwave"
+		{
+			"wave"	"ambient/wind/wind_snippet1.wav"
+			"wave"	"ambient/wind/wind_snippet2.wav"
+			"wave"	"ambient/wind/wind_snippet3.wav"
+			"wave"	"ambient/wind/wind_snippet4.wav"
+			"wave"	"ambient/wind/wind_snippet5.wav"
+		}
+	}
+}
+
+// Cut EVERYTHING below here!
+
+// Position zero goes near the fixed portal we're guiding them toward
+"punt_testchmb.fixed_portal"
+{
+	"dsp"	"1"
+
+	"playlooping"
+	{
+		"volume"	"1.0"
+		"wave"		"ambient/levels/citadel/field_loop1.wav"
+		"pitch"		"100"
+		"soundlevel"	"SNDLVL_70db"
+		"position"	"0"
+	}
+
+	"playrandom"
+	{
+		"volume"	"0.6,1.0"
+		"pitch"		"130, 200"
+		"time"		"1.0, 3.0"
+		"position"	"random"
+		"soundlevel"	"SNDLVL_55dB"
+		"rndwave"
+		{
+			"wave"	"ambient/atmosphere/hole_hit3.wav"
+			"wave"	"ambient/atmosphere/hole_hit4.wav"
+		}
+	}
+}
+
+"punt_testchmb.tight_space"
+{
+	"dsp"	"1"
+
+	"playlooping"
+	{
+		"volume"	"0.7"
+		"wave"		"ambient/atmosphere/Drone4LP.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+
+	"playlooping"
+	{
+		"volume"	"0.3"
+		"wave"		"ambient/atmosphere/indoor1.wav"
+		"pitch"		"90"
+		"attenuation"	"0"
+	}
+}
+
+"punt_testchmb.elevator_shaft"
+{
+	"dsp"	"1"
+
+	"playlooping"
+	{
+		"volume"	"0.6"
+		"wave"		"ambient/atmosphere/elev_shaft1.wav"
+		"pitch"		"95"
+		"attenuation"	"0"
+	}
+
+	"playrandom"
+	{
+		"volume"	"0.6,0.8"
+		"pitch"		"80, 90"
+		"time"		"0.5, 1.5"
+		"position"	"random"
+		"soundlevel"	"SNDLVL_70dB"
+		"rndwave"
+		{
+			"wave"	"ambient/atmosphere/cave_hit1.wav"
+			"wave"	"ambient/atmosphere/cave_hit2.wav"
+		}
+	}
+}
+
+"punt_testchmb.get_the_box"
+{
+	"dsp"	"1"
+
+	"playlooping"
+	{
+		"volume"	"0.7"
+		"wave"		"ambient/levels/citadel/citadel_drone_loop4.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+
+	"playrandom"
+	{
+		"volume"	"0.5,0.8"
+		"pitch"		"60, 80"
+		"time"		"1.0, 3.0"
+		"position"	"random"
+		"soundlevel"	"SNDLVL_55dB"
+		"rndwave"
+		{
+			"wave"	"ambient/atmosphere/cave_hit3.wav"
+			"wave"	"ambient/atmosphere/hole_hit1.wav"
+			"wave"	"ambient/atmosphere/hole_hit2.wav"
+			"wave"	"ambient/atmosphere/hole_hit3.wav"
+		}
+	}
+}
+
+"punt_testchmb.explore_space"
+{
+	"dsp"	"1"
+
+	"playlooping"
+	{
+		"volume"	"0.7"
+		"wave"		"ambient/atmosphere/ambience_base.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+
+	"playrandom"
+	{
+		"volume"	"0.4,0.7"
+		"pitch"		"90, 120"
+		"time"		"1.5, 5.0"
+		"position"	"random"
+		"soundlevel"	"SNDLVL_50dB"
+		"rndwave"
+		{
+			"wave"	"ambient/levels/canals/headcrab_canister_ambient1.wav"
+			"wave"	"ambient/levels/canals/headcrab_canister_ambient2.wav"
+			"wave"	"ambient/levels/canals/headcrab_canister_ambient3.wav"
+			"wave"	"ambient/levels/canals/headcrab_canister_ambient4.wav"
+		}
+	}
+}
+
+// Position 0 is where we want them to shoot a portal to cross the gap.
+"punt_testchmb.cross_the_gap"
+{
+	"dsp"	"1"
+
+	"playlooping"
+	{
+		"volume"	"0.8"
+		"wave"		"ambient/atmosphere/ambience5.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+
+	"playrandom"
+	{
+		"volume"	"0.7,1.0"
+		"pitch"		"90, 120"
+		"time"		"4.0, 6.0"
+		"position"	"random"
+		"soundlevel"	"SNDLVL_60dB"
+		"rndwave"
+		{
+			"wave"	"ambient/atmosphere/city_truckpass1.wav"
+			"wave"	"ambient/atmosphere/hole_hit5.wav"
+		}
+	}
+
+	"playrandom"
+	{
+		"volume"	"0.5,0.7"
+		"pitch"		"70, 80"
+		"time"		"7.0, 15.0"
+		"position"	"0"
+		"soundlevel"	"SNDLVL_75dB"
+		"rndwave"
+		{
+			"wave"	"ambient/levels/canals/windchime5.wav"
+		}
+	}
+}
+
+"punt_testchmb.energy_ball"
+{
+	"dsp"	"1"
+
+	"playlooping"
+	{
+		"volume"	"0.7"
+		"wave"		"ambient/levels/citadel/citadel_drone_loop3.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+
+	"playlooping"
+	{
+		"volume"	"0.5"
+		"wave"		"ambient/atmosphere/quiet_cellblock_amb.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}	
+}
+
+"2Tech.TestChamber.water"
+{
+	"dsp"	"1"
+
+	"playlooping"
+	{
+		"wave"		"ambient/levels/citadel/citadel_drone_loop3.wav"
+		"pitch"		"100"
+		"volume"	"0.1"
+	}
+
+	"playlooping"
+	{
+		"volume"	"0.25"
+		"wave"		"ambient/levels/canals/toxic_slime_loop1.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+
+	"playrandom"
+	{
+		"volume"	"0.4,0.6"
+		"pitch"		"90, 110"
+		"time"		"1.0, 4.0"
+		"position"	"random"
+		"soundlevel"	"SNDLVL_55dB"
+		"rndwave"
+		{
+			"wave"	"ambient/levels/canals/toxic_slime_gurgle2.wav"
+			"wave"	"ambient/levels/canals/toxic_slime_gurgle3.wav"
+			"wave"	"ambient/levels/canals/toxic_slime_gurgle4.wav"
+			"wave"	"ambient/levels/canals/toxic_slime_gurgle5.wav"
+			"wave"	"ambient/levels/canals/toxic_slime_gurgle7.wav"
+			"wave"	"ambient/levels/canals/toxic_slime_gurgle8.wav"
+		}
+	}
+}
+
+"punt_testchmb.cleanser"
+{
+	"dsp"	"1"
+
+	"playlooping"
+	{
+		"volume"	"0.7"
+		"wave"		"ambient/levels/citadel/field_loop1.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+
+	"playrandom"
+	{
+		"volume"	"0.4,0.7"
+		"pitch"		"60, 75"
+		"time"		"3.0, 6.0"
+		"position"	"random"
+		"soundlevel"	"SNDLVL_55dB"
+		"rndwave"
+		{
+			"wave"	"ambient/atmosphere/hole_hit1.wav"
+			"wave"	"ambient/atmosphere/hole_hit2.wav"
+		}
+	}
+}
+
+"punt_testchmb.fling"
+{
+	"dsp"	"1"
+
+	"playlooping"
+	{
+		"volume"	"0.9"
+		"wave"		"ambient/atmosphere/tone_alley.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+
+	"playrandom"
+	{
+		"volume"	"0.25,0.35"
+		"pitch"		"90, 110"
+		"time"		"3.0, 7.0"
+		"position"	"random"
+		"soundlevel"	"SNDLVL_55dB"
+		"rndwave"
+		{
+			"wave"	"ambient/levels/streetwar/city_chant1.wav"
+		}
+	}	
+}
+
+"punt_testchmb.turret_danger"
+{
+	"dsp"	"1"
+
+	"playlooping"
+	{
+		"volume"	"0.5"
+		"wave"		"ambient/atmosphere/Drone1LP.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+
+	"playlooping"
+	{
+		"volume"	"0.7"
+		"wave"		"ambient/levels/citadel/citadel_drone_loop5.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+
+	"playrandom"
+	{
+		"volume"	"0.5,0.7"
+		"pitch"		"90, 110"
+		"time"		"5.0, 10.0"
+		"position"	"random"
+		"soundlevel"	"SNDLVL_45dB"
+		"rndwave"
+		{
+			"wave"	"ambient/levels/citadel/citadel_flyer1.wav"
+		}
+	}
+}
+
+// Position zero is the box that you want them to use
+"punt_testchmb.use_your_box"
+{
+	"dsp"	"1"
+
+	"playlooping"
+	{
+		"volume"	"0.8"
+		"wave"		"ambient/atmosphere/corridor2.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+
+	"playrandom"
+	{
+		"volume"	"0.3,0.5"
+		"pitch"		"70, 90"
+		"time"		"3.0, 7.0"
+		"position"	"0"
+		"soundlevel"	"SNDLVL_60dB"
+		"rndwave"
+		{
+			"wave"	"ambient/levels/canals/headcrab_canister_ambient1.wav"
+			"wave"	"ambient/levels/canals/headcrab_canister_ambient2.wav"
+			"wave"	"ambient/levels/canals/headcrab_canister_ambient3.wav"
+			"wave"	"ambient/levels/canals/headcrab_canister_ambient4.wav"
+		}
+	}
+}
+
+"punt_testchmb.track_train"
+{
+	"dsp"	"1"
+
+	"playlooping"
+	{
+		"volume"	"0.6"
+		"wave"		"ambient/atmosphere/corridor.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+
+	"playlooping"
+	{
+		"volume"	"0.6"
+		"wave"		"ambient/atmosphere/tone_quiet.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}	
+}
+
+"punt_testchmb.fire_pit"
+{
+	"dsp"	"1"
+
+	"playlooping"
+	{
+		"volume"	"0.2"
+		"wave"		"ambient/fire/fire_big_loop1.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+
+	"playlooping"
+	{
+		"volume"	"0.2"
+		"wave"		"ambient/fire/firebig.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+}
+
+"PUNT.SpringGoo"
+{
+	//Spring, but with goo.
+	//Spring
+    "dsp"	"1"
+
+	"playlooping"
+	{
+		"wave"		"ambient/levels/citadel/citadel_drone_loop3.wav"
+		"pitch"		"100"
+		"volume"	"0.1"
+	}
+	"playrandom"
+	{
+		"pitch"			"90,110"
+		"volume"		"0.1"
+		"time"			"5,15"
+		"rndwave"
+		{
+			"wave"	"ambient/soundscape/bird1.wav"
+			"wave"	"ambient/soundscape/bird2.wav"
+			"wave"	"ambient/soundscape/bird3.wav"
+		}
+	}
+	"playrandom"
+	{
+		"pitch"		"90,100"
+		"volume"	"0.1"
+		"time"		"6,12"
+		"rndwave"
+		{
+			"wave"	"world/light_power_on_02.wav"
+			"wave"	"world/light_power_on_03.wav"
+			"wave"	"world/light_power_on_04.wav"
+
+		}
+	}
+	"playrandom"
+	{
+		"pitch"		"150,175"
+		"volume"	"0.2"
+		"time"		"5,15"
+		"rndwave"
+		{
+			"wave"	"ambient\levels\citadel\portal_beam_shoot1.wav"
+			"wave"	"ambient/atmosphere/cave_hit3.wav"
+		}
+	}
+	"playrandom"
+	{
+		"pitch"		"80,140"
+		"volume"	"0.1"
+		"time"		"4"
+		"rndwave"
+		{
+			"wave"	"ambient\atmosphere\hole_hit1.wav"
+		}
+	}
+	
+	//Goo
+	
+		"playlooping"
+	{
+		"wave"		"ambient/levels/citadel/citadel_drone_loop3.wav"
+		"pitch"		"100"
+		"volume"	"0.1"
+	}
+
+	"playlooping"
+	{
+		"volume"	"0.25"
+		"wave"		"ambient/levels/canals/toxic_slime_loop1.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+
+	"playrandom"
+	{
+		"volume"	"0.4,0.6"
+		"pitch"		"90, 110"
+		"time"		"1.0, 4.0"
+		"position"	"random"
+		"soundlevel"	"SNDLVL_55dB"
+		"rndwave"
+		{
+			"wave"	"ambient/levels/canals/toxic_slime_gurgle2.wav"
+			"wave"	"ambient/levels/canals/toxic_slime_gurgle3.wav"
+			"wave"	"ambient/levels/canals/toxic_slime_gurgle4.wav"
+			"wave"	"ambient/levels/canals/toxic_slime_gurgle5.wav"
+			"wave"	"ambient/levels/canals/toxic_slime_gurgle7.wav"
+			"wave"	"ambient/levels/canals/toxic_slime_gurgle8.wav"
+		}
+	}
+}
+
+"punt.underwater.generic"
+{
+	"dsp"	"1"
+
+	"playlooping"
+	{
+		//"position"	"0"
+		"wave"		"ambient/wind/icy_wind02.wav" //bad asset reuse
+		"pitch"		"110"
+		"volume"	"0.08"
+		// "channel"	"CHAN_AUTO"
+	}
+
+	"playlooping"
+	{
+		"volume"	"0.8"
+		"wave"		"ambient/ambience/underwater_loop.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+	"playlooping"
+	{
+		"volume"	"0.25"
+		"wave"		"ambient/tones/underwater_tone.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+}
+
+"PUNT.Spring.rain"
+{
+    "dsp"	"1"
+
+	"playlooping"
+	{
+		//"position"	"0"
+		"wave"		"ambient/wind/icy_wind02.wav" //change this after showcase?
+		"pitch"		"125"
+		"volume"	"0.07"
+		// "channel"	"CHAN_AUTO"
+	}
+	"playlooping"
+	{
+		//"position"	"0"
+		"wave"		"ambient/ambience/rainscapes/05_rain_outside.wav" //change this after showcase?
+		"pitch"		"110"
+		"volume"	"0.3"
+		// "channel"	"CHAN_AUTO"
+	}
+	"playrandom"
+	{
+		"pitch"		"90,100"
+		"volume"	"0.1"
+		"time"		"6,12"
+		// "channel"    "CHAN_AUTO"
+		"position"	"2"
+
+		"rndwave"
+		{
+			"wave"	"world/light_power_on_02.wav"
+			"wave"	"world/light_power_on_03.wav"
+			"wave"	"world/light_power_on_04.wav"
+
+		}
+	}
+	"playrandom"
+	{
+		"pitch"		"150,175"
+		"volume"	"0.2"
+		"time"		"5,15"
+		"rndwave"
+		{
+			//"wave"	"ambient\levels\citadel\portal_beam_shoot1.wav"
+			"wave"	"ambient/atmosphere/cave_hit3.wav"
+		}
+	}
+	"playrandom"
+	{
+		"pitch"		"80,140"
+		"volume"	"0.1"
+		"time"		"4"
+		"rndwave"
+		{
+			//"wave"	"ambient\atmosphere\hole_hit1.wav"
+		}
+	}
+}
+
+"PUNT.Transition_Room"
+{
+	"dsp"	"19"
+	
+	"playlooping"
+	{
+		"volume"	"0.7"
+		"wave"		"ambient/atmosphere/ambience_base.wav"
+		"pitch"		"100"
+		"attenuation"	"0"
+	}
+	"playlooping"
+	{
+		"volume"	"0.65"
+		"wave"		"ambient/atmosphere/drone1lp.wav"
+		"pitch"		"100"
+	}
+	"playrandom"
+	{
+		"pitch"			"90,110"
+		"volume"		"0.1"
+		"time"			"5,15"
+		"rndwave"
+		{
+			"wave"	"ambient/machines/combine_terminal_idle1.wav"
+			"wave"	"ambient/machines/combine_terminal_idle2.wav"
+			"wave"	"ambient/machines/combine_terminal_idle4.wav"
+		}
+	}
+	"playrandom"
+	{
+		"pitch"		"150,175"
+		"volume"	"0.15"
+		"time"		"3,9"
+		"rndwave"
+		{
+			"wave"	"physics/metal/metal_box_strain1.wav"
+			"wave"	"physics/metal/metal_box_strain2.wav"
+			"wave"	"physics/metal/metal_box_strain3.wav"
+			"wave"	"physics/metal/metal_box_strain4.wav" 
+		}
+	}
+	"playrandom"
+	{
+		"pitch"		"20,300"
+		"volume"	"0.2"
+		"time"		"5,10"
+		"rndwave"
+		{
+			"wave"	"ambient\levels\citadel\portal_beam_shoot1.wav"
+			"wave"	"ambient\machines\portal_fizzle2.wav"
+			"wave"	"ambient/atmosphere/cave_hit3.wav"
+		}
+	}
+	"playrandom"
+	{
+		"pitch"		"80,140"
+		"volume"	"0.1"
+		"time"		"4"
+		"rndwave"
+		{
+			"wave"	"ambient\atmosphere\cave4.wav"
+		}
+	}
+}

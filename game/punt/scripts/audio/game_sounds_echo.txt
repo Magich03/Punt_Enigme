@@ -1,0 +1,264 @@
+// Channels
+//	CHAN_AUTO		= 0,
+//	CHAN_WEAPON		= 1,
+//	CHAN_VOICE		= 2,
+//	CHAN_ITEM		= 3,
+//	CHAN_BODY		= 4,
+//	CHAN_STREAM		= 5,		// allocate stream channel from the static or dynamic area
+//	CHAN_STATIC		= 6,		// allocate channel from the static area 
+// these can be set with "channel" "2" or "channel" "chan_voice"
+
+//-----------------------------------------------------------------------------
+// FX
+//-----------------------------------------------------------------------------
+
+
+"AI_BaseNPC.BodyDrop_Heavy"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"1"
+	"soundlevel"	"SNDLVL_75dB"
+	"pitch"	"90"
+
+	"rndwave"
+	{
+		"wave"	"physics/flesh/flesh_impact_hard1.wav"
+		"wave"	"physics/flesh/flesh_impact_hard2.wav"
+		"wave"	"physics/flesh/flesh_impact_hard3.wav"
+		"wave"	"physics/flesh/flesh_impact_hard4.wav"
+		"wave"	"physics/flesh/flesh_impact_hard5.wav"
+		"wave"	"physics/flesh/flesh_impact_hard6.wav"
+	}
+}
+
+"AI_BaseNPC.BodyDrop_Light"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.9"
+	"soundlevel"  "SNDLVL_75dB"
+	"pitch"	"105"
+
+	"rndwave"
+	{
+		"wave"	"physics/flesh/flesh_impact_hard1.wav"
+		"wave"	"physics/flesh/flesh_impact_hard2.wav"
+		"wave"	"physics/flesh/flesh_impact_hard3.wav"
+		"wave"	"physics/flesh/flesh_impact_hard4.wav"
+		"wave"	"physics/flesh/flesh_impact_hard5.wav"
+		"wave"	"physics/flesh/flesh_impact_hard6.wav"
+	}
+}
+
+"AI_BaseNPC.SwishSound"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"1"
+	"soundlevel"  "SNDLVL_75dB"
+
+	"wave"	"npc/zombie/claw_miss2.wav"
+}
+
+"AI_BaseNPC.SentenceStop"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.0"
+	"soundlevel"  "SNDLVL_60dB"
+
+	"wave"	"common/null.wav"
+}
+
+"BaseCombatCharacter.CorpseGib"
+{
+	"channel"	"CHAN_WEAPON"
+	"volume"	"1"
+	"soundlevel"  "SNDLVL_75dB"
+	"rndwave"
+	{
+		"wave"	"physics/flesh/flesh_squishy_impact_hard2.wav"
+	}
+}
+
+"BaseCombatCharacter.StopWeaponSounds"
+{
+	"channel"	"CHAN_WEAPON"
+	"volume"	"0"
+	"soundlevel"  "SNDLVL_75dB"
+
+	"wave"	"common/null.wav"
+}
+
+"BaseCombatCharacter.AmmoPickup"
+{
+	"channel"	"CHAN_ITEM"
+	"volume"	"1"
+	"soundlevel"  "SNDLVL_75dB"
+
+	"wave"	"items/ammo_pickup.wav"
+}
+
+"BaseCombatWeapon.WeaponDrop"
+{
+	"channel"		"CHAN_VOICE"
+	"volume"		"0.4"
+	"soundlevel"  "SNDLVL_75dB"
+	"pitch"	  "95,110"
+	"rndwave"
+	{
+		"wave"	"physics/metal/weapon_impact_hard1.wav"
+		"wave"	"physics/metal/weapon_impact_hard2.wav"
+		"wave"	"physics/metal/weapon_impact_hard3.wav"
+	}
+}
+
+"BaseCombatWeapon.WeaponMaterialize"
+{
+	"channel"	"CHAN_WEAPON"
+	"volume"	"1"
+	"soundlevel"  "SNDLVL_75dB"
+	"pitch"	"150"
+
+	"wave"	"items/suitchargeok1.wav"
+}
+
+
+"General.BurningFlesh"
+{
+	"channel"		"CHAN_WEAPON"
+	"volume"		"0.45"
+	"pitch"		"PITCH_NORM"
+
+	"soundlevel"	"SNDLVL_NORM"
+
+	"wave"		 "npc/headcrab/headcrab_burning_loop2.wav" 
+}
+
+"General.BurningObject"
+{
+	"channel"	"CHAN_WEAPON"
+	"volume"	"VOL_NORM"
+	"pitch"		"PITCH_NORM"
+	"soundlevel"	"SNDLVL_NORM"
+		"wave"	"ambient/fire/fire_small_loop2.wav" 
+}
+
+"General.StopBurning"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"0.0"
+	"soundlevel"	"SNDLVL_50db"
+	"pitch"		"PITCH_NORM"
+		"wave"	"null.wav"
+}
+
+"Weapon_Echo.Pickup"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"1.00"
+	"soundlevel"	"SNDLVL_NORM"
+	"pitch"		"PITCH_NORM"
+		"wave"	"weapons/echo/echo_pickup.wav"
+}
+
+"Weapon_Echo.Launch"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"0.9"
+	"soundlevel"	"SNDLVL_90db"
+	"pitch"		"95,110"
+	"rndwave"
+	{
+		"wave"	"weapons/echo/echo_launch_var1.wav"
+		"wave"	"weapons/echo/echo_launch_var2.wav"
+		"wave"	"weapons/echo/echo_launch_var3.wav"
+		"wave"	"weapons/echo/echo_launch_var4.wav"
+		"wave"	"weapons/echo/echo_launch_var5.wav"
+		"wave"	"weapons/echo/echo_launch_var6.wav"
+		"wave"	"weapons/echo/echo_launch_var7.wav"
+		"wave"	"weapons/echo/echo_launch_var8.wav"
+	}
+	"soundentry_version" "2"
+	"operator_stacks"
+	{
+		"start_stack"
+		{
+			"import_stack" "sndLayer"
+			"lyrEntryName"
+			{
+				"entry_name"	"Weapon_Echo.Tail"
+			}
+		}
+	}
+}
+"Weapon_Echo.Tail"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.82"
+	"soundlevel"	"SNDLVL_110db"
+	"pitch"			"90,110"
+	"rndwave"
+	{
+		"wave"	"weapons/echo/echo_launchtail1.wav"
+		"wave"	"weapons/echo/echo_launchtail2.wav"
+		"wave"	"weapons/echo/echo_launchtail3.wav"
+		"wave"	"weapons/echo/echo_launchtail4.wav"
+		"wave"	"weapons/echo/echo_launchtail5.wav"
+		"wave"	"weapons/echo/echo_launchtail6.wav"
+		"wave"	"weapons/echo/echo_launchtail7.wav"
+		"wave"	"weapons/echo/echo_launchtail8.wav"
+	}
+}
+
+
+"Weapon_Echo.TooHeavy"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"0.3"
+	"soundlevel"	"SNDLVL_NORM"
+	"pitch"		"PITCH_NORM"
+		"wave"	"weapons/echo/echo_tooheavy.wav"
+}
+
+
+"Weapon_Echo.HoldSound"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"0.3"
+	"soundlevel"	"SNDLVL_NORM"
+	"pitch"		"PITCH_NORM"
+		"wave"	"weapons/echo/hold_loop.wav"
+}
+
+"Weapon_Echo.HoldLoop"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"0.25"
+	"soundlevel"	"SNDLVL_NORM"
+	"pitch"		"PITCH_NORM"
+		"wave"	"weapons/echo/hold_loop.wav"
+}
+
+
+"Weapon_Echo.DryFire"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"0.4"
+	"soundlevel"	"SNDLVL_NORM"
+	"pitch"		"PITCH_NORM"
+		"wave"	"weapons/echo/echo_dryfire.wav"
+}
+"Punt.ButtonUp"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"1.0"
+	"soundlevel"	"SNDLVL_90db"
+	"pitch"		"PITCH_NORM"
+		"wave"	"doors/door2open.wav"
+}
+"Punt.ButtonDown"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"1.0"
+	"soundlevel"	"SNDLVL_90db"
+	"pitch"		"PITCH_NORM"
+		"wave"	"doors/door2close.wav"
+}

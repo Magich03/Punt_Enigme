@@ -1,0 +1,18 @@
+<rml>
+	<head>
+		<title>PUNT</title>
+		<link type="text/rcss" href="assets/style_base.rcss"/>
+		<link type="text/rcss" href="assets/style_punt.rcss"/>
+		<link type="text/rcss" href="assets/style_menu.rcss"/>
+	</head>
+	<body data-model="punt" data-class-ingame="ingame">
+		<div class="backdrop" data-if="!ingame &amp;&amp; !menu_video"></div>
+		<div class="shade" data-class-translucent="page == 'chapters' || page == 'options'"></div>
+
+		<include src="menu_chapters.rml"/>
+		<include src="menu_load.rml"/>
+		<include src="menu_save.rml"/>
+		<include src="menu_options.rml"/>
+		<include src="menu_confirm.rml"/>
+	</body>
+</rml>

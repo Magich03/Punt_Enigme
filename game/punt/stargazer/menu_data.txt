@@ -1,0 +1,326 @@
+"menu_data"
+{
+	"new_game"	"punt_sp_00"
+
+	"extra_maps_title"	"Other maps"
+
+	"chapters"
+	{
+		"chapter"
+		{
+			"title"	"Lobby"
+			"punt_sp_00"	"00 - Harmonics Hotel"
+			"punt_sp_01"	"01 - The ECHO"
+			"punt_sp_02"	"02 - Timers"
+		}
+		"chapter"
+		{
+			"title"	"Spring"
+			"punt_sp_03"	"03 - Launch"
+			"punt_sp_04"	"04 - Flip"
+			"punt_sp_05"	"05 - Lasers"
+		}
+		"chapter"
+		{
+			"title"	"Summer"
+			"punt_sp_06"	"06 - Pause"
+			"punt_sp_07"	"07 - Fizzle"
+			"punt_sp_08"	"08 - Momentum"
+		}
+		"chapter"
+		{
+			"title"	"Fall"
+			"punt_sp_09"	"09 - Vapor"
+			"punt_sp_10"	"10 - The Pit"
+			"punt_sp_11_1"	"11 - Undershot I"
+			"punt_sp_11_2"	"11 - Undershot II"
+		}
+		"chapter"
+		{
+			"title"	"Winter"
+			"punt_sp_12"	"12"
+			"punt_sp_13"	"13"
+			"punt_sp_14"	"14"
+		}
+		"chapter"
+		{
+			"title"	"Behind the Scenes"
+			"punt_sp_bts_00"	"01 - Service Access"
+			"punt_sp_bts_01"	"02 - Superposition"
+			"punt_sp_finale"	"Narthex"
+			"wasteland_finale"	"Epilogue - Wasteland"
+		}
+		"chapter"
+		{
+			"title"	"Developer"
+			"dev_testing"	"dev_testing"
+			"dev_testing_props"	"dev_testing_props"
+		}
+	}
+
+	"bindings"
+	{
+		"+forward"	"Move forward"
+		"+back"	"Move back"
+		"+moveleft"	"Move left"
+		"+moveright"	"Move right"
+		"+jump"	"Jump"
+		"+duck"	"Crouch"
+		"+use"	"Use / pick up"
+		"+attack"	"Punt"
+		"+attack2"	"Pull"
+		"save quick"	"Quick save"
+		"load quick"	"Quick load"
+		"pause"	"Pause"
+		"toggleconsole"	"Console"
+		"jpeg"	"Screenshot"
+	}
+
+	"sliders"
+	{
+		"volume"	"volume"
+		"music"	"snd_musicvolume"
+		"sensitivity"	"sensitivity"
+		"gamma"	"mat_monitorgamma"
+		"shake_strength"	"accessibility_screen_shake_amp_scale"
+		"shake_speed"	"accessibility_screen_shake_freq_scale"
+		"light_speed"	"accessibility_lightstyle_speed"
+		"movie_volume"	"cinema_volume"
+		"fov"	"fov_desired"
+	}
+
+	"choices"
+	{
+		"vsync"
+		{
+			"convar"	"mat_vsync"
+			"video"	"1"
+			"values"
+			{
+				"0"	"Off"
+				"1"	"On"
+			}
+		}
+		"antialias"
+		{
+			"convar"	"mat_antialias"
+			"video"	"1"
+			"values"
+			{
+				"1"	"None"
+				"2"	"2x MSAA"
+				"4"	"4x MSAA"
+				"8"	"8x MSAA"
+			}
+		}
+		"filtering"
+		{
+			"convar"	"mat_forceaniso"
+			"video"	"1"
+			"values"
+			{
+				"1"	"Trilinear"
+				"2"	"Anisotropic 2x"
+				"4"	"Anisotropic 4x"
+				"8"	"Anisotropic 8x"
+				"16"	"Anisotropic 16x"
+			}
+		}
+		"effects"
+		{
+			"convar"	"cpu_level"
+			"video"	"1"
+			"values"
+			{
+				"0"	"Low"
+				"1"	"Medium"
+				"2"	"High"
+			}
+		}
+		"shaders"
+		{
+			"convar"	"gpu_level"
+			"video"	"1"
+			"values"
+			{
+				"0"	"Low"
+				"1"	"Medium"
+				"2"	"High"
+				"3"	"Very High"
+			}
+		}
+		"textures"
+		{
+			"convar"	"gpu_mem_level"
+			"video"	"1"
+			"values"
+			{
+				"0"	"Low"
+				"1"	"Medium"
+				"2"	"High"
+			}
+		}
+		"volumetric_sunlight"
+		{
+			"convar"	"cl_csm_volumetric_enabled"
+			"video"	"1"
+			"values"
+			{
+				"0"	"Off"
+				"1"	"On"
+			}
+		}
+		"sunlight_quality"
+		{
+			"convar"	"cl_csm_volumetric_steps"
+			"video"	"1"
+			"values"
+			{
+				"8"	"Low"
+				"12"	"Medium"
+				"24"	"High"
+				"48"	"Very High"
+			}
+		}
+		"motionblur"
+		{
+			"convar"	"mat_motion_blur_enabled"
+			"video"	"1"
+			"values"
+			{
+				"0"	"Off"
+				"1"	"On"
+			}
+		}
+		"powersaving"
+		{
+			"convar"	"mat_powersavingsmode"
+			"video"	"1"
+			"values"
+			{
+				"0"	"Off"
+				"1"	"On"
+			}
+		}
+		"rawinput"
+		{
+			"convar"	"m_rawinput"
+			"values"
+			{
+				"0"	"Off"
+				"1"	"On"
+			}
+		}
+		"keyboard_look"
+		{
+			"convar"	"cl_always_allow_keyboard_look"
+			"values"
+			{
+				"0"	"Off"
+				"1"	"On"
+			}
+		}
+		"chromatic"
+		{
+			"convar"	"r_refract_chromaticabberation"
+			"video"	"1"
+			"values"
+			{
+				"0"	"Off"
+				"1"	"On"
+			}
+		}
+		"cubemap_correction"
+		{
+			"convar"	"mat_env_cubemap_correction"
+			"video"	"1"
+			"values"
+			{
+				"0"	"Off"
+				"1"	"On"
+			}
+		}
+		"viewmodel_shadows"
+		{
+			"convar"	"r_csm_viewmodelquality"
+			"video"	"1"
+			"values"
+			{
+				"-1"	"Auto"
+				"0"	"Off"
+				"1"	"On"
+			}
+		}
+		"crosshair"
+		{
+			"convar"	"crosshair"
+			"values"
+			{
+				"0"	"Off"
+				"1"	"On"
+			}
+		}
+		"console"
+		{
+			"convar"	"con_enable"
+			"values"
+			{
+				"0"	"Off"
+				"1"	"On"
+			}
+		}
+		"mutefocus"
+		{
+			"convar"	"snd_mute_losefocus"
+			"values"
+			{
+				"0"	"Off"
+				"1"	"On"
+			}
+		}
+	}
+
+	"text"
+	{
+		"ok"	"OK"
+		"displaymode_fullscreen"	"Fullscreen"
+		"displaymode_windowed"	"Windowed"
+		"displaymode_borderless"	"Borderless window"
+		"subtitles_off"	"Off"
+		"subtitles_subtitles"	"Subtitles"
+		"subtitles_captions"	"Closed captions"
+		"invert_off"	"Off"
+		"invert_on"	"On"
+		"save_kind_quick"	"Quick save"
+		"save_kind_auto"	"Autosave"
+		"save_kind_manual"	"Save"
+		"saved"	"Game saved."
+		"save_failed"	"Unable to save the game."
+		"deleted"	"Save deleted."
+		"delete_failed"	"Unable to delete the save."
+		"unsaved_progress"	"Progress since your last save will be lost."
+		"load_title"	"Load game"
+		"load_ok"	"Load"
+		"delete_title"	"Delete save"
+		"delete_text"	"This save will be deleted permanently."
+		"delete_ok"	"Delete"
+		"overwrite_title"	"Overwrite save"
+		"overwrite_text"	"The selected save will be replaced."
+		"overwrite_ok"	"Overwrite"
+		"reset_keys_title"	"Reset controls"
+		"reset_keys_text"	"All key bindings in this list go back to their defaults."
+		"reset_keys_ok"	"Reset"
+		"restart_title"	"Restart level"
+		"restart_text"	"Progress in this level will be lost."
+		"restart_ok"	"Restart"
+		"main_menu_title"	"Exit to main menu"
+		"main_menu_ok"	"Exit"
+		"quit_title"	"Quit PUNT"
+		"quit_text"	"Are you sure you want to quit?"
+		"quit_ok"	"Quit"
+		"start_title"	"Start level"
+		"start_ok"	"Start"
+		"map_missing_title"	"Level unavailable"
+		"map_missing_text"	"The map could not be found in the mounted game content."
+	}
+}

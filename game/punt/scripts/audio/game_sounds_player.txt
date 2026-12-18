@@ -1,0 +1,56 @@
+"Player.PickupWeapon"
+{
+	"channel"	"CHAN_AUTO"
+	"volume"	"0.35"
+	"soundlevel"	"SNDLVL_IDLE"
+	"pitch"		"PITCH_NORM"
+	"wave"		"null.wav"
+}
+
+"PortalPlayer.Woosh"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.82"
+	"soundlevel"		"SNDLVL_IDLE"
+	"pitch"			"PITCH_NORM"
+	"wave"			"player/player_fall_whoosh_lp_01.wav"
+}
+
+"PortalPlayer.WooshWooshyWoosh"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1.00"
+	"soundlevel"		"SNDLVL_IDLE"
+	"pitch"			"PITCH_NORM"
+	"wave"			"player/player_fall_whoosh_lp_01.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+	{
+		"update_stack"
+		{
+			"import_stack" "p2_update_default"
+			"volume_apply_occlusion"
+			{
+				"input2" "1.0"
+			}
+			"volume_apply_falloff"
+			{
+				"input2" "1.0"
+			}
+		}
+	}
+}
+
+"Player.FightDamage"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"1.00"
+	"soundlevel"	"SNDLVL_90dB"
+	"pitch"		"PITCH_NORM"
+	"rndwave"
+	{	
+		"wave"	"vo/player/damage1.wav"
+		"wave"	"vo/player/damage2.wav"
+		"wave"	"vo/player/damage3.wav"
+	}
+}

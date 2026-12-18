@@ -1,0 +1,52 @@
+// Choreo version 1
+actor "molly"
+{
+  channel "animations"
+  {
+    event gesture "lobbylady_scripted_intro_type_to_sit"
+    {
+      time 0.000000 2.633333
+      param "lobbylady_scripted_intro_type_to_sit"
+      sequenceduration 2.666667
+    }
+    event gesture "lobbylady_scripted_intro_sit_loop"
+    {
+      time 2.616667 19.483334
+      param "lobbylady_scripted_intro_sit_loop"
+      event_ramp
+      {
+        0.0000 1.0000
+        16.3167 1.0000
+      }
+      sequenceduration 0.333333
+    }
+    event gesture "lobbylady_scripted_intro_sit_to_binder"
+    {
+      time 18.433332 25.433332
+      param "lobbylady_scripted_intro_sit_to_binder"
+      event_ramp
+      {
+        0.7600 1.0000
+        6.9931 1.0000
+      }
+      sequenceduration 6.166667
+    }
+    event gesture "lobbylady_scripted_intro_sit_binder_loop"
+    {
+      time 25.299999 50.866665
+      param "lobbylady_scripted_intro_sit_binder_loop"
+      sequenceduration 1.666667
+    }
+    event gesture "lobbylady_scripted_intro_getPuntGun"
+    {
+      time 48.433334 59.433334
+      param "lobbylady_scripted_intro_getPuntGun"
+      event_ramp
+      {
+        0.5233 1.0000
+        10.2800 1.0000
+      }
+    }
+  }
+}
+

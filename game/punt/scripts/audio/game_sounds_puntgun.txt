@@ -1,0 +1,260 @@
+
+
+//================================================================================
+//	FIRING/HOLDING
+//================================================================================
+
+"Weapon_punt.Equip"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"0.35"
+	"soundlevel"	"SNDLVL_IDLE"
+	"pitch"		"PITCH_NORM"
+	"rndwave"
+	{
+		"wave"	"null.wav"
+	}
+}
+
+"Weapon_Puntgun.Pickup"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"0.2"
+	"soundlevel"	"SNDLVL_IDLE"
+	"pitch"		"PITCH_NORM"
+	"wave"		"weapons/echo/echo_pickup.wav"
+}
+
+"Weapon_Puntgun.Launch"
+{
+	"channel"	"CHAN_WEAPON"
+	"volume"	"1.0"
+	"soundlevel"	"SNDLVL_70db"
+	"pitch"		"95,110"
+	"rndwave"
+	{
+		"wave"	"~weapons/echo/echo_launch_var1.wav"
+		"wave"	"~weapons/echo/echo_launch_var2.wav"
+		"wave"	"~weapons/echo/echo_launch_var3.wav"
+		"wave"	"~weapons/echo/echo_launch_var4.wav"
+		"wave"	"~weapons/echo/echo_launch_var5.wav"
+		"wave"	"~weapons/echo/echo_launch_var6.wav"
+		"wave"	"~weapons/echo/echo_launch_var7.wav"
+		"wave"	"~weapons/echo/echo_launch_var8.wav"
+
+	"soundentry_version" "2"
+	"operator_stacks"
+	{
+		}
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	}
+}
+
+"Weapon_Puntgun.TooHeavy"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"0.4"
+	"soundlevel"	"SNDLVL_NORM"
+	"pitch"		"PITCH_NORM"
+	"wave"		"weapons/echo/echo_tooheavy.wav"
+}
+
+"Weapon_Puntgun.HoldSound"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"1.0"
+	"soundlevel"	"SNDLVL_IDLE"
+	"pitch"		"PITCH_NORM"
+	"wave"		"weapons/echo/hold_loop.wav"
+}
+
+
+"Weapon_Puntgun.DryFire"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"0.2"
+	"soundlevel"	"SNDLVL_IDLE"
+	"pitch"		"PITCH_NORM"
+	"wave"		"weapons/echo/echo_dryfire.wav"
+}
+
+
+"Weapon_Puntgun.NoPickup"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"0.2"
+	"soundlevel"	"SNDLVL_IDLE"
+	"pitch"		"PITCH_NORM"
+	"wave"		"buttons/combine_button2.wav"
+}
+
+
+"Weapon_Puntgun.Fizzle"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"1.0"
+	"soundlevel"	"SNDLVL_IDLE"
+	"pitch"		"PITCH_NORM"
+	"wave"		"ambient/puntbox/dissolve.wav"
+}
+
+
+//================================================================================
+//	FOLEY_GRIP
+//================================================================================
+
+
+"Weapon_Puntgun.Foley_Draw"
+{
+	"channel"	"CHAN_AUTO"
+	"volume"	"0.2"
+	"soundlevel"	"SNDLVL_IDLE"
+	"pitch"		"98,102"
+	"rndwave"
+	{
+		"wave"	"weapons/echo/foley/echo_draw_1.wav"
+	}
+}
+
+
+
+"Weapon_Puntgun.Foley_GripHard"
+{
+	"channel"	"CHAN_AUTO"
+	"volume"	"0.3"
+	"soundlevel"	"SNDLVL_IDLE"
+	"pitch"		"98,102"
+	"rndwave"
+	{
+		"wave"	"weapons/echo/foley/echo_hand_grip_hard_1.wav"
+		"wave"	"weapons/echo/foley/echo_hand_grip_hard_2.wav"
+		"wave"	"weapons/echo/foley/echo_hand_grip_hard_3.wav"
+	}
+}
+"Weapon_Puntgun.Foley_GripSoft"
+{
+	"channel"	"CHAN_AUTO"
+	"volume"	"0.2"
+	"soundlevel"	"SNDLVL_IDLE"
+	"pitch"		"98,102"
+	"rndwave"
+	{
+		"wave"	"weapons/echo/foley/echo_hand_grip_soft_1.wav"
+		"wave"	"weapons/echo/foley/echo_hand_grip_soft_2.wav"
+		"wave"	"weapons/echo/foley/echo_hand_grip_soft_3.wav"
+	}
+}
+"Weapon_Puntgun.Foley_Settle"
+{
+	"channel"	"CHAN_AUTO"
+	"volume"	"0.2"
+	"soundlevel"	"SNDLVL_IDLE"
+	"pitch"		"98,102"
+	"rndwave"
+	{
+		"wave"	"weapons/echo/foley/echo_settle_1.wav"
+		"wave"	"weapons/echo/foley/echo_settle_2.wav"
+	}
+}
+
+//================================================================================
+//	FOLEY_BOLT
+//================================================================================
+
+"Weapon_Puntgun.Foley_BoltOpen"
+{
+	"channel"	"CHAN_ITEM"
+	"volume"	"0.2"
+	"soundlevel"	"SNDLVL_65db"
+	"pitch"		"98,102"
+	"rndwave"
+	{
+		"wave"	"weapons/echo/foley/echo_bolt_open_1.wav"
+		"wave"	"weapons/echo/foley/echo_bolt_open_2.wav"
+		"wave"	"weapons/echo/foley/echo_bolt_open_3.wav"
+	}
+}
+"Weapon_Puntgun.Foley_BoltOpenHalf"
+{
+	"channel"	"CHAN_ITEM"
+	"volume"	"0.14"
+	"soundlevel"	"SNDLVL_55db"
+	"pitch"		"98,102"
+	"rndwave"
+	{
+		"wave"	"weapons/echo/foley/echo_bolt_open_half_1.wav"
+		"wave"	"weapons/echo/foley/echo_bolt_open_half_2.wav"
+		"wave"	"weapons/echo/foley/echo_bolt_open_half_3.wav"
+	}
+}
+
+//
+
+"Weapon_Puntgun.Foley_BoltClose"
+{
+	"channel"	"CHAN_ITEM"
+	"volume"	"0.25"
+	"soundlevel"	"SNDLVL_65db"
+	"pitch"		"98,102"
+	"rndwave"
+	{
+		"wave"	"weapons/echo/foley/echo_bolt_close_1.wav"
+		"wave"	"weapons/echo/foley/echo_bolt_close_2.wav"
+		"wave"	"weapons/echo/foley/echo_bolt_close_3.wav"
+	}
+}
+"Weapon_Puntgun.Foley_BoltCloseHalf"
+{
+	"channel"	"CHAN_ITEM"
+	"volume"	"0.12"
+	"soundlevel"	"SNDLVL_35db"
+	"pitch"		"98,102"
+	"rndwave"
+	{
+		"wave"	"weapons/echo/foley/echo_bolt_close_half_1.wav"
+		"wave"	"weapons/echo/foley/echo_bolt_close_half_2.wav"
+		"wave"	"weapons/echo/foley/echo_bolt_close_half_3.wav"
+	}
+}
+
+//================================================================================
+//	FOLEY_ROTOR
+//================================================================================
+
+
+"Weapon_Puntgun.Foley_RotorStart"
+{
+	"channel"	"CHAN_STREAM"
+	"volume"	"0.12"
+	"soundlevel"	"SNDLVL_IDLE"
+	"pitch"		"96,104"
+	"rndwave"
+	{
+		"wave"	"weapons/echo/foley/echo_rotor_in.wav"
+	}
+}
+"Weapon_Puntgun.Foley_RotorEnd"
+{
+	"channel"	"CHAN_STREAM"
+	"volume"	"0.12"
+	"soundlevel"	"SNDLVL_IDLE"
+	"pitch"		"96,104"
+	"rndwave"
+	{
+		"wave"	"weapons/echo/foley/echo_rotor_out.wav"
+	}
+}
+"Weapon_Puntgun.Foley_RotorCancel"
+{
+	"channel"	"CHAN_STREAM"
+	"volume"	"0.1"
+	"soundlevel"	"SNDLVL_IDLE"
+	"pitch"		"96,104"
+	"rndwave"
+	{
+		"wave"	"null.wav"
+	}
+}

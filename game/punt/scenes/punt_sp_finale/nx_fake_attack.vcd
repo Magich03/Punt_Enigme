@@ -1,0 +1,57 @@
+// Choreo version 1
+actor "molly"
+{
+  channel "vo"
+  {
+    event speak "LobbyLadyVO.Finale_pt04"
+    {
+      time 0.053333 4.349024
+      param "LobbyLadyVO.Finale_pt04"
+      fixedlength
+      cctype "cc_master"
+      cctoken ""
+    }
+    event speak "LobbyLadyVO.Finale_pt05"
+    {
+      time 4.753334 6.564490
+      param "LobbyLadyVO.Finale_pt05"
+      fixedlength
+      cctype "cc_master"
+      cctoken ""
+    }
+    event speak "LobbyLadyVO.Finale_pt06"
+    {
+      time 7.009804 8.077922
+      param "LobbyLadyVO.Finale_pt06"
+      fixedlength
+      cctype "cc_master"
+      cctoken ""
+    }
+  }
+  channel "event"
+  {
+    event firetrigger "start_light"
+    {
+      time 3.696079 -1.000000
+      param "1"
+    }
+    event firetrigger "start_fake_attack"
+    {
+      time 8.156862 -1.000000
+      param "2"
+    }
+  }
+}
+
+mapname "C:\Users\GregCustom\Desktop\LH\punt_src\game\punt\maps\punt_sp_finale.bsp"
+scalesettings
+{
+  "CChoreoView" "68"
+  "SceneRampTool" "100"
+  "ExpressionTool" "100"
+  "GestureTool" "100"
+  "RampTool" "100"
+}
+fps 60
+snap off
+ignorePhonemes off

@@ -1,0 +1,269 @@
+
+"timed_sales"
+{
+	// BEGIN HUGE BLOCK OF TEST CASES
+	
+	// This should fail because the end date is before the start date.
+	//"0"
+	//{
+	//	"sale_start_date"		"2012-1-12 00:00:01"
+	//	"sale_end_date"			"2012-1-11 00:00:01"
+	//	"sale_items"
+	//	{
+	//		"0"
+	//		{
+	//			"name"					"Pyro's Beanie"
+	//			"sale_percentage_off"	"50"
+	//		}
+	//	}
+	//}
+
+	// This should fail because the end date is invalid.
+	//"1"
+	//{
+	//	"sale_start_date"		"hi!"
+	//	"sale_end_date"			"2012-1-12 00:00:01"
+	//	"sale_items"
+	//	{
+	//		"0"
+	//		{
+	//			"name"					"Pyro's Beanie"
+	//			"sale_percentage_off"	"50"
+	//		}
+	//	}
+	//}
+	
+	// This should fail because it's missing a "sale_items" section
+	//"2"
+	//{
+	//	"sale_start_date"		"2012-1-12 00:00:01"
+	//	"sale_end_date"			"2012-1-13 00:00:01"
+	//}
+	
+	// This should fail because it has no items in the "sale_items" section.
+	//"3"
+	//{
+	//	"sale_start_date"		"2012-1-12 00:00:01"
+	//	"sale_end_date"			"2012-1-13 00:00:01"
+	//	"sale_items"
+	//	{
+	//	}
+	//}
+	
+	// This should fail because it has an item with no name specified.
+	//"4"
+	//{
+	//	"sale_start_date"		"2012-1-12 00:00:01"
+	//	"sale_end_date"			"2012-1-13 00:00:01"
+	//	"sale_items"
+	//	{
+	//		"0"
+	//		{
+	//			"sale_percentage_off"	"50"
+	//		}
+	//	}
+	//}
+	
+	// This should fail because it has an item with no percentage specified.
+	//"5"
+	//{
+	//	"sale_start_date"		"2012-1-12 00:00:01"
+	//	"sale_end_date"			"2012-1-13 00:00:01"
+	//	"sale_items"
+	//	{
+	//		"0"
+	//		{
+	//			"name"					"Pyro's Beanie"
+	//		}
+	//	}
+	//}
+	
+	// This should fail because it has an item with an invalid percentage specified.
+	//"6"
+	//{
+	//	"sale_start_date"		"2012-1-12 00:00:01"
+	//	"sale_end_date"			"2012-1-13 00:00:01"
+	//	"sale_items"
+	//	{
+	//		"0"
+	//		{
+	//			"name"					"Pyro's Beanie"
+	//			"sale_percentage_off"	"150"
+	//		}
+	//	}
+	//}
+	
+	// This should fail because it has an item name with no matching definition.
+	//"7"
+	//{
+	//	"sale_start_date"		"2012-1-12 00:00:01"
+	//	"sale_end_date"			"2012-1-13 00:00:01"
+	//	"sale_items"
+	//	{
+	//		"0"
+	//		{
+	//			"name"					"Super Mystery Item Doesn't Exist!"
+	//			"sale_percentage_off"	"50"
+	//		}
+	//	}
+	//}
+	
+	// This should fail because it has an item that isn't in the store.
+	//"8"
+	//{
+	//	"sale_start_date"		"2012-1-12 00:00:01"
+	//	"sale_end_date"			"2012-1-13 00:00:01"
+	//	"sale_items"
+	//	{
+	//		"0"
+	//		{
+	//			"name"					"OSX Item"
+	//			"sale_percentage_off"	"50"
+	//		}
+	//	}
+	//}
+	
+	// This should fail because it has an item that is already on sale by default. (This test will or
+	// won't fail depending on the sale state of the item.)
+	//"9"
+	//{
+	//	"sale_start_date"		"2012-1-12 00:00:01"
+	//	"sale_end_date"			"2012-1-13 00:00:01"
+	//	"sale_items"
+	//	{
+	//		"0"
+	//		{
+	//			"name"					"Belltower Spec Ops"
+	//			"sale_percentage_off"	"50"
+	//		}
+	//	}
+	//}
+	
+	// This should fail because the same item is on sale twice in the same time period, and in this case
+	// even the same sale.
+	//"10"
+	//{
+	//	"sale_start_date"		"2012-1-12 00:00:01"
+	//	"sale_end_date"			"2012-1-13 00:00:01"
+	//	"sale_items"
+	//	{
+	//		"0"
+	//		{
+	//			"name"					"Pyro's Beanie"
+	//			"sale_percentage_off"	"50"
+	//		}
+	//		"1"
+	//		{
+	//			"name"					"Pyro's Beanie"
+	//			"sale_percentage_off"	"20"
+	//		}
+	//	}
+	//}
+	
+	// These next three entries share an overlapping time region and have an item in common. This would
+	// result in one item being on sale twice and so we don't support it.
+	//"11"
+	//{
+	//	"sale_start_date"		"2012-1-12 00:00:01"
+	//	"sale_end_date"			"2012-1-13 00:00:01"
+	//	"sale_items"
+	//	{
+	//		"0"
+	//		{
+	//			"name"					"Pyro's Beanie"
+	//			"sale_percentage_off"	"50"
+	//		}
+	//		"1"
+	//		{
+	//			"name"					"Medic Mask"
+	//			"sale_percentage_off"	"50"
+	//		}
+	//	}
+	//}
+	//"12"
+	//{
+	//	"sale_start_date"		"2012-1-12 06:00:01"
+	//	"sale_end_date"			"2012-1-13 12:00:01"
+	//	"sale_items"
+	//	{
+	//		"0"
+	//		{
+	//			"name"					"Spy Oni Mask"
+	//			"sale_percentage_off"	"50"
+	//		}
+	//	}
+	//}
+	//"13"
+	//{
+	//	"sale_start_date"		"2012-1-10 00:00:01"
+	//	"sale_end_date"			"2012-1-15 00:00:01"
+	//	"sale_items"
+	//	{
+	//		"0"
+	//		{
+	//			"name"					"Pyro's Beanie"
+	//			"sale_percentage_off"	"10"
+	//		}
+	//		"1"
+	//		{
+	//			"name"					"Demoman Hallmark"
+	//			"sale_percentage_off"	"10"
+	//		}
+	//	}
+	//}
+	
+	// These next two entries share an overlapping items but don't have any overlapping times regions
+	// and so they should pass.
+	//"14"
+	//{
+	//	"sale_start_date"		"2012-1-12 00:00:01"
+	//	"sale_end_date"			"2012-1-13 00:00:01"
+	//	"sale_items"
+	//	{
+	//		"0"
+	//		{
+	//			"name"					"Pyro's Beanie"
+	//			"sale_percentage_off"	"50"
+	//		}
+	//		"1"
+	//		{
+	//			"name"					"Medic Mask"
+	//			"sale_percentage_off"	"50"
+	//		}
+	//	}
+	//}
+	//"15"
+	//{
+	//	"sale_start_date"		"2012-1-13 00:00:02"
+	//	"sale_end_date"			"2012-1-15 00:00:01"
+	//	"sale_items"
+	//	{
+	//		"0"
+	//		{
+	//			"name"					"Pyro's Beanie"
+	//			"sale_percentage_off"	"50"
+	//		}
+	//		"1"
+	//		{
+	//			"name"					"Medic Mask"
+	//			"sale_percentage_off"	"50"
+	//		}
+	//	}
+	//}
+
+	// END HUGE BLOCK OF TEST CASES
+	
+	//"0"
+	//{
+	//	"sale_start_date"		"2012-1-14 00:00:01"
+	//	"sale_end_date"			"2012-1-16 00:00:01"
+	//	"sale_items"
+	//	{
+	//		"0"
+	//		{
+	//			"name"					"Demoman Hallmark"
+	//			"sale_percentage_off"	"50"
+	//		}
+	//	}
+	//}
+}

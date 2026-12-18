@@ -1,0 +1,51 @@
+"PUNT.test_ambiance"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"1"
+	"pitch"		"PITCH_NORM"
+	"soundlevel"	"SNDLVL_90dB"
+	"wave"		"ambient/energy/zap6.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+	{
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	}
+}
+
+"PUNT.trackswitch.alarm"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"1"
+	"soundlevel"  "SNDLVL_75dB"
+	"pitch"		"100"
+	"rndwave"
+	{
+		"wave"	"ambient/trackswitch_alarm.wav"
+	}
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"DoSpark"
+{
+	"channel"	"CHAN_STATIC"
+	"soundlevel"	"SNDLVL_85dB"
+	"volume"	"0.65"
+	"pitch"		"95,105"
+	"rndwave"
+	{
+		"wave" ")vfx/sparks_quick/sparks_quick_medium_intensity/sparks_quick_medium_intensity_01.wav"
+		"wave" ")vfx/sparks_quick/sparks_quick_medium_intensity/sparks_quick_medium_intensity_02.wav"
+		"wave" ")vfx/sparks_quick/sparks_quick_medium_intensity/sparks_quick_medium_intensity_03.wav"
+		"wave" ")vfx/sparks_quick/sparks_quick_medium_intensity/sparks_quick_medium_intensity_04.wav"
+		"wave" ")vfx/sparks_quick/sparks_quick_medium_intensity/sparks_quick_medium_intensity_05.wav"
+	}
+}

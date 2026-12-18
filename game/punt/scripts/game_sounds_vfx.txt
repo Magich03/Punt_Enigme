@@ -1,0 +1,74 @@
+"VFX.FizzlerDestroy"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_70dB"
+	"volume"		"1"
+	"wave"		")vfx/filter_deactivate.wav"
+	
+	"soundentry_version" "2"
+	
+}
+
+"VFX.FizzlerVortexLp"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_65dB"
+	"volume"		"0.7"
+	"wave"		")vfx/filter_vortex_lp.wav"
+	
+	"soundentry_version" "2"
+}
+
+"VFX.FizzlerLp"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_70dB"
+	"volume"		"0.60"
+	"wave"		")vfx/fizzler_lp_01.wav"
+
+	"soundentry_version" "2"
+
+	"operator_stacks"
+	{
+		"update_stack"
+		{
+			"import_stack" "p2_update_ambient_sound_spatial"
+		
+			"source_info"
+			{
+				"source"   "entity"
+			}
+			//"import_stack"	"p2_update_default_pitch_ramp"			
+			//
+			//"volume_fade_out"
+			//{
+			//	"input_max" "0.8" //fade out time
+			//}
+			//
+			//"pitch_fade_in"
+			//{
+			//	"input_map_min" "0.8" //pitch to fade in from
+			//	"input_map_max" "1.0" //pitch to fade in to
+			//	"default_to_max" "false"	
+			//}
+		}
+		
+		"stop_stack"
+		{
+			"import_stack" "stop_and_play"
+		
+			"play_entry"
+			{
+				"entry_name" "VFX.FizzlerDestroy"
+			}		
+		}
+	}
+}
+
+"VFX.FizzlerStart"
+{
+	"channel"		"CHAN_AUTO"
+	"soundlevel"		"SNDLVL_70dB"
+	"volume"		"0.60"
+	"wave"		")vfx/filter_activate.wav"
+}

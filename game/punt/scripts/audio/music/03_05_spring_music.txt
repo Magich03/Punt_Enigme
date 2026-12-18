@@ -1,0 +1,36 @@
+//***************
+// Spring Music
+//***************
+
+"PUNT.sp_03_04_Birth"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+	
+	"soundlevel"	"SNDLVL_NONE"
+	
+	"wave"			"#music/punt_sp_03_4_Birth.wav"
+}
+
+"PUNT.sp_04_05_Reflections"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+	
+	"soundlevel"	"SNDLVL_NONE"
+	
+	"wave"			"#music/punt_sp_04_5_Reflections.wav"
+}
+
+"PUNT.sp_05_06_Uplifting"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1"
+	"pitch"			"100"
+	
+	"soundlevel"	"SNDLVL_NONE"
+	
+	"wave"			"#music/punt_sp_05_6_Uplifting_Scenary.wav"
+}

@@ -1,0 +1,82 @@
+/* 
+ ==================================================
+ Copyright LunchHouse Software 2022
+ 
+ Purpose: Implement PUNT's crosshair's CSS.
+ ==================================================
+*/
+
+/* 
+*/
+div.container {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	
+	height: 100%;
+	width: 100%;
+}
+
+/*
+	This is the CSS trickery that allows for all the crosshair
+	elements to dogpile on top of each other and lay out as if
+	they were all stacked overtop one another rather than how
+	CSS really wants to do it which is treat it like inline
+	text embeds lmao
+*/
+svg.stacked {
+	margin: auto;
+	position: absolute;
+	top: 0;
+	left: 0;
+	
+	height: 64dp;
+	width: 	64dp;
+	
+	transform-origin: right center 0;
+	
+	padding-left: 1dp;
+}
+
+/*
+	This is the left side of the crosshair.
+*/
+svg.left {
+	transform: translateX(-45%) rotate(0deg);
+}
+
+/*
+	This is the right side of the crosshair.
+*/
+svg.right {
+	transform: translateX(-55%) rotate(180deg);
+}
+
+/*
+	This is the top side of the crosshair.
+*/
+svg.top {
+	transform: translateY( 5%) translateX(-50%) rotate(90deg);
+}
+
+/*
+	This is the bottom side of the crosshair.
+*/
+svg.bottom {
+	transform: translateY(-5%) translateX(-50%) rotate(270deg);
+}
+
+/*
+	The central little dot icon.
+*/
+svg.center {
+	transform: rotate(90deg);
+	
+	margin: auto;
+	position: absolute;
+	top: 0;
+	left: 0;
+	
+	width: 10dp;
+	height: 10dp;
+}

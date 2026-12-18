@@ -1,0 +1,275 @@
+"packageitems"
+{
+	// the list of all items we want to give away to users that own a particular 
+	// steam package. 
+	
+	// all item packages must be unique and the numbers may never change. 
+	// If you are adding a new package, add it at the end
+	"1"
+ 	{
+ 		"name"				"Valve Employee"
+ 		"packages"
+ 		{	// steam package IDs as keys and "1" for all values. Set a package to "0" to turn off drops for that package
+ 			"61"	 "1"	 // Valve employee master keys
+			"7824"	 "1"	 // Valve internal test subscription for public
+//			"7874"	 "1"	 // Potato Pack Recipients
+//			"6302"	 "1"	 // Potato Pack Recipients
+ 		}
+ 		
+ 		"items"
+ 		{
+ 			// item descriptions as used in Upload Item
+ 			
+ 			// item descriptions must be unique and may never be renumbered. 
+ 			// If you are adding one, add it at the end
+			"1"
+			{
+				"defname"		"TopHat"
+				"flag_cannot_trade"		"1"
+			}
+			"2"
+			{
+				"defname"		"WCC Hat"
+				"flag_cannot_trade"		"1"
+			}
+			"3"
+			{
+				"defname"		"Moustache"
+				"flag_cannot_trade"		"1"
+			}
+			"4"
+			{
+				"defname"		"Skin Ninja"
+				"flag_cannot_trade"		"1"
+			}
+			"5"
+			{
+				"defname"		"Skin Military"
+				"flag_cannot_trade"		"1"
+			}
+			"6"
+			{
+				"defname"		"Skin Burst"
+				"flag_cannot_trade"		"1"
+			}
+			"7"
+			{
+				"defname"		"Skin Moon"
+				"flag_cannot_trade"		"1"
+			}
+			"8"
+			{
+				"defname"		"Skin WCC"
+				"flag_cannot_trade"		"1"
+			}
+			"9"
+			{
+				"defname"		"Glasses"
+				"flag_cannot_trade"		"1"
+			}
+			"10"
+			{
+				"defname"		"Gesture Eggbot SitSpin"
+				"flag_cannot_trade"		"1"
+			}
+			"11"
+			{
+				"defname"		"Flag Black"
+				"flag_cannot_trade"		"1"
+			}
+			"12"
+			{
+				"defname"		"Flag Moon"
+				"flag_cannot_trade"		"1"
+			}
+			"13"
+			{
+				"defname"		"Flag WCC"
+				"flag_cannot_trade"		"1"
+			}
+			"14"
+			{
+				"defname"		"Moustache 2"
+				"flag_cannot_trade"		"1"
+			}
+			"15"
+			{
+				"defname"		"Gesture Eggbot Facepalm"
+				"flag_cannot_trade"		"1"
+			}
+			"16"
+			{
+				"defname"		"Gesture Eggbot Shrug"
+				"flag_cannot_trade"		"1"
+			}
+			"17"
+			{
+				"defname"		"Gesture Eggbot Thumbsup"
+				"flag_cannot_trade"		"1"
+			}
+			"18"
+			{
+				"defname"		"Gesture Eggbot Fistpump"
+				"flag_cannot_trade"		"1"
+			}
+			"19"
+			{
+				"defname"		"Gesture Eggbot Pretzelwave"
+			}
+			"20"
+			{
+				"defname"		"Gesture Eggbot Spinjump"
+				"flag_cannot_trade"		"1"
+			}
+			"21"
+			{
+				"defname"		"Gesture Ballbot Facepalm"
+				"flag_cannot_trade"		"1"
+			}
+			"22"
+			{
+				"defname"		"Gesture Ballbot Shrug"
+				"flag_cannot_trade"		"1"
+			}
+			"23"
+			{
+				"defname"		"Gesture Ballbot Thumbsup"
+				"flag_cannot_trade"		"1"
+			}
+			"24"
+			{
+				"defname"		"Gesture Ballbot Fistpump"
+				"flag_cannot_trade"		"1"
+			}
+			"25"
+			{
+				"defname"		"Gesture Ballbot Headspin"
+				"flag_cannot_trade"		"1"
+			}
+			"26"
+			{
+				"defname"		"Gesture Ballbot Dance"
+				"flag_cannot_trade"		"1"
+			}
+			"27"
+			{
+				"defname"		"Beret"
+				"flag_cannot_trade"		"1"
+			}
+			"28"
+			{
+				"defname"		"Gesture Ballbot Basketball1"
+				"flag_cannot_trade"		"1"
+			}
+			"29"
+			{
+				"defname"		"Gesture Ballbot Basketball2"
+				"flag_cannot_trade"		"1"
+			}
+			"30"
+			{
+				"defname"		"Gesture Eggbot Selfspin"
+				"flag_cannot_trade"		"1"
+			}
+			"31"
+			{
+				"defname"		"Flag Amnesia"
+				"flag_cannot_trade"		"1"
+			}
+			"32"
+			{
+				"defname"		"Flag Audiosurf"
+				"flag_cannot_trade"		"1"
+			}
+			"33"
+			{
+				"defname"		"Flag Bittrip"
+				"flag_cannot_trade"		"1"
+			}
+			"34"
+			{
+				"defname"		"Flag Cogs"
+				"flag_cannot_trade"		"1"
+			}
+			"35"
+			{
+				"defname"		"Flag Dejobaan"
+				"flag_cannot_trade"		"1"
+			}
+			"36"
+			{
+				"defname"		"Flag Hiddenpath"
+				"flag_cannot_trade"		"1"
+			}
+			"37"
+			{
+				"defname"		"Flag KillingFloor"
+				"flag_cannot_trade"		"1"
+			}
+			"38"
+			{
+				"defname"		"Flag aaaAA"
+				"flag_cannot_trade"	  "1"
+			}
+			"39"
+			{
+				"defname"		"Flag The Ball"
+				"flag_cannot_trade"	  "1"
+			}
+			"40"
+			{
+				"defname"		"Flag Rush"
+				"flag_cannot_trade"	  "1"
+			}
+			"41"
+			{
+				"defname"		"Flag Super Meat Boy"
+				"flag_cannot_trade"	  "1"
+			}
+			"42"
+			{
+				"defname"		"Flag Toki Tori"
+				"flag_cannot_trade"	  "1"
+			}
+			"43"
+			{
+				"defname"		"Flag The Wonderful"
+				"flag_cannot_trade"	  "1"
+			}
+			"44"
+			{
+				"defname"		"Snorkel"
+				"flag_cannot_trade"	  "1"
+			}
+	 	}
+ 	}
+	"2"
+ 	{
+ 		"name"				"Portal 2 Public Testing - Reserved"
+ 		"packages"
+ 		{	// steam package IDs as keys and "1" for all values. Set a package to "0" to turn off drops for that package
+ 			"7824"	 "1"
+ 		}
+ 		
+ 		"items"
+ 		{
+	 	}
+ 	}
+	"3"
+ 	{
+ 		"name"				"Portal 2 Summer Sale"
+ 		"packages"
+ 		{	// steam package IDs as keys and "1" for all values. Set a package to "0" to turn off drops for that package
+ 			"8648"	 "1"
+ 		}
+ 		
+ 		"items"
+ 		{
+			"44"
+			{
+				"defname"		"Snorkel"
+				"flag_cannot_trade"	  "1"
+			}
+	 	}
+ 	}
+}

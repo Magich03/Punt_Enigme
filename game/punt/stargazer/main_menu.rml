@@ -1,0 +1,22 @@
+<rml>
+	<head>
+		<title>PUNT</title>
+		<link type="text/rcss" href="assets/style_base.rcss"/>
+		<link type="text/rcss" href="assets/style_punt.rcss"/>
+	</head>
+	<body data-model="punt" style="background-color: transparent;">
+		<div data-class-still="!menu_video" class="menu-background">
+			<div class="centered-max-size-flex transparent-background">
+				<div class="dark-background centerbox actions">
+					<svg src="punt-logo.svg" class="hero" style="image-color: #CCCCCC;"></svg>
+					<button id="continue" data-if="has_saves" data-event-click="continue_game()">Continue<span class="level">{{ continue_label }}</span></button>
+					<button id="start" data-event-click="new_game()">New Game</button>
+					<button id="load" data-event-click="go('load')">Load Game</button>
+					<button id="chapters" data-event-click="go('chapters')">Chapter Select</button>
+					<button id="options" data-event-click="go('options')">Options</button>
+					<button id="exit" data-event-click="quit()">Quit Game</button>
+				</div>
+			</div>
+		</div>
+	</body>
+</rml>

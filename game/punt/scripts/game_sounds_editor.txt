@@ -1,0 +1,341 @@
+"P2Editor.PlaceCube"
+{
+	"volume" "0.50"
+	"pitch" "100"
+	"wave" "ui/ui_select_02.wav"
+}
+
+"P2Editor.ExpandCube"
+{
+	"volume" "0.5"
+	"pitch" "100"
+	"wave" "ui/p2_editor_cube_explo_01.wav"
+}
+
+"P2Editor.CollapseCube"
+{
+	"volume" "0.5"
+	"pitch" "100"
+	"wave" "ui/p2_editor_cube_collapse_01.wav"
+}
+
+"P2Editor.RemoveCube"
+{
+	"volume" "0.50"
+	"pitch" "100"
+	"wave" "ui/ui_select_01.wav"
+}
+
+"P2Editor.PlaceTurret"
+{
+	"volume" "0.50"
+	"pitch" "100"
+	"wave" "ui/ui_select_02.wav"
+}
+
+"P2Editor.ExpandTurret"
+{
+	"volume" "0.5"
+	"pitch" "100"
+	"rndwave"
+	{
+		"wave" "npc/turret_floor/turret_deploy_1.wav"
+		"wave" "npc/turret_floor/turret_deploy_2.wav"
+		"wave" "npc/turret_floor/turret_deploy_4.wav"
+		"wave" "npc/turret_floor/turret_deploy_5.wav"
+		"wave" "npc/turret_floor/turret_deploy_6.wav"
+		"wave" "npc/turret_floor/turret_search_3.wav"
+	}
+}
+
+"P2Editor.CollapseTurret"
+{
+	"volume" "0.5"
+	"pitch" "100"
+	"rndwave"
+	{
+		"wave" "npc/turret_floor/turret_retire_1.wav"
+		"wave" "npc/turret_floor/turret_retire_2.wav"
+		"wave" "npc/turret_floor/turret_retire_3.wav"
+		"wave" "npc/turret_floor/turret_retire_4.wav"
+		"wave" "npc/turret_floor/turret_retire_5.wav"
+		"wave" "npc/turret_floor/turret_retire_6.wav"
+	}
+}
+
+"P2Editor.RemoveTurret"
+{
+	"volume" "0.50"
+	"pitch" "100"
+	"wave" "ui/ui_select_01.wav"
+}
+
+"P2Editor.PlaceButton"
+{
+	"volume" "0.50"
+	"pitch" "100"
+	"wave" "ui/ui_select_02.wav"
+}
+
+"P2Editor.ExpandButton"
+{
+	"volume" "0.5"
+	"pitch" "100"
+	"wave" "ui/p2_editor_buttons_explo_01.wav"
+}
+
+"P2Editor.CollapseButton"
+{
+	"volume" "0.5"
+	"pitch" "100"
+	"wave" "ui/p2_editor_buttons_collapse_01.wav"
+}
+
+"P2Editor.RemoveButton"
+{
+	"volume" "0.50"
+	"pitch" "100"
+	"wave" "ui/ui_select_01.wav"
+}
+
+"P2Editor.PlacePaint"
+{
+	"volume" "0.50"
+	"pitch" "100"
+	"wave" "ui/ui_select_02.wav"
+}
+
+"P2Editor.ExpandPaint"
+{
+	"volume" "0.5"
+	"pitch" "100"
+	"wave" "ui/p2_editor_paint_explo_01.wav"
+}
+
+"P2Editor.CollapsePaint"
+{
+	"volume" "0.5"
+	"pitch" "100"
+	"wave" "ui/p2_editor_paint_collapse_01.wav"
+}
+
+"P2Editor.RemovePaint"
+{
+	"volume" "0.50"
+	"pitch" "100"
+	"wave" "ui/ui_select_01.wav"
+}
+
+"P2Editor.PlaceOther"
+{
+	"volume" "0.50"
+	"pitch" "100"
+	"wave" "ui/ui_select_02.wav"
+}
+
+"P2Editor.ExpandOther"
+{
+	"volume" "0.5"
+	"pitch" "100"
+	"rndwave"
+	{
+		"wave" "ui/p2_editor_other_explo_01.wav"
+		"wave" "ui/p2_editor_other_explo_02.wav"
+	}
+}
+
+"P2Editor.CollapseOther"
+{
+	"volume" "0.5"
+	"pitch" "100"
+	"rndwave"
+	{
+		"wave" "ui/p2_editor_other_collapse_01.wav"
+		"wave" "ui/p2_editor_other_collapse_02.wav"
+	}
+}
+
+"P2Editor.RemoveOther"
+{
+	"volume" "0.50"
+	"pitch" "100"
+	"wave" "ui/ui_select_01.wav"
+}
+
+"P2Editor.ConnectItems"
+{
+	"volume" "0.5"
+	"pitch" "100"
+	"wave" "ui/p2_editor_konnektshun_made_01.wav"
+}
+
+"P2Editor.DisconnectItems"
+{
+	"volume" "0.5"
+	"pitch" "100"
+	"wave" "ui/p2_editor_konnektshun_destroyed_02.wav"
+}
+
+"P2Editor.OnEditorStartup"
+{
+	"volume" "0.55"
+	"pitch" "100"
+	"wave" "ui/menu_accept.wav"
+}
+
+"P2Editor.OnEditorExit"
+{
+	"volume" "0.55"
+	"pitch" "100"
+	"wave" "ui/menu_back.wav"
+}
+
+"P2Editor.ExtrudeGeo"
+{
+	"volume" "0.25"
+	"pitch" "95, 105"
+	"wave" "ui/p2_editor_extrude_05.wav"
+}
+
+"P2Editor.CarveGeo"
+{
+	"volume" "0.2"
+	"pitch" "95, 105"
+	"wave" "ui/p2_editor_carve_05.wav"
+}
+
+"P2Editor.MenuIncrement"
+{
+	"volume" "0.6"
+	"pitch" "100"
+	"wave" "ui/p2_editor_inc.wav"
+}
+
+"P2Editor.MenuDecrement"
+{
+	"volume" "0.6"
+	"pitch" "100"
+	"wave" "ui/p2_editor_dec.wav"
+}
+
+"P2Editor.MenuFocus"
+{
+	"volume" "0.7"
+	"pitch" "100"
+	"wave" "ui/p2_editor_rollover.wav"
+}
+
+"P2Editor.MenuSelect"
+{
+	"volume" "0.1"
+	"pitch" "100"
+	"wave" "ui/p2_editor_click.wav"
+}
+
+"P2Editor.Config5WayChanged"
+{
+	"volume" "0.4"
+	"pitch" "100"
+	"wave" "ui/p2_editor_reconfig_00.wav"
+}
+
+"P2Editor.Config4WayChanged"
+{
+	"volume" "0.4"
+	"pitch" "120"
+	"wave" "ui/p2_editor_reconfig_00.wav"
+}
+
+"P2Editor.Config8WayChanged"
+{
+	"volume" "0.4"
+	"pitch" "150"
+	"wave" "ui/p2_editor_reconfig_00.wav"
+}
+
+"P2Editor.Config36WayChanged"
+{
+	"volume" "0.1"
+	"pitch" "100"
+	"wave" "ui/p2_editor_itemreconfig.wav"
+}
+
+"P2Editor.ConfigPseudoHandleChanged"
+{
+	"volume" "0.4"
+	"pitch" "100"
+	"wave" "ui/p2_editor_reconfig_00.wav"
+}
+
+"P2Editor.Error"
+{
+	"volume" "0.6"
+	"pitch" "100"
+	"wave" "ui/p2_editor_error.wav"
+}
+
+"P2Editor.Correction"
+{
+	"volume" "0.6"
+	"pitch" "100"
+	"wave" "ui/p2_editor_correction_01.wav"
+}
+
+"P2Editor.Gel_Placement"
+{
+	"volume" "0.6"
+	"pitch" "100"
+	"wave" "ui/p2_editor_gel_placement_02.wav"
+}
+
+"P2Editor.tilepick"
+{
+	"volume" "0.2"
+	"pitch" "100"
+	"wave" "ui/p2_editor_tile_pick_02.wav"
+}
+
+"P2Editor.TileDoubleClick"
+{
+	"volume" "0.6"
+	"pitch" "100"
+	"wave" "ui/p2_editor_tile_pick_02.wav"
+}
+
+"P2Editor.DropperEnabled"
+{
+	"volume" "0.45"
+	"pitch" "100"
+	"wave" "ui/p2_editor_extrude.wav"
+}
+
+"P2Editor.DropperDisabled"
+{
+	"volume" "0.4"
+	"pitch" "100"
+	"wave" "ui/p2_editor_carve.wav"
+}
+
+"P2Editor.RaisePanel"
+{
+	"volume" "0.4"
+	"pitch" "95, 105"
+	"rndwave"
+	{
+		"wave" "ui/p2_editor_panel_raise_01.wav"
+		"wave" "ui/p2_editor_panel_raise_02.wav"
+		"wave" "ui/p2_editor_panel_raise_03.wav"
+	}
+}
+
+"P2Editor.LowerPanel"
+{
+	"volume" "0.4"
+	"pitch" "95, 105"
+	"rndwave"
+	{
+		"wave" "ui/p2_editor_panel_lower_01.wav"
+		"wave" "ui/p2_editor_panel_lower_02.wav"
+		"wave" "ui/p2_editor_panel_lower_03.wav"
+	}
+}

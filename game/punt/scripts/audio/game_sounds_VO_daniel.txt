@@ -1,0 +1,76 @@
+//-----------------------------------------------//
+//==========DEVELOPER TEST LINES AT TOP==========//
+//-----------------------------------------------//
+
+//-----------------------------------------------//
+//===============INTRODUCTION LOBBY==============//
+//-----------------------------------------------//
+
+"DanielVO.SP_00_pt08_Line1"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt8_daniel_1.wav"
+}
+"DanielVO.SP_00_pt10_Line2"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt10_daniel_2.wav"
+}
+"DanielVO.SP_00_pt12_Line3"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt12_daniel_3.wav"
+}
+"DanielVO.SP_00_pt13_Line4"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt13_daniel_4.wav"
+}
+"DanielVO.SP_00_pt15_Line5"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt15_daniel_5.wav"
+}
+"DanielVO.SP_00_pt19_Line6"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt19_daniel_6.wav"
+}
+"DanielVO.SP_00_pt23_Line7"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt23_daniel_7.wav"
+}
+"DanielVO.SP_00_pt25_Line8"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt25_daniel_8.wav"
+}
+"DanielVO.SP_00_pt27_Line9"
+{
+	"channel"	"CHAN_VOICE"
+	"volume"	"0.8"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"		"vo/punt_sp_00/intro_pt27_daniel_9.wav"
+}
+
+//-----------------------------------------------//
+//==================OTHER SCENES=================//
+//-----------------------------------------------//
+

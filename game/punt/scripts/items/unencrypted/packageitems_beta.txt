@@ -1,0 +1,36 @@
+"packageitems"
+{
+	// the list of all items we want to give away to users that own a particular 
+	// steam package. 
+	
+	// all item packages must be unique and the numbers may never change. 
+	// If you are adding a new package, add it at the end
+ 	"1"
+ 	{
+ 		"name"				"Valve Employee"
+ 		"packages"
+ 		{	// steam package IDs as keys and "1" for all values. Set a package to "0" to turn off drops for that package
+ 			"37"
+ 			{
+ 				"start"		"10/21/2001 17:00:00"
+ 				"end"		"10/22/2020 18:00:00"
+ 			}
+ 		}
+ 		
+ 		"items"
+ 		{
+ 			// item descriptions as used in Upload Item
+ 			
+ 			// item descriptions must be unique and may never be renumbered. 
+ 			// If you are adding one, add it at the end
+ 			"13"
+ 			{
+ 				"defname"		"Flag WCC"
+ 				"flag_cannot_trade"		"1"
+ 			}
+ 		}
+ 		
+ 	}
+}
+
+

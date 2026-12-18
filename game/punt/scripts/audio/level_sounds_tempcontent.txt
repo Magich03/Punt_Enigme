@@ -1,0 +1,1052 @@
+
+
+"apc_engine_start"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.85"
+	"soundlevel"		"SNDLVL_90db"
+	"wave"			"ambient/machines/floating_platform_loop.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"apc_engine_stop"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.85"
+	"soundlevel"		"SNDLVL_95db"
+	"wave"			")ambient/machines/floating_platform_down.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+	{
+		"start_stack"
+		{
+			"import_stack"	"P2_null_player_start" //Play an entry other than the called one!
+			"play_entry"
+			{
+				"entry_name" "World.PlatformStop" //Replace with the sound you want to play.
+			}	
+		}
+	}
+}
+
+"Doors.FullClose8"
+{
+	"channel"		"CHAN_BODY"
+	"volume"		"0.7"
+	"soundlevel"		"SNDLVL_75dB"
+	"pitch"			"90,110"
+	"wave"			"common/NULL.WAV"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Doors.FullClose11"
+{
+	"channel"		"CHAN_BODY"
+	"volume"		"0.7"
+	"soundlevel"		"SNDLVL_100dB"
+	"pitch"			"90,110"
+	"wave"	"doors/garage_stop1.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Doors.FullClose14"
+{
+	"channel"		"CHAN_BODY"
+	"volume"		"0.4"
+	"soundlevel"		"SNDLVL_75dB"
+	"pitch"			"100"
+	"wave"			"doors/doorstop1.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"DoorSound.DefaultMove"
+{
+	"channel"		"CHAN_BODY"
+	"volume"		"0.05"
+	"soundlevel"		"SNDLVL_75dB"
+	"wave"			")doors/default_move.wav" 
+	"soundentry_version" "2"
+	"operator_stacks"
+	{
+		"start_stack"
+		{
+			"import_stack" 	"P2_exclusion_time_and_poly_limiting_start"
+			"limit_sound"
+			{
+				"match_entry" "DoorSound.DefaultMove"
+				"input_max_entries" "1.000000"
+				"match_substring" "false"
+			}			
+			"block_entries"
+			{
+				"input_duration" ".05" //in seconds
+				"match_entry" "DoorSound.DefaultMove" //The sound entry to use
+				"match_entity" "false"
+			}
+		}
+	}
+}
+
+"DoorSound.DefaultArrive"
+{
+	"channel"		"CHAN_BODY"
+	"volume"		"0.2"
+	"soundlevel"		"SNDLVL_75dB"
+	"wave"			"common/null.wav" 
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"DoorSound.DefaultLocked"
+{
+	"channel"		"CHAN_BODY"
+	"volume"		"0.2"
+	"soundlevel"		"SNDLVL_75dB"
+	"wave"			"doors/default_locked.wav" 
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"RotDoorSound.DefaultMove"
+{
+	"channel"		"CHAN_BODY"
+	"volume"		"0.05"
+	"soundlevel"		"SNDLVL_75dB"
+	"wave"			")doors/default_move.wav" 
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"RotDoorSound.DefaultArrive"
+{
+	"channel"		"CHAN_BODY"
+	"volume"		"0.2"
+	"soundlevel"		"SNDLVL_75dB"
+	"wave"			"common/null.wav" 
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"RotDoorSound.DefaultLocked"
+{
+	"channel"		"CHAN_BODY"
+	"volume"		"0.2"
+	"soundlevel"		"SNDLVL_75dB"
+	"wave"	"doors/default_locked.wav" 
+}
+
+"DoorSound.Null"
+{
+	"channel"		"CHAN_BODY"
+	"volume"		"1.0"
+	"pitch"			"100"
+	"soundlevel"		"SNDLVL_NORM"
+	"wave"	"common/null.wav" 
+}
+
+"Doors.FullOpen9"
+{
+	"channel"		"CHAN_BODY"
+	"volume"		"0.9"
+	"soundlevel"		"SNDLVL_80dB"
+	"pitch"			"95,110"
+	"wave"	"doors/door_metal_large_close2.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Doors.FullOpen9b"
+{
+	"channel"		"CHAN_BODY"
+	"volume"		"0.7"
+	"soundlevel"		"SNDLVL_80dB"
+	"pitch"			"115,120"
+	"wave"	"doors/heavy_metal_stop1.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Doors.FullOpen10"
+{
+	"channel"		"CHAN_BODY"
+	"volume"		"1.0"
+	"soundlevel"		"SNDLVL_100dB"
+	"pitch"			"70,80"
+	"wave"	"plats/hall_elev_stop.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Doors.FullOpen14"
+{
+	"channel"		"CHAN_BODY"
+	"volume"		"0.7"
+	"soundlevel"		"SNDLVL_75dB"
+	"pitch"			"100"
+	"wave"			"doors/doorstop1.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Buttons.snd21" 
+{
+	"channel"		"CHAN_ITEM"
+	"volume"		"0.7"
+	"soundlevel"		"SNDLVL_75dB"
+	"wave"			"common/null.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+	{
+		"start_stack"
+		{
+			"import_stack" "P2_null_start" //replaces null.wav
+		}
+	}
+}
+
+"d3_citadel.small_elevator_move"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.70000"
+	"pitch"			"100"
+	"soundlevel"		"SNDLVL_80dB"
+	"wave"			"plats/elevator_move_loop1.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"NPC_dog.Ravendoor_Creak"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1.0"
+	"pitch"			"50"
+	"soundlevel"		"SNDLVL_120dB"
+	"wave"			"ambient/materials/metal_stress1.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"AlyxEMP.Charge"
+{
+	"channel"	"CHAN_WEAPON"
+	"volume"	"0.65"
+	"soundlevel"  	"SNDLVL_90dB"
+	"pitch"		"100,120"
+	//"wave"		"weapons/stunstick/alyx_stunner_charge2.wav"
+//	"wave"		"weapons/stunstick/alyx_stunner2.wav"
+	"wave"		"common/null.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Doors.Move10"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.8"
+	"soundlevel"  "SNDLVL_100dB"
+	"pitch"		"100"
+	"wave"	"plats/hall_elev_move.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Buttons.snd47"
+{
+	"channel"	"CHAN_ITEM"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_75dB"
+	"pitch"		"100"
+	"wave"	"buttons/combine_button7.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"coast.combine_apc_shutdown"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.900000"
+	"pitch"			"PITCH_NORM"
+	"soundlevel"	"SNDLVL_80dB"
+	"wave"			")ambient/machines/floating_platform_down.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+	{
+		"start_stack"
+		{
+			"import_stack"	"P2_null_player_start" //Play an entry other than the called one!
+			"play_entry"
+			{
+				"entry_name" "World.PlatformStop" //Replace with the sound you want to play.
+			}
+			
+		}
+	}
+}
+
+"Canals.d1_canals_01a_metal_groan"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.75"
+	"pitch"			"100"
+	"soundlevel"	"SNDLVL_90db"
+	"wave"			"ambient/materials/metal_groan.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"DoorHandles.Locked1"
+{
+	"channel"	"CHAN_ITEM"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_75dB"
+	"pitch"		"90,110"
+	"wave"	"doors/latchlocked2.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"explode_3"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"VOL_NORM"
+	"pitch"			"95, 105"
+	"soundlevel"	"SNDLVL_GUNFIRE"
+	"wave"			"ambient/explosions/explode_3.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"d3_citadel.small_elevator_start"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.750000"
+	"pitch"			"100"
+	"soundlevel"	"SNDLVL_80dB"
+	"wave"			"plats/elevator_start1.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"coast.thumper_ambient"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"VOL_NORM"
+	"pitch"			"0.500000"
+	"soundlevel"	"SNDLVL_80dB"
+	"wave"			"ambient/machines/thumper_amb.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Doors.FullOpen1"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.5"
+	"soundlevel"  "SNDLVL_75dB"
+	"pitch"		"90,110"
+	"wave"	"doors/door_metal_medium_open1.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+
+"Doors.FullClose10"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_100dB"
+	"pitch"		"70,80"
+	"wave"	"plats/hall_elev_stop.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Doors.CombineGate_citizen_stop1"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_70dB"
+	"pitch"		"100"
+	"wave"	"plats/elevator_stop1.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Doors.CombineGate_citizen_stop2"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_70dB"
+	"pitch"		"100"
+	"wave"	"plats/elevator_stop2.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Buttons.snd42"
+{
+	"channel"	"CHAN_ITEM"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_75dB"
+	"pitch"		"100"
+	"wave"	"buttons/combine_button2.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Airboat_fan_idle"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.9"
+	"pitch"			"100,120"
+
+	"soundlevel"	"SNDLVL_NORM"
+
+	"wave"			"world/rattling_fan_slow_lp_01.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Doors.FullClose1"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_75dB"
+	"pitch"		"90,110"
+	"wave"		"common/NULL.WAV"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+// NOTE: all 'short' loops must be on chan voice
+
+"Buttons.snd43"
+{
+	"channel"	"CHAN_ITEM"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_75dB"
+	"pitch"		"100"
+	"wave"	"buttons/combine_button3.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Func_Tank.BeginUse"
+{
+	"channel"		"CHAN_ITEM"
+	"volume"		"0.7"
+	"soundlevel"	"SNDLVL_NORM"
+	"wave"		"weapons/shotgun/shotgun_cock.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Doors.Move1"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.2"
+	"soundlevel"  "SNDLVL_75dB"
+	"pitch"		"95,105"
+	"rndwave"
+	{
+		"wave"	"doors/door_metal_rusty_move1.wav"
+	}
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Weapon_MegaPhysCannon.Pickup"
+{
+	"channel"		"CHAN_WEAPON"
+	"volume"		"0.42"
+	"soundlevel"	"SNDLVL_105dB"
+	"pitch"		"70,80"
+
+	"wave"			"weapons/physcannon/physcannon_pickup.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"DoorHandles.Unlocked1"
+{
+	"channel"	"CHAN_ITEM"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_75dB"
+	"pitch"		"90,110"
+	"rndwave"
+	{
+		"wave"	")doors/latchunlocked1.wav"
+		"wave"	")doors/door_latch3.wav"
+	}
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Weapon_CombineGuard.Special1"
+{
+	"channel"		"CHAN_WEAPON"
+	"volume"		"0.5"
+	"soundlevel"		"SNDLVL_NORM"
+	"wave"			"weapons/cguard/charging.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Buttons.snd22"
+{
+	"channel"		"CHAN_ITEM"
+	"volume"		"0.7"
+	"soundlevel"		"SNDLVL_75dB"
+	"wave"			"buttons/lever2.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"doors.locker_shut"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.15,0.25"
+	"soundlevel"		"SNDLVL_75dB"
+	"wave"			"common/NULL.WAV"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"DoorHandles.Unlocked2"
+{
+	"channel"		"CHAN_ITEM"
+	"volume"		"0.7"
+	"soundlevel"		"SNDLVL_75dB"
+	"pitch"			"90,110"
+	"wave"	"doors/handle_pushbar_open1.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"ambient.steam01"
+{
+	"channel"	"CHAN_STATIC"
+	"volume"	"0.4"
+	"pitch"		"100"
+	"soundlevel"	"SNDLVL_70dB"
+	"wave"		"ambient/gas/steam_loop1.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"d1_canals_03.catwalkgroan01"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"VOL_NORM"
+	"pitch"			"100"
+
+	"soundlevel"	"SNDLVL_100dB"
+
+	"wave"			"ambient/materials/metal_stress1.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"Doors.FullClose2"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_75dB"
+	"pitch"		"90,110"
+	"rndwave"
+	{
+		"wave"	"doors/door_metal_large_close2.wav"
+		"wave"	"doors/metal_stop1.wav"
+	}
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"container.enginestart"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_75dB"
+	"pitch"		"90,110"
+	"rndwave"
+	{
+		"wave"	"container/crane_start_loop1.wav"
+	}
+	"soundentry_version" "2"
+	"operator_stacks"
+	{
+		"update_stack"
+		{
+			"import_stack"	"p2_update_default"			
+			"volume_fade_out"
+			{
+				"input_max" "2.0" //fade out time
+			}
+		}
+	}
+}
+
+
+"container.enginestop"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_75dB"
+	"pitch"		"90,110"
+	"rndwave"
+	{
+		"wave"	"container/crane_stop1.wav"
+	}
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+"container.alarm"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_75dB"
+	"pitch"		"100"
+	"rndwave"
+	{
+		"wave"	"ambient/alarms/klaxon1.wav"
+	}
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+
+//**************************************************************
+//START OF Temporary container cable snapping / falling container sounds
+//**************************************************************
+"container.cablewhoosh01"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_NONE"
+	"pitch"		"90,110"
+	"wave"	"physics/nearmiss/whoosh_large4.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"container.cablewhoosh02"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_NONE"
+	"pitch"		"90,110"
+	"wave"	"physics/nearmiss/whoosh_large4.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"container.containercrash01"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_NONE"
+	"pitch"		"90,110"
+	"wave"	"container/containercrash01.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"container.containercrash02"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_NONE"
+	"pitch"		"90,110"
+	"wave"	"container/containercrash02.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"container.snap01"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_NONE"
+	"pitch"		"90,110"
+	"wave"	"physics/metal/metal_box_break1.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"container.snap02"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_NONE"
+	"pitch"		"90,110"
+	"wave"	"physics/metal/metal_box_break2.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"container.snap03"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_NONE"
+	"pitch"		"90,110"
+	"wave"	"physics/metal/metal_box_break1.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"container.snap04"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_NONE"
+	"pitch"		"90,110"
+	"wave"	"physics/metal/metal_box_break2.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"container.snapwhoosh01"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_NONE"
+	"pitch"		"90,110"
+	"wave"	"physics/nearmiss/whoosh_large4.wav"
+}
+"container.stretchsnap01"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_NONE"
+	"pitch"		"90,110"
+	"wave"	"physics/metal/metal_box_break1.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+"container.whoosh01"
+{
+	"channel"	"CHAN_BODY"
+	"volume"	"0.7"
+	"soundlevel"  "SNDLVL_NONE"
+	"pitch"		"90,110"
+	"wave"	"physics/nearmiss/whoosh_large4.wav"
+	"soundentry_version" "2"
+	"operator_stacks"
+		{     
+		"update_stack"
+		{
+			"import_stack" "update_default"
+		}
+	} 
+}
+//**************************************************************
+//END OF Temporary container cable snapping / falling container sounds
+//**************************************************************

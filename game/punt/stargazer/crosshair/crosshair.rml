@@ -1,0 +1,32 @@
+<!--	
+ ==================================================
+ Copyright LunchHouse Software 2022
+ 
+ Purpose: Implement PUNT's crosshair.
+ ==================================================
+-->
+
+<rml>
+	<head>
+		<style>
+			<link type="text/rcss" href="crosshair.rcss"/>
+		</style>
+	</head>
+	
+	<body>
+		<div class="container">	
+			<div class="box">
+				<svg id="center" 		src="puntgun_crosshair_center.svg" class="center"></svg>
+				
+				<div id="sides">
+					<!-- left and right in that order -->
+					<svg id="left"		src="puntgun_crosshair_sides.svg" class="stacked left"></svg>
+					<svg id="right"		src="puntgun_crosshair_sides.svg" class="stacked right"></svg>
+					<!-- top and bottom in that order -->
+					<svg id="top"		src="puntgun_crosshair_sides.svg" class="stacked top"></svg>
+					<svg id="bottom" 	src="puntgun_crosshair_sides.svg" class="stacked bottom"></svg>
+				</div>
+			</div>
+		</div>
+	</body>
+</rml>

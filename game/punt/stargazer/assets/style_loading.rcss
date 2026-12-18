@@ -1,0 +1,89 @@
+body {
+	width: 100%;
+	height: 100%;
+	background-color: #000000;
+	font-size: 18dp;
+}
+
+.shot {
+	display: none;
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.shot.active {
+	display: block;
+}
+
+.vignette {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	decorator: vertical-gradient( #00000000 #000000e0 );
+}
+
+.frame {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	box-sizing: border-box;
+	padding: 0 6% 5% 6%;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+}
+
+.info {
+	display: block;
+	height: auto;
+}
+
+img.logo {
+	display: block;
+	width: 92dp;
+	height: 92dp;
+	image-color: #ffffff;
+	margin-bottom: 12dp;
+}
+
+.chapter {
+	display: block;
+	font-size: 20dp;
+	font-weight: bold;
+	color: #f0b030;
+}
+
+.level {
+	display: block;
+	font-size: 40dp;
+	font-weight: bold;
+	color: #ffffff;
+	margin-bottom: 18dp;
+}
+
+progress {
+	display: block;
+	width: 100%;
+	height: 6dp;
+	background-color: rgba(255, 255, 255, 40);
+	border-radius: 3dp;
+}
+
+progress fill {
+	background-color: #f0b030;
+	border-radius: 3dp;
+}
+
+.hint {
+	display: block;
+	margin-top: 10dp;
+	font-size: 15dp;
+	color: #b0b0b0;
+}

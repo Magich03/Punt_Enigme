@@ -1,0 +1,7 @@
+
+Workshop Log Initiated: (12/16/2026 - 13:03:09)
+-----------------------------------------------------
+[BaseModPanel] Querying for subscribed files
+[BaseModPanel] Querying for published files
+[BaseModPanel] Unable to query for user's played maps!
+[BaseModPanel] Queue complete.
