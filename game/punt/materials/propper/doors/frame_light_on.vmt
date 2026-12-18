@@ -1,0 +1,14 @@
+"vertexlitgeneric"
+{
+	"$basetexture"  "models/props_gameplay/frame_light_on"
+	"$bumpmap" "models/props_gameplay/frame_light_normal"
+	"$surfaceprop" metal
+	"%keywords" portal
+	"$selfillum" 1
+	"$phong" 1
+	"$phongwarptexture"  "models\pearls\pearl_deactivated"
+	"$phongboost" 1
+	"$phongfresnelranges" "[1 .7 .3]"
+	"$envmaptint" "[ .1 .1 .1 ]"
+	"$envmapconstrast" "1"
+}

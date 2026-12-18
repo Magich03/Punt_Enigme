@@ -1,0 +1,7 @@
+"patch"
+{
+	"include" "materials/tile/ceiling_tiles.vmt"
+	"insert"
+	{
+	}
+}

@@ -1,0 +1,7 @@
+"patch"
+{
+	"include" "materials/concrete/concrete_clean_panelled_d.vmt"
+	"insert"
+	{
+	}
+}

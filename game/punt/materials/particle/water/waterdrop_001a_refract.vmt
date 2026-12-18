@@ -1,0 +1,7 @@
+"Refract"
+{
+	"$normalmap" "particle/water/waterdrop_001a_normal"
+	"$refractamount" "0.025"
+	"$vertexalpha" "1"
+	"$translucent" "1"
+}

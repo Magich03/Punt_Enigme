@@ -1,0 +1,7 @@
+LightmappedGeneric
+{
+	$basetexture "signage/metro/05_sign"
+
+	$selfillum 1
+	$selfillumtint "[0.59 0.59 0.59]"
+}

@@ -1,0 +1,7 @@
+LightmappedGeneric
+{
+	// Tamni lim - originalna Punt tekstura
+	"$basetexture" "Metal/metalwall_light_diffuse"
+	"$color" "[0.3 0.31 0.32]"
+	"$surfaceprop" "Metal"
+}

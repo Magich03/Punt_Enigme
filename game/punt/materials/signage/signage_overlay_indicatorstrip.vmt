@@ -1,0 +1,18 @@
+ "LightMappedGeneric"
+ {
+  "$baseTexture" "signage/stripindicator"
+  "$surfaceprop" "glass"
+  "$selfillum" 1
+  "%keywords" "punt"
+  "$decal" 1
+
+  "Proxies" 
+  { 
+   "ToggleTexture"
+   {
+    "toggleTextureVar" "$baseTexture"
+    "toggleTextureFrameNumVar" "$frame"
+    "toggleTextureShouldWrap" "0"
+   } 	
+  } 
+ }

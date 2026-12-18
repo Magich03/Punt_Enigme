@@ -1,0 +1,22 @@
+VertexLitGeneric
+{
+	"$basetexture" "models\gaming-models\nebukadnezar\environment\quake\diffuse_pad_vert_animated"       
+	"$bumpmap" "models\gaming-models\nebukadnezar\environment\quake\bump_pad_vert"
+	"$model" "1"
+	"$frame" "0"
+	"$phong" "1"
+	//"$phongexponent" "10"
+	"$phongexponenttexture" "models\gaming-models\nebukadnezar\environment\quake\mask_pad_vert"
+	"$phongboost" "10"
+	"$phongfresnelranges" "[.05 .05 .05]"	
+
+	"Proxies" 
+	{
+		"AnimatedTexture" 
+		{ 
+			"animatedTextureVar" "$basetexture" 
+			"animatedTextureFrameNumVar" "$frame" 
+			"animatedTextureFrameRate" "30" //this is the FPS that the texture will animate at
+		}
+	}
+}

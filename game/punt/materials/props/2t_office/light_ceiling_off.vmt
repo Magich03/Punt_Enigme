@@ -1,0 +1,7 @@
+VertexLitGeneric
+{
+	"$basetexture"	"models\props\2t_office\light_ceiling"
+	"$envmap" "env_cubemap"
+	"$envmapmask" "models\props\2t_office\light_ceiling_ref"
+
+}

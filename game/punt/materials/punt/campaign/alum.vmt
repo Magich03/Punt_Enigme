@@ -1,0 +1,6 @@
+LightmappedGeneric
+{
+	"$basetexture" "metal/nthx_metalbrightfloor_diffuse"
+	"$color" "[0.79 0.83 0.85]"
+	"$surfaceprop" "Metal"
+}

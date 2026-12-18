@@ -1,0 +1,9 @@
+LightmappedGeneric
+{
+	$basetexture "signage/metro/actors_sign"
+
+	$selfillum 1
+	$selfillumtint "[0.59 0.59 0.59]"
+
+	%keywords "metro, sign, authority"
+}

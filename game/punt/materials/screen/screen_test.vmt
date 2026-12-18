@@ -1,0 +1,17 @@
+"LightmappedGeneric"
+{
+    "$basetexture" "screen/screen_test"
+	"$surfaceprop" "Snow"
+	"$surfaceprop2" "MudSlipperySlime"
+	"$nocull" 1
+	"$selfillum" 1
+    "Proxies" 
+    { 
+    "AnimatedTexture" 
+    {     
+    "animatedTextureVar" "$basetexture" 
+    "animatedTextureFrameNumVar" "$frame" 
+    "animatedTextureFrameRate" "25" 
+    }
+    }
+}

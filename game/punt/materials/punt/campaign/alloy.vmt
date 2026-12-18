@@ -1,0 +1,6 @@
+LightmappedGeneric
+{
+	"$basetexture" "metal/narthex_generic_diffuse"
+	"$color" "[0.63 0.68 0.72]"
+	"$surfaceprop" "Metal"
+}

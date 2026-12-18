@@ -1,0 +1,6 @@
+LightmappedGeneric
+{
+	"$basetexture" "wood/lobby_wood_diffuse"
+	"$color" "[0.91 0.70 0.49]"
+	"$surfaceprop" "Wood"
+}

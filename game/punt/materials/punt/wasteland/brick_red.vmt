@@ -1,0 +1,7 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "punt/wasteland/brick_soviet"
+	"$bumpmap" "bricks/bts_bricks_1_normal"
+	"$surfaceprop" "Brick"
+	"%keywords" "punt"
+}
