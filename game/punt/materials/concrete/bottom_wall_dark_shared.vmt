@@ -1,0 +1,19 @@
+LightmappedGeneric
+{
+	$basetexture "concrete/punt_bottom_wall_dark_diffuse"
+	$bumpmap "concrete/punt_bottom_wall_normal"
+
+	//$detail "concrete/trim_detail"
+	//$detailblendmode 2
+	//$detailscale 1
+
+	$envmap "env_cubemap"
+	$normalmapalphaenvmapmask 1
+	$envmaptint "[0.13 0.13 0.13]"
+	$envmapcontrast 0.55
+	$fresnelreflection 0.06
+
+	$bumptransform "center 0.5 0.5 scale 2 2 rotate 0 translate 0 0"
+
+	%keywords "newpunt"
+}

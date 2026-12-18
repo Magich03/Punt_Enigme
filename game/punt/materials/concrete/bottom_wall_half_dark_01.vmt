@@ -1,0 +1,9 @@
+"patch"
+{
+	include "materials\concrete\bottom_wall_dark_shared.vmt"
+	insert
+	{
+		$color "{22 25 28}"
+		$blendtintbybasealpha 1
+	}
+}

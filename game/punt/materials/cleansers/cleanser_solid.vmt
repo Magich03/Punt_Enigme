@@ -1,0 +1,24 @@
+"Refract"
+{
+	"%keywords" "Punt"
+	"$refractamount" ".033"
+	"$bluramount" "1"
+	"$refracttinttexture" "effects\cleanser_solid"
+	"$dudvmap" "effects\cleanser_d"
+	"$normalmap" "effects\cleanser_n"
+	"$nocull" "1"
+	"$surfaceprop" "glass"
+	
+	"%compilepassbullets" 1
+	"%playersolidcleanser" 1
+
+	Proxies
+	{
+		TextureScroll
+		{
+			texturescrollvar $bumpTransform
+			texturescrollrate 0.08
+			texturescrollangle 320.00
+		}
+	}
+}
