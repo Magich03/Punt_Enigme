@@ -1,0 +1,14 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_newyears/newyears_fridge_diffuse"
+	$bumpmap "models/props_newyears/newyears_fridge_normal"
+
+	$envmap "env_cubemap"
+	$basealphaenvmapmask 1
+	$envmaptint "[0.30 0.30 0.30]"
+
+	$phong 1
+	$phongexponenttexture "models/props_newyears/newyears_fridge_exponent"
+	$phongfresnelranges "[0.5 0.75 1]"
+	$phongboost 0.9
+}

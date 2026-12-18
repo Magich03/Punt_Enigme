@@ -1,0 +1,8 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/props_observatory/ChairSeat"
+	"$surfaceprop" "Default"
+	"$surfaceprop2" "Wade"
+	"$nocull" 1
+	"$translucent" 0
+}

@@ -1,0 +1,7 @@
+"vertexlitgeneric"
+{
+	"$basetexture" "models/props_observatory/desklamp"
+	"$surfaceprop" metal
+	"$selfillum" 1
+	"$selfillummask" "models/props_observatory/desklamp_selfilum"
+}
