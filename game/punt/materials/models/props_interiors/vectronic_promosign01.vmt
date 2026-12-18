@@ -1,0 +1,13 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "signage/vectronic_promosign01"
+	"$surfaceprop" "glass"
+
+	"$envmap" "env_cubemap"
+	"$envmapfresnel" "0.4"
+	"$envmapfresnelminmaxexp" "[0 1 2]"
+
+	"$selfillum"	"1"
+
+	"%keywords" "punt"
+}
