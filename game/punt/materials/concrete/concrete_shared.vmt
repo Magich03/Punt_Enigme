@@ -1,0 +1,10 @@
+LightmappedGeneric
+{
+	$surfaceprop Concrete
+
+	$detail "detail/noise"
+	$detailscale 20
+	$detailblendfactor 0.82
+	
+	%keywords "newpunt,newconcrete"
+}

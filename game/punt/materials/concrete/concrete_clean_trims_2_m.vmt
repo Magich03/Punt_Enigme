@@ -1,0 +1,10 @@
+"patch"
+{
+	include "materials\concrete\concrete_shared.vmt"
+	insert
+	{
+		$basetexture 	"concrete/concrete_clean_trims_2_diffuse"
+		$bumpmap 		"concrete/concrete_clean_trims_2_Normal"
+		$color			"[ 0.75 0.75 0.75 ]"
+	}
+}

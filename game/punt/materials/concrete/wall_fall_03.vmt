@@ -1,0 +1,8 @@
+"patch"
+{
+	include "materials\concrete\wall_shared.vmt"
+	insert
+	{
+		$color "{179 61 11}"
+	}
+}

@@ -1,0 +1,10 @@
+"patch"
+{
+	include "materials\concrete\concrete_shared.vmt"
+	insert
+	{
+		$basetexture 	"concrete/concrete_dirty_panelled_splashes_diffuse"
+		$bumpmap 		"concrete/concrete_dirty_panelled_splashes_Normal"
+		$color			"[ 0.55 0.55 0.55 ]"
+	}
+}

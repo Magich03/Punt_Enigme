@@ -1,0 +1,6 @@
+"UnlitGeneric"
+{
+	"$basetexture" "console\game_logo_cute"
+	"$translucent" 1
+	"$ignorez" 1
+}

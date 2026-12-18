@@ -1,0 +1,9 @@
+"patch"
+{
+	include "materials\concrete\concrete_shared.vmt"
+	insert
+	{
+		$basetexture 	"concrete/concrete_splashes_topline_dirty_diffuse"
+		$bumpmap 		"concrete/concrete_splashes_topline_dirty_Normal"
+	}
+}
