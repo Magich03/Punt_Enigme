@@ -1,0 +1,12 @@
+"PBRShadername"
+{
+	$basetexture models/props_observatory/observatory_desklamp1_on_albedo
+	$bumpmap models/props_observatory/observatory_desklamp1_normal
+	
+	$metallictexture models/props_observatory/observatory_desklamp1_on_metallic
+	$roughnesstexture models/props_observatory/observatory_desklamp1_on_roughness
+	$emissivetexture models/props_observatory/observatory_desklamp1_on_emissive
+	
+	$ambientocclusion models/props_observatory/observatory_desklamp1_ao
+	//could also be a detail texture with blend mode 8 (multiply)
+}

@@ -1,0 +1,7 @@
+UnlitGeneric
+{
+	$basetexture "models/props_signage/signage_text"
+
+	$alphatest 1
+	$allowalphatocoverage	1
+}
