@@ -1,0 +1,6 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/props_interiors/lobby_chair"
+	"$surfaceprop" "Default"
+
+}

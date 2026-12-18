@@ -1,0 +1,17 @@
+Refract
+{
+	$basetexture "models/props_interiors/ceiling_light_diffuse"
+	$surfaceprop Glass
+	
+	$envmap "env_cubemap"
+	$envmaptint "[0.65 0.65 0.65]"
+
+	$refract 1
+	$normalmap "models/props_interiors/ceiling_light_normal"
+	$refracttint "[0.91 0.95 0.97]"
+	$refractamount 0.05
+
+	$localrefract 1
+	$localrefractdepth 0.065
+	$model 1
+}

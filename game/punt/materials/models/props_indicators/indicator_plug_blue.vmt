@@ -1,0 +1,22 @@
+"VertexLitGeneric"
+{
+	$basetexture "models/props_indicators/indicator_plug_base"
+//	"$envmap" "env_cubemap"
+	"$envmaptint" "[ .25 .25 .25]"
+	"$surfaceprop" "metal"
+	"$halflambert" 1
+	"$phong" 1
+	"$phongexponent" 128
+	"$phongboost" .1
+	"$phongfresnelranges" "[1 .7 .3]"
+	"$softwareskin" "1"
+////	"$normalmapalphaenvmapmask" "1"
+////	"$selfillum" 1
+//	"$selfillumtint" "[7 7 7]"
+//	"$selfillummask" "models/props_indicators/indicator_plug_illum"
+//	$detail models/props_indicators/indicator_plug_illum
+//	$detailscale 1
+//	$detailblendfactor 1
+//	$detailblendmode 6
+//	$detailtint "[5 1 1]"
+}

@@ -1,0 +1,23 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_interiors/poster_frame_diffuse"
+	$bumpmap "models/props_interiors/poster_frame_normal"
+	$surfaceprop Metal
+
+	$envmap "env_cubemap"
+	$envmapblurlevel 0.54
+	$envmaptint "[ 0.3 0.3 0.3]"
+	$envmapcontrast 0.6
+	$envmapsaturation 0.25
+	
+	$envmapanisotropy 1
+	$envmapanisotropyscale 0.3
+	
+	$normalmapalphaenvmapmask 1
+
+	$phong 1
+	$phongfresnelranges "[0.5 0.75 1]"
+	$phongexponenttexture "models/props_interiors/poster_frame_exponent"
+	//$phongexponent 8
+	$phongboost 1.2	//0.4 1.2
+}

@@ -1,0 +1,5 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/props_interiors/cleaning_robot"
+	"$bumpmap" "models/props_interiors/cleaning_robot_normal"
+}
