@@ -1,0 +1,4 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_transition/interior_main_ind_screen"
+}

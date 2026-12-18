@@ -1,0 +1,7 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/props_trainstation/lightring-light"
+	"$surfaceprop" "Glass"
+	"$surfaceprop2" "Tile"
+	"$selfillum" 1
+}

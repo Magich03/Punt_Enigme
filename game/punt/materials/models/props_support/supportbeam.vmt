@@ -1,0 +1,10 @@
+"patch"
+{
+	include "materials\models\props_support\supportbeam_skin002.vmt"
+	insert
+	{
+		$basetexture "models\props_support\supportbeam_1_diffuse"
+		$phongboost 0.44
+		$envmaptint "[0.32 0.32 0.32]"
+	}
+}

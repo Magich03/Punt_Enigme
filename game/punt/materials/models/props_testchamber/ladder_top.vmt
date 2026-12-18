@@ -1,0 +1,15 @@
+VertexLitGeneric
+{
+	$basetexture "models\props_testchamber\ladder_top_albedo"
+	$bumpmap "models\props_testchamber\ladder_top_normal"
+	
+	//PBRfeatures (to be added)
+	
+	//$metalnessmap "models\props_testchamber\ladder_top_metallic"
+	//$roughnessmap "models\props_testchamber\ladder_top_roughness"
+	//$ambientocclusion "models\props_testchamber\ladder_top_ao"
+	
+	$surfaceprop Metal
+}
+
+//Kosan Aziz, 7th Jan. 2017

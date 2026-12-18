@@ -1,0 +1,15 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_transition/interior_main_chairs_diffuse"
+	$bumpmap "models/props_transition/interior_main_chairs_normal"
+
+	$detail "models/props_transition/train_bake/int_main_chairs"
+	$detailscale 1
+
+	$envmap "models/props_transition/train_cube"
+	$basealphaenvmapmask 1
+	$envmaptint "[0.65 0.65 0.65]"
+	$envmapcontrast 0.5
+
+	$envmapblurlevel 0.5
+}

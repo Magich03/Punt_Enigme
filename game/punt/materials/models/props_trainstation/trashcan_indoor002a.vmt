@@ -1,0 +1,22 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_trainstation/trashcan_indoor002a_diffuse"
+	$bumpmap "models/props_trainstation/trashcan_indoor002a_normal"
+
+	$envmap "env_cubemap"
+	$normalmapalphaenvmapmask 1
+	$envmaptint "[0.80 0.80 0.80]"
+	$envmapcontrast 0.86
+	$envmapsaturation 0.2
+	$envmapfresnel 0.78
+	$envmaplightscale 0.66
+	$envmaplightscaleminmax "[0 1]"
+	$envmapanisotropy 1
+	$envmapanisotropyscale 0.05
+
+	$phong 1
+	$phongfresnelranges "[0.8 0.5 0.8]"
+	$phongexponent 91
+	$phongboost 5.5
+	$phongalbedoboost 1.49
+}
