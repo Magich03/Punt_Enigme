@@ -1,0 +1,7 @@
+PBR_MRAO
+{
+	$basetexture			"dev/pbr/pbr_obsidian/pbr_obsidian_albedo"
+	$NORMALTEXTURE			"dev/pbr/pbr_obsidian/pbr_obsidian_normal"
+	$MRAOTEXTURE			"dev/pbr/pbr_obsidian/pbr_obsidian_mrao"
+	$HEIGHTTEXTURE			"dev/pbr/pbr_obsidian/pbr_obsidian_parallax"
+}

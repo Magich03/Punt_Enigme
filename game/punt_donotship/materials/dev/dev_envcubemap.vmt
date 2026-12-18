@@ -1,0 +1,10 @@
+"LightmappedGeneric"
+{
+	// Original shader: BaseTimesLightmap
+	"$basetexture" "tile/officewall_tile_y_summer_04"
+	"$bumpmap" "bump/tile_floor"
+	"$envmap" "env_cubemap"
+	"$surfaceprop" "concrete"
+	"$ENVMAPANISOTROPY"	"1"
+	"$ENVMAPANISOTROPYSCALE" "30"
+}

@@ -1,0 +1,10 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "concrete/officefloor_carpet_r"
+	"$surfaceprop" "concrete"
+	"%keywords" "punt observation bts"
+	"$bumpmap" "concrete/motel_carpet_normal"
+	"$ssbump" "1"
+}
+
+
