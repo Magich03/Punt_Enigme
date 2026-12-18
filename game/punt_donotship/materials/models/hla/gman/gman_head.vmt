@@ -1,0 +1,21 @@
+"VertexLitGeneric"
+{
+	"$basetexture" 		"models/HLA/Gman/Gman_Head_Diff"
+	"$bumpmap"		"models/HLA/Gman/Gman_Head_Normal"
+	"$lightwarptexture" 	"models/HLA/Gman/base_m_caucasian_wrp"
+
+	"$compress" 		"models/HLA/Gman/Gman_Head_Diff"
+	"$stretch" 		"models/HLA/Gman/Gman_Head_Diff"
+	"$bumpcompress" 	"models/HLA/Gman/Gman_Head_Compress_Normal"	
+	"$bumpstretch" 		"models/HLA/Gman/Gman_Head_compress_Normal"	
+
+	"$phong" "1"
+	"$phongalbedotint" "1"
+	"$phongexponent" "7"
+        "$phongboost"	"0.25"
+	"$phongfresnelranges"	"[1 2 4]"
+	"$halflambert" "1"
+
+	"$nocull" "1"
+
+}
