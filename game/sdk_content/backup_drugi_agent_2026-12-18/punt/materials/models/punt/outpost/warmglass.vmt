@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+    "$basetexture" "glass/offlightcover_punt"
+    "$surfaceprop" "glass"
+    "$model" "1"
+    "$color2" "[1 .83 .58]"
+}

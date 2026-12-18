@@ -1,0 +1,10 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "glass/glass_building_opaque"
+    "$surfaceprop" "glass"
+    "$model" "1"
+    "$color2" "[.69 .81 .9]"
+    "$envmap" "env_cubemap"
+    "$envmaptint" "[.21 .26 .31]"
+    "$envmapcontrast" ".34"
+}

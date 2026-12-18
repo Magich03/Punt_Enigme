@@ -1,0 +1,13 @@
+VertexLitGeneric
+{
+	"$basetexture" "models/punt/outpost/winter"
+	"$bumpmap" "models/punt/outpost/winter_n"
+	"$phong" "1"
+	"$phongexponent" "22"
+	"$phongboost" "1.25"
+	"$phongfresnelranges" "[0.25 0.6 1]"
+	"$rimlight" "1"
+	"$rimlightexponent" "3"
+	"$rimlightboost" "0.55"
+	"$lightwarptexture" "models/characters/punt_char_lightwarp"
+}

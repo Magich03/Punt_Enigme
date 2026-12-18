@@ -1,0 +1,10 @@
+"UnlitGeneric"
+{
+    "$basetexture" "sprites/light_glow02"
+    "$model" "1"
+    "$additive" "1"
+    "$translucent" "1"
+    "$nocull" "1"
+    "$color2" "[1 .11 .03]"
+    "$alpha" ".52"
+}

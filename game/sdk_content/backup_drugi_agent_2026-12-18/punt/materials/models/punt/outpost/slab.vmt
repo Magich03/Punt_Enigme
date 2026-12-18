@@ -1,0 +1,7 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "concrete/concrete_dirty_panelled_streak_diffuse"
+    "$model" "1"
+    "$color2" "[.77 .78 .8]"
+    "$halflambert" "1"
+}

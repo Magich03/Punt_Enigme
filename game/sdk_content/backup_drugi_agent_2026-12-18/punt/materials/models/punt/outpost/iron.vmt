@@ -1,0 +1,7 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "metal/nthx_metaldarkfloor_diffuse"
+    "$model" "1"
+    "$color2" "[.8 .86 .93]"
+    "$halflambert" "1"
+}
