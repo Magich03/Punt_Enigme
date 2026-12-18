@@ -1,0 +1,71 @@
+versioninfo
+{
+	"editorversion" "400"
+	"editorbuild" "6157"
+	"mapversion" "1"
+	"formatversion" "100"
+	"prefab" "0"
+}
+world
+{
+	"id" "1"
+	"mapversion" "1"
+	"classname" "worldspawn"
+	"skyname" "sky_black_nofog"
+	"maxpropscreenwidth" "-1"
+	"detailvbsp" "detail.vbsp"
+	"detailmaterial" "detail/detailsprites"
+}
+entity
+{
+	"id" "2"
+	"classname" "func_instance_parms"
+	"parm1" "$timer_delay float 3"
+	"parm2" "$timer_sound integer 0"
+	"origin" "-48 -32 -32"
+}
+entity
+{
+	"id" "3"
+	"classname" "func_instance_io_proxy"
+	"targetname" "proxy"
+	"origin" "-48 32 -32"
+}
+entity
+{
+	"id" "4"
+	"classname" "logic_relay"
+	"targetname" "relay_activated"
+	connections
+	{
+		"OnTrigger" "proxyProxyRelay0-1"
+	}
+	"origin" "-24 -28 -56"
+}
+entity
+{
+	"id" "5"
+	"classname" "logic_relay"
+	"targetname" "relay_deactivated"
+	connections
+	{
+		"OnTrigger" "proxyProxyRelay0-1"
+	}
+	"origin" "-24 28 -56"
+}
+entity
+{
+	"id" "6"
+	"classname" "prop_punt_panel"
+	"targetname" "button"
+	"angles" "-90 0 0"
+	"timed" "1"
+	"timeamount" "$timer_delay"
+	"dropperpanel" "0"
+	connections
+	{
+		"OnActivate" "relay_activatedTrigger0-1"
+		"OnDeactivate" "relay_deactivatedTrigger0-1"
+	}
+	"origin" "0 0 -64"
+}
