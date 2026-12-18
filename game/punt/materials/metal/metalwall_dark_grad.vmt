@@ -1,0 +1,9 @@
+LightmappedGeneric
+{
+	$basetexture "metal/metalwall_dark_grad_diffuse"
+	$surfaceprop Metal
+
+	$selfillum 1
+
+	%keywords "punt"
+}

@@ -1,0 +1,7 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "Metal/metalwall_light_diffuse"
+	"$surfaceprop" "metal"
+	"%keywords" "newpunt"
+	"$color" "[ 0.5 0.5 0.5]"
+}

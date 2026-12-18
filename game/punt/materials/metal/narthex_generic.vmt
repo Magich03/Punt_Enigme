@@ -1,0 +1,11 @@
+LightmappedGeneric
+{
+	$basetexture "metal/narthex_generic_diffuse"
+	$bumpmap "metal/narthex_generic_normal"
+	$surfaceprop Metal
+
+	$envmap "env_cubemap"
+	$normalmapalphaenvmapmask 1
+
+	$envmapblurlevel 0.57
+}

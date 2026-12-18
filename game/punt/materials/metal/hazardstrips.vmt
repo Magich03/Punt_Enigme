@@ -1,0 +1,11 @@
+VertexLitGeneric
+{
+	$basetexture "metal/hazardstrips_diffuse"
+	$bumpmap "metal/hazardstrips_normal"
+	$surfaceprop Metal
+
+	$envmap "env_cubemap"
+	$envmaptint "[0.25 0.25 0.25]"
+
+	$envmapblurlevel 0.46
+}
