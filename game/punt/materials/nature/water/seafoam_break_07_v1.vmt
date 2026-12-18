@@ -1,0 +1,43 @@
+UnlitTwoTexture
+{
+	$basetexture "nature/water/sea_foam_break_breakmask"
+	$texture2 "nature/water/sea_foam_break_diffuse"
+
+	$additive 1
+
+	$color "[0.77 0.72 0.44]"
+
+	$foamt "[0 0]"
+	$foamt2 "[0 0]"
+	$foamts2 "[2 2]"
+
+	Proxies
+	{
+		LinearRamp
+		{
+			rate 0.02
+			initialValue 0
+			resultVar "$foamt[0]"
+		}
+
+		LinearRamp
+		{
+			rate 0.01
+			initialValue 0
+			resultVar "$foamt2[0]"
+		}
+
+		TextureTransform
+		{
+			translateVar "$foamt"
+			resultVar "$basetexturetransform"
+		}
+
+		TextureTransform
+		{
+			translateVar "$foamt2"
+			scaleVar "$foamts2"
+			resultVar "$texture2transform"
+		}
+	}
+}

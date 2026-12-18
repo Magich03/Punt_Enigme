@@ -1,0 +1,34 @@
+UnlitTwoTexture
+{
+	$basetexture "nature/water/river_foam_diffuse"
+	$texture2 "nature/water/sea_foam_break_breakmask"
+
+	$additive 1
+
+	$layer2s "[0.5 0.5]"
+	$layer2t "[0 0]"
+
+	Proxies
+	{
+		TextureScroll
+		{
+			textureScrollRate 0.1
+			textureScrollAngle 270
+			textureScrollVar "$basetexturetransform"
+		}
+
+		LinearRamp
+		{
+			initialValue 0
+			rate 0.01
+			resultVar "$layer2t[1]"
+		}
+
+		TextureTransform
+		{
+			translateVar "$layer2t"
+			scaleVar "$layer2s"
+			resultVar "$texture2transform"
+		}
+	}
+}

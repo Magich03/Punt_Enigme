@@ -1,0 +1,7 @@
+lightmapped_4wayblend
+{
+	$basetexture "nature/sand_darker_diffuse"
+	$bumpmap "nature/sand_normal"
+	$surfaceprop Dirt
+	%keywords "punt"
+}

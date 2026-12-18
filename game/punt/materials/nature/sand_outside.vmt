@@ -1,0 +1,12 @@
+"lightmapped_4wayblend"
+{
+	$basetexture "nature/sand_diffuse"
+	$bumpmap "nature/sand_normal"
+	$basetexture2 "nature/sand_darker_diffuse"
+	$basetexture3 "nature/sand_wet_diffuse"
+	$basetexture4 "nature/sand_pebbles_diffuse"
+	$blendmodulatetexture "nature/sand_diffuse_modulate"
+	"$surfaceprop" "dirt"
+	"%keywords" "punt"
+	"$detailblendmode"			"12" // set this to disable blend modes by default (hack, i know, its stupid, but whatever)
+}

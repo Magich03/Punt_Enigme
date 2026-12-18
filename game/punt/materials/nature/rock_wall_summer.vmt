@@ -1,0 +1,7 @@
+LightmappedGeneric
+{
+	$basetexture "nature/rock_wall_diffuse"
+	$bumpmap "nature/rock_wall_normal"
+
+	$color "[0.59 0.36 0.19]"
+}

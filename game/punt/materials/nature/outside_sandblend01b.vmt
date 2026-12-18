@@ -1,0 +1,27 @@
+LightmappedGeneric
+{
+	$basetexture "nature/sand_diffuse"
+	$bumpmap "nature/sand_normal"
+
+	$basetexture2 "nature/sand_diffuse"
+	$bumpmap2 "nature/sand_pebble_normal"
+
+	$detail "detail/hack_detail"
+	$detailblendmode 2
+	$detailscale 7
+	$detailblendfactor 0.32
+	$detail2 "nature/sand_pebble_diffuse"
+	$detailscale2 1
+
+	$blendmodulatetexture "nature/sand_diffuse_modulate"
+	
+	$phong 1
+	$phongamount "[0.25 0.25 0.25 1]"
+	$phongexponent 64
+	$phongamount2 "[0.25 0.25 0.25 1]"
+	$phongexponent2 64
+	$phongmaskcontrastbrightness "[6 1.5]"
+	
+	$envmap "env_cubemap"
+	$envmaptint "[0.02 0.02 0.02]"
+}

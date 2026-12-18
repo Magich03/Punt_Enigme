@@ -1,0 +1,38 @@
+VertexLitGeneric
+{
+	$basetexture "nature/water/sea_foam_diffuse"
+
+	$foamtransform "[0 0]"
+
+	Proxies
+	{
+		Sine
+		{
+			resultVar "$foamtransform[1]"
+			sineperiod 10
+			sinemin 0
+			sinemax 0.65
+		}
+
+		Sine
+		{
+			resultVar "$alpha"
+			sineperiod 10
+			sinemin 1
+			sinemax 0
+		}
+
+		LinearRamp
+		{
+			rate 0.1
+			initialValue 0
+			resultVar "$foamtransform[0]"
+		}
+
+		TextureTransform
+		{
+			translateVar "$foamtransform"
+			resultVar "$basetexturetransform"
+		}
+	}
+}
