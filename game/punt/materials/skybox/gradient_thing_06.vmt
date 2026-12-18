@@ -1,0 +1,9 @@
+UnlitGeneric
+{
+	$basetexture "skybox/gradient_thing"
+
+	$alpha 0.015
+	$translucent 1
+
+	$color "[0.43 0.84 1]"
+}

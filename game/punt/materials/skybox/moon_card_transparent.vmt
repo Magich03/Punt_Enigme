@@ -1,0 +1,5 @@
+UnlitGeneric
+{
+	$basetexture "skybox/moon_card_transparent"
+	$translucent 1
+}

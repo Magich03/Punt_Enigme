@@ -1,0 +1,8 @@
+"UnlitGeneric"
+{
+	"$baseTexture" "skybox/hillcard01"
+	"$alphatest" 1
+	"$alphatestreference" .5
+	"$nofog" "0"
+	"%keywords" "punt"
+}

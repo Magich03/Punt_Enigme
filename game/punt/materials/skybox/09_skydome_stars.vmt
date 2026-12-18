@@ -1,0 +1,6 @@
+"UnlitGeneric"
+{
+	"$basetexture" "skybox/stars01"
+	"$additive" "1"
+	"$color" "[0.5 0.5 0.5]"
+}

@@ -1,0 +1,9 @@
+UnlitGeneric
+{
+	"$hdrcompressedTexture" "skybox\blue_hdrdn"	
+	"$nofog" "1"
+	"$nofog" 1
+"$translucent" 1
+"%noportal" 1
+	"$basetexture" "skybox\blue_hdrdn"
+}

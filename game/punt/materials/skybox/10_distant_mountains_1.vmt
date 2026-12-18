@@ -1,0 +1,6 @@
+UnlitGeneric
+{
+	$basetexture "skybox/10_distant_mountains_1"
+
+	$alphatest 1
+}

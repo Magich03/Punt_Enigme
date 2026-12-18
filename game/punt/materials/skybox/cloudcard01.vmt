@@ -1,0 +1,7 @@
+"unlitgeneric"
+{
+	"$baseTexture" "skybox/cloudcard01"
+	"$translucent" 1
+	"$nofog" "1"
+	"%keywords" "punt"
+}
