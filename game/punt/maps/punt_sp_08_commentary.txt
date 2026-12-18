@@ -1,0 +1,48 @@
+"Entities"
+{
+	"entity"
+	{
+		"classname" "point_commentary_node"
+		"targetname" "08.1"
+		"origin" "581.8499755859 -1822.1600341797 62.25"
+		"angles" "0 179.7799987793 0"
+		"precommands" ""
+		"postcommands" ""
+		"commentaryfile" ""
+		"viewtarget" ""
+		"viewposition" ""
+		"prevent_movement" 0
+		"speakers" ""
+		"synopsis" ""
+	}
+	"entity"
+	{
+		"classname" "point_commentary_node"
+		"targetname" "08.2"
+		"origin" "1.0700000525 -527.7899780273 -95.5299987793"
+		"angles" "0 89.25 0"
+		"precommands" ""
+		"postcommands" ""
+		"commentaryfile" ""
+		"viewtarget" ""
+		"viewposition" ""
+		"prevent_movement" 0
+		"speakers" ""
+		"synopsis" ""
+	}
+	"entity"
+	{
+		"classname" "point_commentary_node"
+		"targetname" "08.3"
+		"origin" "-1303.6700439453 -513.1300048828 -93.0699996948"
+		"angles" "0 177.5500030518 0"
+		"precommands" ""
+		"postcommands" ""
+		"commentaryfile" ""
+		"viewtarget" ""
+		"viewposition" ""
+		"prevent_movement" 0
+		"speakers" ""
+		"synopsis" ""
+	}
+}

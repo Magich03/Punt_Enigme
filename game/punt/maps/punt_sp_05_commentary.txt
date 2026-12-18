@@ -1,0 +1,33 @@
+"Entities"
+{
+	"entity"
+	{
+		"classname" "point_commentary_node"
+		"targetname" "05.1"
+		"origin" "409.2300109863 815.7700195312 -91.6800003052"
+		"angles" "0 58.5800018311 0"
+		"precommands" ""
+		"postcommands" ""
+		"commentaryfile" ""
+		"viewtarget" ""
+		"viewposition" ""
+		"prevent_movement" 0
+		"speakers" ""
+		"synopsis" ""
+	}
+	"entity"
+	{
+		"classname" "point_commentary_node"
+		"targetname" "05.3"
+		"origin" "-33.5900001526 3301.3601074219 223.2599945068"
+		"angles" "0 -90.1900024414 0"
+		"precommands" ""
+		"postcommands" ""
+		"commentaryfile" ""
+		"viewtarget" ""
+		"viewposition" ""
+		"prevent_movement" 0
+		"speakers" ""
+		"synopsis" ""
+	}
+}
