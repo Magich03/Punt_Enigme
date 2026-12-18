@@ -1,0 +1,19 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_backstage/comp_1401_diffuse"
+	$bumpmap "models/props_backstage/comp_1401_normal"
+	$surfaceprop Metal
+
+	$envmap "env_cubemap"
+	$normalmapalphaenvmapmask 1
+	$envmaptint "[0.65 0.65 0.65]"
+
+	$phong 1
+	$phongexponenttexture "models/props_backstage/comp_1401_exponent"
+	$phongfresnelranges "[0.5 0.75 1]"
+	$phongboost 1.25
+
+	$blendtintbybasealpha 1
+
+	$envmapblurlevel 0.5
+}

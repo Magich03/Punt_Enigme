@@ -1,0 +1,9 @@
+VertexLitGeneric
+{
+"$basetexture" "models/props_00/itudinal_frame"
+"$bumpmap" "models/props_00/itudinal_frame_n"
+"$envmap" "ENV_CUBEMAP"
+"$envmaptint" "[ .5 .5 .4375 ]"
+"$envmapblurlevel" ".5"
+"$normalmapalphaenvmapmask" "1"
+}

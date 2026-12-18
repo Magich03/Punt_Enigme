@@ -1,0 +1,11 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_backstage/desk_lamp_light_on"
+	$surfaceprop Glass
+
+	$envmap "env_cubemap"
+	$envmaptint "[0.25 0.25 0.25]"
+
+	$selfillum 1
+	"$allowdiffusemodulation" "0"
+}
