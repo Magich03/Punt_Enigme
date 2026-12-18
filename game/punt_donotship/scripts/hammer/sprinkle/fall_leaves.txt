@@ -1,0 +1,99 @@
+"Fall Leaves"
+{
+	base
+	{
+		"classname" "prop_static"
+		grid "32 32"
+	}
+	
+	10
+	{
+		"model" "models/props_foliage/leaf1_var1.mdl"
+		"rendercolor" "237 89 46"
+	}
+	15
+	{
+		"model" "models/props_foliage/leaf1_var2.mdl"
+		"rendercolor" "237 89 46"
+	}
+	5
+	{
+		"model" "models/props_foliage/leaf1_var1.mdl"
+		"rendercolor" "255 182 100"
+	}
+	5
+	{
+		"model" "models/props_foliage/leaf1_var2.mdl"
+		"rendercolor" "255 182 100"
+	}
+	2
+	{
+		"model" "models/props_foliage/leaf1_var1.mdl"
+		"rendercolor" "251 231 115"
+	}
+	4
+	{
+		"model" "models/props_foliage/leaf1_var2.mdl"
+		"rendercolor" "251 231 115"
+	}
+	5
+	{
+		"model" "models/props_foliage/leaf2_var1.mdl"
+		"rendercolor" "237 89 46"
+	}
+	5
+	{
+		"model" "models/props_foliage/leaf2_var2.mdl"
+		"rendercolor" "237 89 46"
+	}
+	8
+	{
+		"model" "models/props_foliage/leaf2_var1.mdl"
+		"rendercolor" "255 182 100"
+	}
+	15
+	{
+		"model" "models/props_foliage/leaf2_var2.mdl"
+		"rendercolor" "255 182 100"
+	}
+	10
+	{
+		"model" "models/props_foliage/leaf2_var1.mdl"
+		"rendercolor" "251 231 115"
+	}
+	8
+	{
+		"model" "models/props_foliage/leaf2_var2.mdl"
+		"rendercolor" "251 231 115"
+	}
+	8
+	{
+		"model" "models/props_foliage/leaf3_var1.mdl"
+		"rendercolor" "237 89 46"
+	}
+	5
+	{
+		"model" "models/props_foliage/leaf3_var2.mdl"
+		"rendercolor" "237 89 46"
+	}
+	8
+	{
+		"model" "models/props_foliage/leaf3_var1.mdl"
+		"rendercolor" "255 182 100"
+	}
+	8
+	{
+		"model" "models/props_foliage/leaf3_var2.mdl"
+		"rendercolor" "255 182 100"
+	}
+	10
+	{
+		"model" "models/props_foliage/leaf3_var1.mdl"
+		"rendercolor" "251 231 115"
+	}
+	8
+	{
+		"model" "models/props_foliage/leaf3_var2.mdl"
+		"rendercolor" "251 231 115"
+	}
+}
