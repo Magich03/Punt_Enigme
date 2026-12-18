@@ -1,0 +1,7 @@
+"LightMappedGeneric"
+{
+	"$basetexture"	"default2"
+	"$bumpmap"		"default2_n"
+	"$surfaceprop"	"default"
+	"%keywords" "dev"
+}

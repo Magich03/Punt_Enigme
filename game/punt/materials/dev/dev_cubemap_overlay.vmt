@@ -1,0 +1,7 @@
+"LightmappedGeneric"
+{
+	"$translucent" 1
+	"$basetexture" "dev/dev_cubemap_overlay"
+	$envmap "env_cubemap"
+	"$decal" 1
+}

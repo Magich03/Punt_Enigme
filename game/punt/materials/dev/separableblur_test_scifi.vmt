@@ -1,0 +1,11 @@
+"Refract"
+{	
+	"$model" 0
+
+	"$SEPARABLEBLUR" "1"
+	"$SeparableBlurIntensity" "1.0"
+	"$RefractMask" "dev/separableblur_glass_scifi"
+
+	"%tooltexture" "dev/separableblur_glass_scifi"
+	"$surfaceprop" "glass"
+}

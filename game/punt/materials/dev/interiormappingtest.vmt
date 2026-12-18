@@ -1,0 +1,23 @@
+"interiormapping"
+{
+	"%tooltexture"	"dev/depthfog"
+	
+	"$basetexture"	"dev/interiormap_test_albedo"
+	"$random_seed"	"0"
+	"$USE_WORLDPOS_AS_RANDOM_SEED" "1"
+	"$room_width"	"1"
+	"$room_depth"	"5"
+	"$room_offset"	"0"
+
+	"$decoration_atlas"	"dev/interiormap_test_decoration"
+
+	"$DEPTH_FADE"	"1"
+	"$DEPTH_FADE_COLOR"	"[0 0 0 1]"
+	"$DEPTH_FADE_START"	"0"
+	"$DEPTH_FADE_END"	"10 "
+	
+	"$DECORATION_LAYERS_MIN"	"2"
+	"$DECORATION_LAYERS_MAX"	"5"
+	"$DECORATION_LAYERS_DEPTH_MIN"	"0"
+	"$DECORATION_LAYERS_DEPTH_MAX"	"2"
+}

@@ -1,0 +1,339 @@
+UnlitTwotexture
+{
+$texture2 "dev/textgenerate2"
+$basetexture "dev/textgenerate"
+$texture2transform "center 0 0 scale 1 1 rotate 0 translate 0 0"
+$basetexturetransform "center 0 0 scale 1 1 rotate 0 translate 0 0"
+
+$color "[.5 .7 1]"
+$additive 1
+$decal 1
+
+//variables
+
+$rate 480
+$linearRamp 0
+$zero 0
+$one 1
+$totalchars 1434
+$charloop 0
+
+//$width "-107.5"
+$width "-3.359375"
+$numlines 28
+
+$c "[0 0]"
+$s1 "[1 1]"
+$s2 "[32 1]"
+$r1 "0"
+$r2 "0"
+$t1 "[0 0]"
+$t2 "[0 0]"
+
+$line1AbsChar 20
+$line1test 0
+$line1span 20
+$line1mark 0
+
+$line2AbsChar 97
+$line2test 0
+$line2span 77
+$line2mark 0
+
+$line3AbsChar 154
+$line3test 0
+$line3span 57
+$line3mark 0
+
+$line4AbsChar 212
+$line4test 0
+$line4span 58
+$line4mark 0
+
+$line5AbsChar 251
+$line5test 0
+$line5span 39
+$line5mark 0
+
+$line6AbsChar 311
+$line6test 0
+$line6span 60
+$line6mark 0
+
+$line7AbsChar 331
+$line7test 0
+$line7span 20
+$line7mark 0
+
+$line8AbsChar 391
+$line8test 0
+$line8span 60
+$line8mark 0
+
+$line9AbsChar 451
+$line9test 0
+$line9span 60
+$line9mark 0
+
+$line10AbsChar 511
+$line10test 0
+$line10span 60
+$line10mark 0
+
+$line11AbsChar 531
+$line11test 0
+$line11span 20
+$line11mark 0
+
+$line12AbsChar 558
+$line12test 0
+$line12span 27
+$line12mark 0
+
+$line13AbsChar 628
+$line13test 0
+$line13span 70
+$line13mark 0
+
+$line14AbsChar 687
+$line14test 0
+$line14span 59
+$line14mark 0
+
+$line15AbsChar 707
+$line15test 0
+$line15span 20
+$line15mark 0
+
+$line16AbsChar 726
+$line16test 0
+$line16span 19
+$line16mark 0
+
+$line17AbsChar 764
+$line17test 0
+$line17span 38
+$line17mark 0
+
+$line18AbsChar 822
+$line18test 0
+$line18span 58
+$line18mark 0
+
+$line19AbsChar 826
+$line19test 0
+$line19span 4
+$line19mark 0
+
+$line20AbsChar 902
+$line20test 0
+$line20span 76
+$line20mark 0
+
+$line21AbsChar 974
+$line21test 0
+$line21span 72
+$line21mark 0
+
+$line22AbsChar 1047
+$line22test 0
+$line22span 73
+$line22mark 0
+
+$line23AbsChar 1120
+$line23test 0
+$line23span 73
+$line23mark 0
+
+$line24AbsChar 1194
+$line24test 0
+$line24span 74
+$line24mark 0
+
+$line25AbsChar 1254
+$line25test 0
+$line25span 60
+$line25mark 0
+
+$line26AbsChar 1314
+$line26test 0
+$line26span 60
+$line26mark 0
+
+$line27AbsChar 1374
+$line27test 0
+$line27span 60
+$line27mark 0
+
+$line28AbsChar 1434
+$line28test 0
+$line28span 60
+$line28mark 0
+
+$horiz 0
+$verti 0
+
+Proxies
+{
+	LinearRamp
+	{
+	rate			$rate
+	initialValue	0
+	resultVar		$linearRamp
+	}
+	WrapMinMax
+	{
+	srcVar1			$linearRamp
+	minVal			$zero
+	maxVal			$totalchars
+	resultVar		$charloop
+	}
+
+LessOrEqual{ srcVar1 $charloop srcVar2 $line1AbsChar resultVar $line1test greaterVar $line1span LessEqualVar $zero }
+Subtract{ srcVar1 $charloop srcVar2 $line1test resultVar $horiz}
+Divide{ srcVar1 $line1test srcVar2 $line1span resultVar $line1mark}
+Add{ srcVar1 $one srcVar2 $line1mark resultVar $verti}
+LessOrEqual{ srcVar1 $charloop srcVar2 $line2AbsChar resultVar $line2test greaterVar $line2span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line2test resultVar $horiz }
+Divide{ srcVar1 $line2test srcVar2 $line2span resultVar $line2mark }
+Add{ srcVar1 $verti srcVar2 $line2mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line3AbsChar resultVar $line3test greaterVar $line3span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line3test resultVar $horiz }
+Divide{ srcVar1 $line3test srcVar2 $line3span resultVar $line3mark }
+Add{ srcVar1 $verti srcVar2 $line3mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line4AbsChar resultVar $line4test greaterVar $line4span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line4test resultVar $horiz }
+Divide{ srcVar1 $line4test srcVar2 $line4span resultVar $line4mark }
+Add{ srcVar1 $verti srcVar2 $line4mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line5AbsChar resultVar $line5test greaterVar $line5span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line5test resultVar $horiz }
+Divide{ srcVar1 $line5test srcVar2 $line5span resultVar $line5mark }
+Add{ srcVar1 $verti srcVar2 $line5mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line6AbsChar resultVar $line6test greaterVar $line6span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line6test resultVar $horiz }
+Divide{ srcVar1 $line6test srcVar2 $line6span resultVar $line6mark }
+Add{ srcVar1 $verti srcVar2 $line6mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line7AbsChar resultVar $line7test greaterVar $line7span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line7test resultVar $horiz }
+Divide{ srcVar1 $line7test srcVar2 $line7span resultVar $line7mark }
+Add{ srcVar1 $verti srcVar2 $line7mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line8AbsChar resultVar $line8test greaterVar $line8span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line8test resultVar $horiz }
+Divide{ srcVar1 $line8test srcVar2 $line8span resultVar $line8mark }
+Add{ srcVar1 $verti srcVar2 $line8mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line9AbsChar resultVar $line9test greaterVar $line9span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line9test resultVar $horiz }
+Divide{ srcVar1 $line9test srcVar2 $line9span resultVar $line9mark }
+Add{ srcVar1 $verti srcVar2 $line9mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line10AbsChar resultVar $line10test greaterVar $line10span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line10test resultVar $horiz }
+Divide{ srcVar1 $line10test srcVar2 $line10span resultVar $line10mark }
+Add{ srcVar1 $verti srcVar2 $line10mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line11AbsChar resultVar $line11test greaterVar $line11span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line11test resultVar $horiz }
+Divide{ srcVar1 $line11test srcVar2 $line11span resultVar $line11mark }
+Add{ srcVar1 $verti srcVar2 $line11mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line12AbsChar resultVar $line12test greaterVar $line12span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line12test resultVar $horiz }
+Divide{ srcVar1 $line12test srcVar2 $line12span resultVar $line12mark }
+Add{ srcVar1 $verti srcVar2 $line12mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line13AbsChar resultVar $line13test greaterVar $line13span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line13test resultVar $horiz }
+Divide{ srcVar1 $line13test srcVar2 $line13span resultVar $line13mark }
+Add{ srcVar1 $verti srcVar2 $line13mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line14AbsChar resultVar $line14test greaterVar $line14span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line14test resultVar $horiz }
+Divide{ srcVar1 $line14test srcVar2 $line14span resultVar $line14mark }
+Add{ srcVar1 $verti srcVar2 $line14mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line15AbsChar resultVar $line15test greaterVar $line15span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line15test resultVar $horiz }
+Divide{ srcVar1 $line15test srcVar2 $line15span resultVar $line15mark }
+Add{ srcVar1 $verti srcVar2 $line15mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line16AbsChar resultVar $line16test greaterVar $line16span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line16test resultVar $horiz }
+Divide{ srcVar1 $line16test srcVar2 $line16span resultVar $line16mark }
+Add{ srcVar1 $verti srcVar2 $line16mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line17AbsChar resultVar $line17test greaterVar $line17span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line17test resultVar $horiz }
+Divide{ srcVar1 $line17test srcVar2 $line17span resultVar $line17mark }
+Add{ srcVar1 $verti srcVar2 $line17mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line18AbsChar resultVar $line18test greaterVar $line18span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line18test resultVar $horiz }
+Divide{ srcVar1 $line18test srcVar2 $line18span resultVar $line18mark }
+Add{ srcVar1 $verti srcVar2 $line18mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line19AbsChar resultVar $line19test greaterVar $line19span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line19test resultVar $horiz }
+Divide{ srcVar1 $line19test srcVar2 $line19span resultVar $line19mark }
+Add{ srcVar1 $verti srcVar2 $line19mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line20AbsChar resultVar $line20test greaterVar $line20span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line20test resultVar $horiz }
+Divide{ srcVar1 $line20test srcVar2 $line20span resultVar $line20mark }
+Add{ srcVar1 $verti srcVar2 $line20mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line21AbsChar resultVar $line21test greaterVar $line21span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line21test resultVar $horiz }
+Divide{ srcVar1 $line21test srcVar2 $line21span resultVar $line21mark }
+Add{ srcVar1 $verti srcVar2 $line21mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line22AbsChar resultVar $line22test greaterVar $line22span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line22test resultVar $horiz }
+Divide{ srcVar1 $line22test srcVar2 $line22span resultVar $line22mark }
+Add{ srcVar1 $verti srcVar2 $line22mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line23AbsChar resultVar $line23test greaterVar $line23span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line23test resultVar $horiz }
+Divide{ srcVar1 $line23test srcVar2 $line23span resultVar $line23mark }
+Add{ srcVar1 $verti srcVar2 $line23mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line24AbsChar resultVar $line24test greaterVar $line24span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line24test resultVar $horiz }
+Divide{ srcVar1 $line24test srcVar2 $line24span resultVar $line24mark }
+Add{ srcVar1 $verti srcVar2 $line24mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line25AbsChar resultVar $line25test greaterVar $line25span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line25test resultVar $horiz }
+Divide{ srcVar1 $line25test srcVar2 $line25span resultVar $line25mark }
+Add{ srcVar1 $verti srcVar2 $line25mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line26AbsChar resultVar $line26test greaterVar $line26span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line26test resultVar $horiz }
+Divide{ srcVar1 $line26test srcVar2 $line26span resultVar $line26mark }
+Add{ srcVar1 $verti srcVar2 $line26mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line27AbsChar resultVar $line27test greaterVar $line27span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line27test resultVar $horiz }
+Divide{ srcVar1 $line27test srcVar2 $line27span resultVar $line27mark }
+Add{ srcVar1 $verti srcVar2 $line27mark resultVar $verti }
+LessOrEqual{ srcVar1 $charloop srcVar2 $line28AbsChar resultVar $line28test greaterVar $line28span LessEqualVar $zero }
+Subtract{ srcVar1 $horiz srcVar2 $line28test resultVar $horiz }
+Divide{ srcVar1 $line28test srcVar2 $line28span resultVar $line28mark }
+Add{ srcVar1 $verti srcVar2 $line28mark resultVar $verti }
+
+	Int
+	{
+		srcVar1			$horiz
+		resultVar		$horiz
+	}
+	Divide
+	{
+		srcVar1			$horiz
+		srcVar2			$width
+		resultVar		"$t2[0]"
+	}
+	Divide
+	{
+		srcVar1			$verti
+		srcVar2			$numlines
+		resultVar		"$t1[1]"
+	}
+	TextureTransform
+	{
+		centerVar		$c
+		scaleVar		$s2
+		rotateVar		$r2
+		translateVar	$t2
+		resultVar		$texture2transform
+	}
+	TextureTransform
+	{
+		centerVar		$c
+		scaleVar		$s1
+		rotateVar		$r1
+		translateVar	$t1
+		resultVar		$basetexturetransform
+	}
+}
+}

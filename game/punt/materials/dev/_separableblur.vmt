@@ -1,0 +1,5 @@
+separableblur
+{
+	"$basetexture"	"dev/dev_measurecolorscale"
+	"$offset"	"[0 0 0 0]"
+}

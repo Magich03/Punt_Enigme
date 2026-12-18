@@ -1,0 +1,19 @@
+"Refract"
+{	
+	"$model" 0
+
+	"$SEPARABLEBLUR" "1"
+	"$SeparableBlurIntensity" "1.0"
+	"$RefractMask" "dev/separableblur_glass_debug_pattern"
+	"$USEOVERLAYMASKSAMETRANSFORMASBUMP" "1"
+	"$refractamount" ".025"
+	// "$normalmap" "glass/glass_normal"
+	
+	// "$envmap" "env_cubemap"
+	// "$envmapcontrast" "1"
+	// "$envmapsaturation" "[1 1 1]"
+	// "$envmaptint" "[.71 .79 .85]"
+
+	"%tooltexture" "dev/separableblur_glass_debug_pattern"
+	"$surfaceprop" "glass"
+}

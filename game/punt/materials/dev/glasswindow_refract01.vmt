@@ -1,0 +1,21 @@
+"Refract"
+{
+ 	"$model" 0
+	
+	"$refractamount" "0.025"
+	"$normalmap" "dev/glass_normal"
+
+	// "$envmap" "env_cubemap"
+	
+	"$SEPARABLEBLUR" "0"  
+	"$SeparableBlurIntensity" "0.2"
+
+	"$chromaticaberration" "1"
+	"$chromaticaberrationoffset" "[1.4 1 0.6]"
+	"$CHROMATICABERRATIONOBEYANGLES" "0"
+	
+	"$CUBEMAP_PARALLAX_FADEOUT" "0"
+	
+	// "%tooltexture" "dev/glass_normal"
+	"$surfaceprop" "glass" 
+}

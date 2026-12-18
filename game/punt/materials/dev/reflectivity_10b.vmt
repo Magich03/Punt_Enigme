@@ -1,0 +1,8 @@
+"LightmappedGeneric"
+{
+	// Original shader: BaseTimesLightmap
+	"$basetexture" "Dev/reflectivity_10b"
+	"$surfaceprop" "concrete"
+
+	"%noportal" "1"
+}

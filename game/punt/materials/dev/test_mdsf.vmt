@@ -1,0 +1,5 @@
+"MSDF"
+{
+	"$basetexture" "dev/test_msdf"
+	"$alphatest"   "1"
+}

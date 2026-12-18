@@ -1,0 +1,7 @@
+LightmappedGeneric
+{
+	$basetexture "tools/toolsblack"
+	$envmap "env_cubemap"
+	$envmaptint "[1 1 1]"
+	$surfaceprop default
+}
