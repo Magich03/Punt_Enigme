@@ -1,0 +1,18 @@
+"depthfog"
+{	
+
+	"$color" "[0.40000 0.45098 0.45098 0.35]"
+	
+	"$fognear" "0"
+	"$fogfar" "200"
+
+	"$fognoise" "1"
+	"$fognoisescale" "60"
+	"$fogscrollrate" "[0.2 0.2 -0.2]"
+	"$fognoiseintensity" "0.4"
+	"$FOGNOISEDEPTH" "32"
+
+	"$FOGCOSERP" "1"
+	
+	"%tooltexture" "dev/depthfog"
+}

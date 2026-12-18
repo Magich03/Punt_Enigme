@@ -1,0 +1,10 @@
+"UnlitGeneric"
+{
+	"$basetexture"	"Effects/coop_airlock_portalwindow"
+ 	"$nodecal" 1 
+
+	"$translucent" 1
+	//"$envmapmask" "effects/coop_airlock_portalwindow_envmapmask"
+	"$baseAlphaEnvMapMask" "1"
+	"$envmap" "env_cubemap"
+}

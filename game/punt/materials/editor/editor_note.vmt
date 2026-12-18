@@ -1,0 +1,7 @@
+Sprite
+{
+$spriteorientation vp_parallel
+$spriteorigin "[ 0.5 0.5 ]"
+$basetexture "editor/editor_note"
+$no_fullbright 1
+}

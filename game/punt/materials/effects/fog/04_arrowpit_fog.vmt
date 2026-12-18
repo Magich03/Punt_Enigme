@@ -1,0 +1,15 @@
+DepthFog
+{
+	$color "[1.0 1.0 1.0 1.0]"
+	
+	$fogNear	4
+	$fogFar		64
+	
+	$fognoise 	1
+	$fognoisescale 30
+	$fogscrollrate "[-0.20 -0.1 0]"
+	$fognoiseintensity 0.25
+	$FOGNOISEDEPTH 20
+	
+	$FOGCOSERP 1
+}

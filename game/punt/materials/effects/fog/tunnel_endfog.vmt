@@ -1,0 +1,7 @@
+DepthFog
+{
+	$color "[0.0 0.0 0.0 1.0]"
+	
+	$fogNear	0
+	$fogFar		120
+}

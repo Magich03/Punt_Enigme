@@ -1,0 +1,23 @@
+SolidEnergy
+{
+$basetexture "effects/fizzler_ripples"
+$flowmap "effects/fizzler_flow"
+$flowbounds "effects/fizzler_underground_wide_side_l_bounds"
+$FLOW_NOISE_TEXTURE "effects/fizzler_noise"
+$FLOW_UVSCROLLDISTANCE "0.5"
+$FLOW_TIMEINTERVALINSECONDS 1
+$FLOW_NOISE_SCALE 0.005
+$FLOW_LERPEXP 0.5
+$FLOW_WORLDUVSCALE 0.04
+$FLOW_NORMALUVSCALE 0.009
+$surfaceprop glass
+"%keywords" Portal2
+$translucent 1
+$additive 1
+$FLOW_COLOR "[0.6 0.4 0.1]"
+$FLOW_VORTEX_COLOR "[10 6 2.5]"
+$FLOW_VORTEX_SIZE 35
+$intensitynoise 1
+$totalintensity 1
+"$outputintensity" .75
+}

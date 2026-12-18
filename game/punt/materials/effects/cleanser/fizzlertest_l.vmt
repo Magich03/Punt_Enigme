@@ -1,0 +1,32 @@
+SolidEnergy
+{
+	$basetexture 	"effects/lava_fizzler_diffuse"
+	$flowmap		"effects/lava_fizzler_flow"
+	
+	$flowbounds		"effects/lava_fizzler_bounds_l"
+	$FLOW_NOISE_TEXTURE "effects/lava_fizzler_flownoise"
+	$FLOW_UVSCROLLDISTANCE "0.75"
+	$FLOW_TIMEINTERVALINSECONDS "1.2"
+	$FLOW_NOISE_SCALE 0.003
+	$FLOW_LERPEXP 2
+	$FLOW_WORLDUVSCALE 0.011
+	$FLOW_NORMALUVSCALE 0.011
+	$FLOW_COLOR "[0.34 0.68 0.65]"
+	$FLOW_COLOR_ACTIVATED "[0.49 0.72 0.51]"
+	$FLOW_VORTEX_COLOR "[0.38 0.88 0.88]"
+	$FLOW_VORTEX_SIZE 48
+	
+	$surfaceprop glass
+
+	$translucent 1
+	$additive 1
+	
+	"!srgb_pc?$outputintensity" 1.7
+
+	Proxies
+	{
+		FizzlerVortex
+		{
+		}
+	}
+}
