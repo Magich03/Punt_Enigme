@@ -1,0 +1,11 @@
+VertexLitGeneric
+{
+	$basetexture "models/tarp/13_02_floor2_diffuse"
+	$bumpmap "models/tarp/13_02_floor2_normal"
+
+	$envmap "env_cubemap"
+	$basealphaenvmapmask 1
+	$envmaptint "[0.12 0.12 0.12]"
+
+	$envmapblurlevel 0.55
+}

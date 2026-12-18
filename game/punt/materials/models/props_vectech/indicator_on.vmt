@@ -1,0 +1,9 @@
+"vertexlitgeneric"
+{
+	"$basetexture" "models/props_vectech/indicator_on"
+	"$bumpmap" "models/blank_normal"
+	"$surfaceprop" metal
+	"%keywords" portal
+	"$selfillum" 1
+}
+

@@ -1,0 +1,21 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_transition/tram_outside_doors_diffuse"
+	$bumpmap "models/props_transition/tram_outside_doors_normal"
+
+	$detail "models/props_transition/train_bake/tram_inside_doors"
+	$detailblendmode 6
+	$detailscale 1
+
+	$envmap "env_cubemap"
+	$basealphaenvmapmask 1
+	$envmaptint "[0.12 0.12 0.12]"
+	$envmapcontrast 0.4
+
+	$phong 1
+	$phongfresnelranges "[0.5 0.75 1]"
+	$phongexponent 16
+	$phongboost 8
+
+	$envmapblurlevel 0.6
+}

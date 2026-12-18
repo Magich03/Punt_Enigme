@@ -1,0 +1,6 @@
+"vertexlitgeneric"
+{
+	// original shader: basetimeslightmap
+	"$basetexture" "models/props_vectech/black"
+	"$surfaceprop" "default"
+}

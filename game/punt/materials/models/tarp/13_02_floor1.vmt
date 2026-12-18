@@ -1,0 +1,5 @@
+VertexLitGeneric
+{
+	$basetexture "models/tarp/13_02_floor1_diffuse"
+	$bumpmap "models/tarp/13_02_floor1_normal"
+}
