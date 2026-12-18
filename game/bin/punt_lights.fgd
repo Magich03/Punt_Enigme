@@ -1,0 +1,19 @@
+@BaseClass = PunctualLight
+[
+	_light(color255) : "Color and brightness" : "255 255 255 200"
+	_radius(float) : "Radius" : 512
+	_linear_attn(float) : "Linear attenuation" : 1
+	_quadratic_attn(float) : "Quadratic attenuation" : 0
+	_diffuse_enabled(boolean) : "Diffuse lighting" : 1
+	_specular_enabled(boolean) : "Specular lighting" : 1
+]
+
+@PointClass base(Targetname, Parentname, PunctualLight) iconsprite("editor/light.vmt") = light_punctual : "Dynamic point light. Six punctual lights can be active at once."
+[
+]
+
+@PointClass base(Targetname, Parentname, Angles, PunctualLight) iconsprite("editor/light.vmt") = light_punctual_spot : "Dynamic spot light. Six punctual lights can be active at once."
+[
+	_inner_cone(float) : "Inner cone half angle" : 64
+	_cone(float) : "Outer cone half angle" : 64
+]
