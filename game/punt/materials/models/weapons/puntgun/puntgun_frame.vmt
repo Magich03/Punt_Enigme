@@ -1,0 +1,18 @@
+VertexLitGeneric
+{
+	$basetexture "models/weapons/puntgun/puntgun_frame_diffuse"
+	$bumpmap "models/weapons/puntgun/puntgun_frame_normal"
+	$surfaceprop Metal
+
+	$envmap "env_cubemap"
+	$envmaptint "[0.7 0.7 0.7]"
+	$basealphaenvmapmask 1
+	$envmapfresnel 1
+
+	$phong 1
+	$phongexponenttexture "models/weapons/puntgun/puntgun_frame_exponent"
+	$phongfresnelranges "[0.9 1.8 3.3]"
+	$phongboost 1.1
+
+	$envmapblurlevel 0.43
+}

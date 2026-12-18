@@ -1,0 +1,20 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/weapons/puntgun/puntgun_albedo"
+
+	$detailscale 1
+	$detailblendfactor 0.8
+
+	$envmap "env_cubemap"
+	$normalmapalphaenvmapmask 1
+	$envmaptint "[0.19 0.19 0.19]"
+	$envmapcontrast 0.68
+	$fresnelreflection 0.9
+	$envmaplightscale 0.1
+	$envmapanisotropy 1
+	$envmapanisotropyscale 0.2
+	
+	$phong 1
+	"$phongboost"	"1"	
+	$phongfresnelranges	"[5 1 2]"
+}
