@@ -1,0 +1,8 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "skybox/trees_card01"
+	"%keywords" "punt"
+	"$alphatest" 1
+	"$alphatestreference" .6
+	"$allowalphatocoverage" 1
+}

@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$nofog" 1
+	"%noportal" 1
+	"$basetexture" "skybox/sky_underwater_up_hdr"
+	"%keywords" "punt"
+}

@@ -1,0 +1,16 @@
+UnlitGeneric
+{
+	$basetexture "sprites/purplelaser1"
+
+	$additive 1
+
+	Proxies
+	{
+		TextureScroll
+		{
+			texturescrollvar "$basetexturetransform"
+			texturescrollRate 0.55
+			texturescrollangle 270.00
+		}
+	}
+}

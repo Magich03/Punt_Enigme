@@ -1,0 +1,6 @@
+LightmappedGeneric
+{
+	$basetexture "skybox/06_gradient"
+
+	$translucent 1
+}

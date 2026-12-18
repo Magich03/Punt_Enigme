@@ -1,0 +1,7 @@
+MSDF
+{
+	"$basetexture"						"sprites/hud/topbot"
+	"$msdfcolor"						"[255 255 255]"
+	"$backgroundcolor"					"[0 0 0]"
+	$alphatest 1
+}

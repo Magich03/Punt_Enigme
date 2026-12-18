@@ -1,0 +1,14 @@
+LightmappedGeneric
+{
+	$basetexture "tile/ceiling_tiles_albedo"
+	$bumpmap "tile/ceiling_tiles_normal"
+	$surfaceprop Concrete
+
+	$envmap "env_cubemap"
+	$envmaplightscale 0.6
+	$envmapcontrast 0.4
+	$envmapsaturation 0.32
+	$normalmapalphaenvmapmask 1
+	
+	%keywords "newpunt"
+}

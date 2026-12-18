@@ -1,0 +1,8 @@
+MSDF
+{
+	"$basetexture"						"sprites/hud/sides"
+	"$basetexturetransform"				"center .5 .5 scale -1 -1 rotate 0 translate 0 0"
+	"$msdfcolor"						"[255 255 255]"
+	"$backgroundcolor"					"[0 0 0]"
+	$alphatest 1
+}
