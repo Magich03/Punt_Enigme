@@ -1,0 +1,27 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_foliage/treecards_base"
+	//$bumpmap "models/props_foliage/treecard_normal"
+	$bumpmap "models/props_foliage/treecards_normal"
+	$surfaceprop Wood
+
+	$alphatest 1
+	$alphatestreference .5
+	//$distancealpha 1
+
+	//$phong 1
+	//$phongexponent 16
+	//$phongfresnelranges "[0 .5 1]"
+	//$phongboost 0.15
+
+	//$rimlight		1
+	//$rimlightexponent	0
+	//$rimlightboost	1
+
+	$lightwarptexture "models/props_foliage/treecard_warp"
+	//$lightwarptexture "models/props_foliage/treewarp"
+	//$halflambert 0
+	//$phongdisablehalflambert 1
+	$softwareskin 1
+	//$nocull 1
+}

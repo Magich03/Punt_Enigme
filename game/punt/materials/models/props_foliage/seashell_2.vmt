@@ -1,0 +1,6 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_foliage/seashell_2_diffuse"
+	$bumpmap "models/props_foliage/seashell_2_normal"
+	$surfaceprop Plastic
+}
