@@ -1,0 +1,7 @@
+LightmappedGeneric
+{
+	$basetexture "overlays/cringe_decay_1"
+
+	$translucent 1
+	$decal 1
+}

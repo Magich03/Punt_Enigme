@@ -1,0 +1,7 @@
+UnlitGeneric
+{
+	$basetexture "overlays/bigwhitelight_gradient_2"
+
+	$translucent 1
+	$decal 1
+}

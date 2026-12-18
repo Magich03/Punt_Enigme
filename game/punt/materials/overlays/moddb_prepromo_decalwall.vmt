@@ -1,0 +1,8 @@
+LightmappedGeneric
+{
+	$basetexture "overlays/moddb_prepromo_decalwall"
+
+	$alpha 0.69
+	$translucent 1
+	$decal 1
+}

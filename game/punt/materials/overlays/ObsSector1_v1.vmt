@@ -1,0 +1,7 @@
+LightmappedGeneric
+{
+	$basetexture "overlays/ObsSector1_v1"
+
+	$translucent 1
+	$decal 1
+}
