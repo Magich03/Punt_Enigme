@@ -1,0 +1,14 @@
+SpriteCard
+{
+$basetexture "particle\particle_glow_01"
+$vertexcolor 1
+$vertexalpha 1
+$translucent 1
+$Additive 1
+$NoFog 1
+$NoCull 1
+
+// Resolving punt/src#482
+$depthblend 1
+$depthblendscale 0.015
+}
