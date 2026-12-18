@@ -1,0 +1,11 @@
+LightmappedGeneric
+{
+	$basetexture "tools/toolsphysclip"
+
+	$translucent 1
+
+	%tooltexture "tools/toolsphysclip"
+	%keywords "tools, sdk, physics, clip"
+
+	%compiletrigger 1
+}

@@ -1,0 +1,18 @@
+"patch"
+{
+	"include" "materials\tile\floortiles_shared.vmt"
+	"insert"
+	{
+		$layertint1 "{201 125 10}"
+		$layertint2 "[1 1 1]"
+		$basetexture2 "nature/funnysand_tiles"
+		$bumpmap2 "tile/sand_normal_tiles"
+		$blendmodulatetexture "nature/funnysand_modulate"
+		$phongamount2 "[0.25 0.25 0.25 1]"
+		$phongexponent2 64
+		$detail2 "detail/perlinnoise"
+		$detailscale2 9
+		$detailblendfactor2 0.4
+		$envmaptint2 "[0 0 0]"
+	}
+}

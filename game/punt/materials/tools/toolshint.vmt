@@ -1,0 +1,11 @@
+LightmappedGeneric
+{
+	$basetexture "tools/toolshint"
+
+	$translucent 1
+
+	%tooltexture "tools/toolshint"
+	%keywords "tools, sdk, platform"
+
+	%compilehint 1
+}

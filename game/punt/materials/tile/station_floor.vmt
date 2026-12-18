@@ -1,0 +1,12 @@
+LightmappedGeneric
+{
+	$basetexture "tile/station_floor_diffuse"
+	$bumpmap "tile/station_floor_normal"
+	$surfaceprop Concrete
+
+	$envmap "env_cubemap"
+	$basealphaenvmapmask 1
+	$envmaptint "[0.22 0.22 0.22]"
+
+	$envmapblurlevel 0.45
+}

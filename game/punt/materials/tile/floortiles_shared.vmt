@@ -1,0 +1,25 @@
+LightmappedGeneric
+{
+	$basetexture "tile/floor_tiles_diffuse"
+	$bumpmap "tile/floor_tiles_normal"
+	$surfaceprop Tile
+
+	$detail "detail/tile_detail"
+	$detailblendmode 7
+	$detailscale 16
+
+	$envmap "env_cubemap"
+	$normalmapalphaenvmapmask 1
+	$envmaplightscale 0.82
+	$envmaptint "[0.93 0.93 0.93]"
+
+	$phong 1
+	$phongexponent 32
+	$phongamount "[0.25 0.25 0.25 1]"
+	$phongmaskcontrastbrightness "[6 1.5]"
+
+	%keywords "newpunt"
+
+	$envmapblurlevel 0.45
+	//$envmapblurlevel 0.35 (Original value)
+}

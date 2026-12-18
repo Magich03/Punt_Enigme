@@ -1,0 +1,8 @@
+"LightmappedGeneric"
+{
+	// Original shader: WindowToTheSky
+	"$basetexture" "Tools/toolsskybox"
+	"$surfaceprop" "default_silent"
+	"%keywords" "tools, sdk,  platform"
+	"%compilesky" 1
+}

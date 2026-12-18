@@ -1,0 +1,11 @@
+LightmappedGeneric
+{
+	$basetexture "tools/toolsskip"
+
+	$translucent 1
+
+	%tooltexture "tools/toolsskip"
+	%keywords "tools, sdk, platform"
+
+	%compileskip 1
+}

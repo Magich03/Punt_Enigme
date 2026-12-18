@@ -1,0 +1,9 @@
+LightmappedGeneric
+{
+	$basetexture "tools/toolsnodraw"
+
+	%tooltexture "tools/toolsnodraw"
+	%keywords "tools, sdk, platform"
+
+	%compilenodraw 1
+}

@@ -1,0 +1,41 @@
+LightMappedGeneric
+{
+$basetexture "tile\officefloor_tile_mixture_big"
+"%keywords" "punt tile white"
+"$bumpmap" "bump/officefloor_tile_mixture_big_n"
+
+$envmap "env_cubemap"
+//$envmapsaturation 1
+//$envmapcontrast 1
+$envmaptint "[ .11 .11 .11 ]"
+$normalmapalphaenvmapmask 1
+$surfaceprop metal
+
+$phong 1
+$phongexponent 5
+$phongamount "[1 1 1 1]"
+$phongmaskcontrastbrightness "[1.55 1]"
+}
+
+//"lightmappedreflective"
+//{
+//	"$basetexture" "tile/officefloor_tile_mixture_big"
+//	"$bumpmap" "bump/officefloor_tile_mixture_big_n"
+//	"$surfaceprop" "Tile"
+//	"$refracttexture" "_rt_WaterRefraction"
+//	"$refractamount" "1"
+//	"$refracttint" "[0 0 0]"
+//
+//	"$reflecttexture" "_rt_WaterReflection"
+//	"$reflectamount" "0"
+//	"$reflecttint" "[.7 .7 .7]"
+//
+//	"$fresnelpower" "0"
+//	"$minreflectivity" "1.0"
+//	"$maxreflectivity" "1.0"
+//
+//	"$normalmap" "bump/tile_floor"
+//
+//	"$bumpframe" "0"
+//}
+

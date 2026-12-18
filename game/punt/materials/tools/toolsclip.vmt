@@ -1,0 +1,12 @@
+LightmappedGeneric
+{
+	$basetexture "tools/toolsclip"
+	$surfaceprop Default_Silent
+
+	$translucent 1
+
+	%tooltexture "tools/toolsclip"
+	%keywords "tools, sdk, platform"
+
+	%compileclip 1
+}

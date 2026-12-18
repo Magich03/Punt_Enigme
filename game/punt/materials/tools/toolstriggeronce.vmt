@@ -1,0 +1,11 @@
+LightmappedGeneric
+{
+	$basetexture "tools/toolstriggeronce"
+
+	$translucent 1
+
+	%tooltexture "tools/toolstriggeronce"
+	%keywords "tools, trigger, once"
+
+	%compiletrigger 1
+}

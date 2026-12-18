@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "vgui/logo"
+	"%keywords" "vgui"
+	"$nolod" 1
+	"$translucent" 1
+}
