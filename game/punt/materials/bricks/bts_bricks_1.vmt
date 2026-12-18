@@ -1,0 +1,5 @@
+LightmappedGeneric
+{
+	$basetexture "bricks/bts_bricks_1"
+	$bumpmap "bricks/bts_bricks_1_normal"
+}

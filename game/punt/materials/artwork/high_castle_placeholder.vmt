@@ -1,0 +1,5 @@
+LightmappedGeneric
+{
+	$basetexture "artwork/high_castle_placeholder"
+	$surfaceprop Concrete
+}
