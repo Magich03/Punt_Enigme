@@ -1,0 +1,11 @@
+<Project>
+  <!-- The Source allocator provides the unsized delete overloads. -->
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalOptions>%(AdditionalOptions) /Zc:sizedDealloc-</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <Target Name="PublishBlacksmith" AfterTargets="Build" Condition="'$(TargetName)' == 'hammer' and '$(Platform)' == 'Win32'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(ProjectDir)..\..\game\bin\blacksmith.exe" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

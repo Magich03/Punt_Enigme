@@ -1,0 +1,83 @@
+sampler NativeDepth : register( s0 );
+sampler ShadowAtlas : register( s1 );
+
+float4 InverseClipRow0 : register( c0 );
+float4 InverseClipRow1 : register( c1 );
+float4 InverseClipRow2 : register( c2 );
+float4 InverseClipRow3 : register( c3 );
+float4 ViewRect : register( c4 );
+float4 Eye : register( c5 ); // xyz origin, w near plane
+float4 Forward : register( c7 ); // xyz direction, w far plane
+float4 Parameters : register( c6 );
+float4 SunColor : register( c64 );
+float4 SunDirection : register( c65 );
+float4 DistanceParameters : register( c68 );
+float4x4 ShadowMatrix[4] : register( c69 );
+float4 CascadeRect[4] : register( c85 );
+
+float SampleSun( float3 position )
+{
+    float4 worldPoint = float4( position, 1 );
+    float3 shadow = mul( worldPoint, ShadowMatrix[0] ).xyz;
+    float2 uv = shadow.xy;
+    int cascade = 0;
+    if ( any( abs( uv - 0.5 ) > 0.49 ) )
+    {
+        cascade = 1;
+        uv = mul( worldPoint, ShadowMatrix[1] ).xy;
+        if ( any( abs( uv - 0.5 ) > 0.49 ) )
+        {
+            cascade = 2;
+            uv = mul( worldPoint, ShadowMatrix[2] ).xy;
+        }
+    }
+
+    if ( any( abs( uv - 0.5 ) > 0.49 ) || shadow.z <= 0 || shadow.z >= 1 )
+        return 0;
+
+    float4 bounds = CascadeRect[cascade];
+    float visibility = tex2Dlod( ShadowAtlas, float4( bounds.xy + uv * bounds.zw, shadow.z, 0 ) ).x;
+    float3 eyeDelta = position - Eye.xyz;
+    return visibility * (1 - saturate( dot( eyeDelta, eyeDelta ) * DistanceParameters.y + DistanceParameters.x ));
+}
+
+float4 main( float2 uv : TEXCOORD0, float2 pixel : VPOS ) : COLOR
+{
+    float depth = min( tex2Dlod( NativeDepth, float4( uv, 0, 0 ) ).r, 0.99999 );
+    float2 ndc = ((uv - ViewRect.xy) * ViewRect.zw) * float2( 2, -2 ) + float2( -1, 1 );
+    float4 clip = float4( ndc, depth, 1 );
+    float w = dot( InverseClipRow3, clip );
+    if ( abs( w ) < 0.00001 )
+        return 0;
+    float3 world = float3( dot( InverseClipRow0, clip ), dot( InverseClipRow1, clip ), dot( InverseClipRow2, clip ) ) / w;
+    float3 ray = world - Eye.xyz;
+    float rayLength = length( ray );
+    if ( rayLength < 0.01 )
+        return 0;
+
+    float3 rayDirection = ray / rayLength;
+    float marchLength = min( rayLength, Parameters.z );
+    // Distances to the clip planes are measured along the camera axis.
+    float start = 0;
+    if ( Forward.w > Eye.w )
+    {
+        float forwardCos = dot( rayDirection, Forward.xyz );
+        if ( forwardCos <= 0.0001 )
+            return 0;
+        start = Eye.w / forwardCos;
+        marchLength = min( marchLength, Forward.w / forwardCos );
+    }
+    if ( marchLength <= start || Parameters.y < 1 )
+        return 0;
+    float stepLength = (marchLength - start) / Parameters.y;
+    float jitter = frac( dot( floor( pixel ), float2( 0.75487766, 0.56984029 ) ) );
+    float visibility = 0;
+    [loop]
+    for ( int step = 0; step < (int)Parameters.y; ++step )
+        visibility += SampleSun( Eye.xyz + rayDirection * (start + (step + jitter) * stepLength) );
+
+    const float anisotropy = 0.7;
+    float cosine = clamp( dot( rayDirection, normalize( SunDirection.xyz ) ), -1, 1 );
+    float phase = (1 - anisotropy * anisotropy) / (12.56637 * pow( 1 + anisotropy * anisotropy - 2 * anisotropy * cosine, 1.5 ));
+    return float4( saturate( SunColor.rgb * (phase * Parameters.x) ) * (visibility / Parameters.y), 0 );
+}

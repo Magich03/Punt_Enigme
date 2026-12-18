@@ -1,0 +1,95 @@
+//-----------------------------------------------------------------------------
+//	PUZZLEMAKER_DLL.VPC
+//
+//	Project Script - Dynamic Library (puzzlemaker_dll.dll / lib/common/puzzlemaker_dll.lib)
+//-----------------------------------------------------------------------------
+
+$Macro SRCDIR		".."
+$Macro OUTBINNAME	"puzzlemaker_dll"
+$Macro OUTBINDIR	"$SRCDIR\..\game\bin"
+
+$Include "$SRCDIR\vpc_scripts\source_dll_base.vpc"
+$Include "puzzlemaker_base.vpc"
+
+$Configuration "Debug"
+{
+	$General
+	{
+		$OutputDirectory		".\Debug_dll$PLATSUBDIR"
+		$IntermediateDirectory	".\Debug_dll$PLATSUBDIR"
+	}
+}
+
+$Configuration "Release"
+{
+	$General
+	{
+		$OutputDirectory		".\Release_dll$PLATSUBDIR"
+		$IntermediateDirectory	".\Release_dll$PLATSUBDIR"
+	}
+}
+
+$Configuration
+{
+	$Compiler
+	{
+		$AdditionalIncludeDirectories		"$BASE;$SRCDIR\thirdparty\zlib-1.2.5"
+		$PreprocessorDefinitions			"$BASE;PUZZLEMAKER_DLL_EXPORT"
+	}
+
+	$Linker
+	{
+		$ImportLibrary						"$LIBCOMMON\puzzlemaker_dll.lib"
+	}
+}
+
+$Project "puzzlemaker_dll"
+{
+	$Folder	"Source Files"
+	{
+		$File	"$SRCDIR\common\imageutils.cpp"
+		{
+			$Configuration
+			{
+				$Compiler
+				{
+					$Create/UsePrecompiledHeader	"Not Using Precompiled Headers"
+				}
+			}
+		}
+		$File	"$SRCDIR\public\collisionutils.cpp"
+		{
+			$Configuration
+			{
+				$Compiler
+				{
+					$Create/UsePrecompiledHeader	"Not Using Precompiled Headers"
+				}
+			}
+		}
+		$File	"$SRCDIR\public\studio.cpp"
+		{
+			$Configuration
+			{
+				$Compiler
+				{
+					$Create/UsePrecompiledHeader	"Not Using Precompiled Headers"
+				}
+			}
+		}
+	}
+
+	$Folder	"Link Libraries"
+	{
+		$Lib	"$LIBPUBLIC\bitmap"
+		$Lib	"$LIBPUBLIC\bonesetup"
+		$Lib	"$LIBPUBLIC\dmxloader"
+		$Lib	"$LIBPUBLIC\mathlib"
+		$Lib	"$LIBPUBLIC\tier2"
+		$Lib	"$LIBPUBLIC\tier3"
+		$Lib	"$LIBPUBLIC\vgui_controls"
+		$Lib	"$LIBCOMMON\jpeglib"
+		$Lib	"$LIBPUBLIC\libpng"
+		$Lib	"$LIBPUBLIC\zlib"
+	}
+}

@@ -1,0 +1,34 @@
+//-----------------------------------------------------------------------------
+//	PUZZLEMAKER.VPC
+//
+//	Project Script - Standalone Qt Win32 PuzzleMaker Application
+//-----------------------------------------------------------------------------
+
+$Macro SRCDIR		".."
+$Macro OUTBINNAME	"puzzlemaker"
+$Macro OUTBINDIR	"$SRCDIR\..\game\bin"
+
+$Include "$SRCDIR\vpc_scripts\source_exe_qt_win32_base.vpc"
+$Include "puzzlemaker_base.vpc"
+
+$Configuration
+{
+	$Compiler
+	{
+		$Create/UsePrecompiledHeader		"Not Using Precompiled Headers"
+	}
+}
+
+$Project "puzzlemaker"
+{
+	$Folder	"Link Libraries"
+	{
+		$Lib	"$LIBPUBLIC\tier1"
+		$Lib	"$LIBPUBLIC\tier2"
+		$Lib	"$LIBPUBLIC\tier3"
+		$Lib	"$LIBPUBLIC\mathlib"
+		$Lib	"$LIBPUBLIC\dmxloader"
+		$Lib	"$LIBCOMMON\jpeglib"
+		$Implib	"$LIBPUBLIC\vstdlib"
+	}
+}

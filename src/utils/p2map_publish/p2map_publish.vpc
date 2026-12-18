@@ -1,0 +1,87 @@
+//-----------------------------------------------------------------------------
+//	P2MAP_PUBLISH.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$Macro SRCDIR		"..\.."
+$Macro OUTBINDIR	"$SRCDIR\..\game\bin"
+
+$Include "$SRCDIR\vpc_scripts\source_exe_win_win32_base.vpc"
+
+$Configuration
+{
+	$Compiler
+	{
+		$AdditionalIncludeDirectories		"$BASE;..\common;$SRCDIR\gcsdk\steamextra"
+		$PreprocessorDefinitions			"$BASE;PROTECTED_THINGS_DISABLE;VERSION_SAFE_STEAM_API_INTERFACES"
+	}
+
+	$Linker
+	{
+		$AdditionalDependencies				"$BASE shell32.lib user32.lib gdi32.lib"
+	}
+}
+
+$Project "p2map_publish"
+{
+	$Folder	"Source Files"
+	{
+		$File	"p2map_publish.cpp"
+		$File	"publishfiledialog.cpp"
+		$File	"publishedfilebrowserdialog.cpp"
+		$File	"ugc_utils.cpp"
+
+		$File	"$SRCDIR\common\imageutils.cpp"
+		$File	"$SRCDIR\public\collisionutils.cpp"
+		$File	"$SRCDIR\public\filesystem_init.cpp"
+		$File	"$SRCDIR\public\lumpfiles.cpp"
+		$File	"$SRCDIR\public\vgui_controls\vgui_controls.cpp"
+		$File	"$SRCDIR\public\zip_utils.cpp"
+		$File	"$SRCDIR\utils\common\bsplib.cpp"
+		$File	"$SRCDIR\utils\common\cmdlib.cpp"
+		$File	"$SRCDIR\utils\common\filesystem_tools.cpp"
+		$File	"$SRCDIR\utils\common\scriplib.cpp"
+	}
+
+	$Folder	"Header Files"
+	{
+		$File	"publishfiledialog.h"
+		$File	"publishedfilebrowserdialog.h"
+		$File	"ugc_utils.h"
+		$File	"resource.h"
+
+		$File	"$SRCDIR\common\imageutils.h"
+		$File	"$SRCDIR\public\filesystem.h"
+		$File	"$SRCDIR\public\filesystem_init.h"
+		$File	"$SRCDIR\public\zip_utils.h"
+		$File	"$SRCDIR\utils\common\bsplib.h"
+		$File	"$SRCDIR\utils\common\cmdlib.h"
+		$File	"$SRCDIR\utils\common\filesystem_tools.h"
+		$File	"$SRCDIR\utils\common\scriplib.h"
+	}
+
+	$Folder	"Resource Files"
+	{
+		$File	"p2map_publish.rc"
+		$File	"p2map_publish.ico"
+		$File	"p2map_publish.exe.manifest"
+	}
+
+	$Folder	"Link Libraries"
+	{
+		$Lib	"$LIBPUBLIC\appframework"
+		$Lib	"$LIBPUBLIC\bitmap"
+		$Lib	"$LIBPUBLIC\dmxloader"
+		$Lib	"$LIBPUBLIC\gcsdk"
+		$Lib	"$LIBPUBLIC\mathlib"
+		$Lib	"$LIBPUBLIC\tier2"
+		$Lib	"$LIBPUBLIC\tier3"
+		$Lib	"$LIBPUBLIC\vgui_controls"
+		$Implib	"$LIBPUBLIC\steam_api" [!$WIN64]
+		$Implib	"$LIBPUBLIC\steam_api64" [$WIN64]
+		$Lib	"$LIBCOMMON\jpeglib"
+		$Lib	"$LIBPUBLIC\libpng"
+		$Lib	"$LIBPUBLIC\zlib"
+	}
+}

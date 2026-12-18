@@ -1,0 +1,18 @@
+$Macro SRCDIR "..\.."
+$Macro OUTBINDIR "$SRCDIR\..\game\bin"
+$Include "$SRCDIR\vpc_scripts\source_exe_win_win32_base.vpc"
+$Configuration
+{
+    $Compiler
+    {
+        $PreprocessorDefinitions "$BASE;PUNT_VTEX_GUI3;DONT_PROTECT_FILEIO_FUNCTIONS"
+    }
+    $Linker
+    {
+        $AdditionalDependencies "$BASE user32.lib shell32.lib comdlg32.lib ole32.lib uuid.lib"
+    }
+}
+$Project "vtex_gui3"
+{
+    $File "assetdialogs.cpp"
+}

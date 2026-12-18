@@ -1,0 +1,15 @@
+#ifndef PUNT_SHAREDDEFS_H
+#define PUNT_SHAREDDEFS_H
+#ifdef _WIN32
+#pragma once
+#endif
+
+enum PuntState_t
+{
+	PUNTSTATE_NOPUNT = 0,
+	PUNTSTATE_ACTIVATION,
+	PUNTSTATE_NORECOIL,
+	PUNTSTATE_NOTHING_SPECIAL,
+};
+
+#endif

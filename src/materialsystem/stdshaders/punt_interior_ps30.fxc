@@ -1,0 +1,57 @@
+// Intersect the view ray with a room behind the textured surface.
+sampler2D Rooms : register(s0);
+sampler2D Decor : register(s1);
+float4 Eye : register(c0);
+float4 Room : register(c1);      // width, depth, offset, random seed
+float4 Fade : register(c2);      // start, end, amount, world seed
+float4 FadeColor : register(c3);
+float4 Layers : register(c4);    // min/max count and min/max depth
+
+float4 main(float2 uv : TEXCOORD0, float3 world : TEXCOORD1) : COLOR0
+{
+    float2 dx = ddx(uv), dy = ddy(uv);
+    float3 px = ddx(world), py = ddy(world);
+    float signUV = (dx.x*dy.y - dx.y*dy.x < 0) ? -1 : 1;
+    float3 tangent = normalize((px*dy.y - py*dx.y) * signUV);
+    float3 bitangent = normalize((py*dx.x - px*dy.x) * signUV);
+    float3 normal = normalize(cross(tangent, bitangent));
+    float3 view = world - Eye.xyz;
+    float2 slope = float2(dot(view,tangent),dot(view,bitangent)) / max(0.001,abs(dot(view,normal)));
+    float2 tile = uv / Room.x;
+    float2 start = frac(tile);
+    float2 dir = slope / Room.x;
+    float2 edge = lerp(start,1-start,step(0,dir)) / max(abs(dir),0.00001);
+    float depth = min(Room.y,min(edge.x,edge.y));
+    float2 hit = start + depth*dir;
+    float2 pos = hit;
+    float column = 3;
+    if (depth < Room.y)
+    {
+        bool side = edge.x < edge.y;
+        column = side ? 2 : (dir.y < 0 ? 0 : 1);
+        pos = side ? float2(frac(depth/Room.x),hit.y) : float2(hit.x,frac(depth/Room.x));
+    }
+
+    // Use the surface's plane, constant across each room, to vary parallel walls.
+    float seed = Room.w + Fade.w*floor(abs(dot(normal,world)) + 0.5);
+    float variant = frac(sin(dot(floor(tile),float2(12.9898,78.233)) + seed)*43758.5453);
+    float row = floor(frac(variant + Room.z*0.25)*4);
+    float2 coord = (float2(column,row) + clamp(pos,0.002,0.998))*0.25;
+    float3 color = tex2D(Rooms,coord).rgb;
+    float fadeRange = max(0.001, Fade.y - Fade.x);
+    color = lerp(color, FadeColor.rgb, Fade.z*saturate((depth-Fade.x)/fadeRange));
+
+    float count = floor(lerp(Layers.x,Layers.y+0.999,variant));
+    [loop] for (int i = 0; i < 8; ++i)
+    {
+        if (i >= count) break;
+        float z = lerp(Layers.w,Layers.z,(i+0.5)/max(count,1));
+        if (z >= depth) continue;
+        float2 layerUV = start + z*dir;
+        layerUV.x = (layerUV.x + floor(frac(variant+i*0.381966)*4))*0.25;
+        float4 overlay = tex2Dlod(Decor,float4(layerUV,0,0));
+        overlay.rgb = lerp(overlay.rgb,FadeColor.rgb,Fade.z*saturate((z-Fade.x)/fadeRange));
+        color = lerp(color,overlay.rgb,overlay.a);
+    }
+    return float4(color,1);
+}

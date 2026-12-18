@@ -1,0 +1,100 @@
+//-----------------------------------------------------------------------------
+//	LIBPROTOBUF.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$Macro SRCDIR		"..\.."
+$Macro OUTLIBNAME	"libprotobuf"
+
+$include "$SRCDIR\vpc_scripts\source_lib_base.vpc"
+
+$Configuration
+{
+	$Compiler
+	{
+		$AdditionalIncludeDirectories	"$BASE;src;vsprojects"
+		$PreprocessorDefinitions		"$BASE;_CRT_SECURE_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE"
+
+		// Silence protobuf third-party warnings at /W4
+		$DisableSpecificWarnings		"$BASE;4018;4100;4125;4127;4146;4244;4251;4267;4305;4355;4506;4512;4530;4702;4800;4996"
+	}
+}
+
+$Project "libprotobuf"
+{
+	$Folder	"Header Files"
+	{
+		$File	"vsprojects\config.h"
+		$File	"src\google\protobuf\descriptor.h"
+		$File	"src\google\protobuf\descriptor.pb.h"
+		$File	"src\google\protobuf\descriptor_database.h"
+		$File	"src\google\protobuf\dynamic_message.h"
+		$File	"src\google\protobuf\extension_set.h"
+		$File	"src\google\protobuf\generated_message_reflection.h"
+		$File	"src\google\protobuf\generated_message_util.h"
+		$File	"src\google\protobuf\message.h"
+		$File	"src\google\protobuf\message_lite.h"
+		$File	"src\google\protobuf\reflection_ops.h"
+		$File	"src\google\protobuf\repeated_field.h"
+		$File	"src\google\protobuf\service.h"
+		$File	"src\google\protobuf\text_format.h"
+		$File	"src\google\protobuf\unknown_field_set.h"
+		$File	"src\google\protobuf\wire_format.h"
+		$File	"src\google\protobuf\wire_format_lite.h"
+		$File	"src\google\protobuf\wire_format_lite_inl.h"
+		$File	"src\google\protobuf\compiler\importer.h"
+		$File	"src\google\protobuf\compiler\parser.h"
+		$File	"src\google\protobuf\io\coded_stream.h"
+		$File	"src\google\protobuf\io\coded_stream_inl.h"
+		$File	"src\google\protobuf\io\gzip_stream.h"
+		$File	"src\google\protobuf\io\printer.h"
+		$File	"src\google\protobuf\io\tokenizer.h"
+		$File	"src\google\protobuf\io\zero_copy_stream.h"
+		$File	"src\google\protobuf\io\zero_copy_stream_impl.h"
+		$File	"src\google\protobuf\io\zero_copy_stream_impl_lite.h"
+		$File	"src\google\protobuf\stubs\common.h"
+		$File	"src\google\protobuf\stubs\hash.h"
+		$File	"src\google\protobuf\stubs\map-util.h"
+		$File	"src\google\protobuf\stubs\once.h"
+		$File	"src\google\protobuf\stubs\stl_util-inl.h"
+		$File	"src\google\protobuf\stubs\strutil.h"
+		$File	"src\google\protobuf\stubs\substitute.h"
+	}
+
+	$Folder	"Source Files"
+	{
+		$File	"src\google\protobuf\descriptor.cc"
+		$File	"src\google\protobuf\descriptor.pb.cc"
+		$File	"src\google\protobuf\descriptor_database.cc"
+		$File	"src\google\protobuf\dynamic_message.cc"
+		$File	"src\google\protobuf\extension_set.cc"
+		$File	"src\google\protobuf\extension_set_heavy.cc"
+		$File	"src\google\protobuf\generated_message_reflection.cc"
+		$File	"src\google\protobuf\generated_message_util.cc"
+		$File	"src\google\protobuf\message.cc"
+		$File	"src\google\protobuf\message_lite.cc"
+		$File	"src\google\protobuf\reflection_ops.cc"
+		$File	"src\google\protobuf\repeated_field.cc"
+		$File	"src\google\protobuf\service.cc"
+		$File	"src\google\protobuf\text_format.cc"
+		$File	"src\google\protobuf\unknown_field_set.cc"
+		$File	"src\google\protobuf\wire_format.cc"
+		$File	"src\google\protobuf\wire_format_lite.cc"
+		$File	"src\google\protobuf\compiler\importer.cc"
+		$File	"src\google\protobuf\compiler\parser.cc"
+		$File	"src\google\protobuf\io\coded_stream.cc"
+		$File	"src\google\protobuf\io\gzip_stream.cc"
+		$File	"src\google\protobuf\io\printer.cc"
+		$File	"src\google\protobuf\io\tokenizer.cc"
+		$File	"src\google\protobuf\io\zero_copy_stream.cc"
+		$File	"src\google\protobuf\io\zero_copy_stream_impl.cc"
+		$File	"src\google\protobuf\io\zero_copy_stream_impl_lite.cc"
+		$File	"src\google\protobuf\stubs\common.cc"
+		$File	"src\google\protobuf\stubs\hash.cc"
+		$File	"src\google\protobuf\stubs\once.cc"
+		$File	"src\google\protobuf\stubs\structurally_valid.cc"
+		$File	"src\google\protobuf\stubs\strutil.cc"
+		$File	"src\google\protobuf\stubs\substitute.cc"
+	}
+}

@@ -1,0 +1,3 @@
+https://github.com/DLTcollab/sse2neon
+2272251cc3ad9cba8b8c47c4065811cfb396b802
+License: MIT (see sse2neon/LICENSE)
