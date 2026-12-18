@@ -1,0 +1,16 @@
+"VertexLitGeneric"
+{
+	"$baseTexture"	"models\weapons\v_models\v_echo/puntgun_off"
+
+//	"$bumpmap"	"models\weapons\v_models\v_echo\echo_n"
+	"$bumpmap" "models/blank_normal"
+	"$phong" "1"
+
+	"$lightwarptexture"	"models\lightwarps\puntgun_lightwarp"
+	"$phongfresnelranges"	"[5 1 2]"
+	"$phongexponenttexture"	"models\weapons\v_models\v_echo\echo_s"
+
+	"$phongboost"	"1"	
+
+//	"$selfillum"	1
+}
