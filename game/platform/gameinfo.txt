@@ -1,0 +1,22 @@
+"GameInfo"
+{
+	game 		"PUNT"
+	title 		"PUNT"
+	GameData	"base.fgd"
+	gamelogo 	0
+
+	SupportsDX8     0
+	SupportsXbox360 0
+
+	FileSystem
+	{
+		SteamAppId				507500
+		ToolsAppId				530910
+
+		SearchPaths
+		{
+			Game				|gameinfo_path|.
+		}
+	}
+}
+

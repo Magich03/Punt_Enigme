@@ -1,0 +1,9 @@
+"lang" 
+{ 
+"Language" "English" 
+"Tokens" 
+{ 
+"GameEventsSend"			"Send Event"
+"GameEventsFilter"			"Filter"
+} 
+}  
