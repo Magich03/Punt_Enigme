@@ -1,0 +1,8 @@
+"Patch"
+{
+	"include"		"materials\models\props_gameplay\laser_body.vmt"
+	"insert"
+	{
+		"$basetexture" "models\props_gameplay\laser_body_skin001"
+	}
+}

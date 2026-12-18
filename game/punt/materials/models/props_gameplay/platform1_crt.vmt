@@ -1,0 +1,8 @@
+"Patch"
+{
+	"include"		"materials\models\props_gameplay\platform_crt.vmt"
+	"insert"
+	{
+		"$basetexture" "models\props_gameplay\platform1"
+	}
+}
