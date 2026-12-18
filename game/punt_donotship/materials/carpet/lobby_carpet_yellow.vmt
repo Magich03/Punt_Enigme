@@ -1,0 +1,6 @@
+LightmappedGeneric
+{
+	$basetexture "carpet/lobby_carpet_placeholder_colorable"
+
+	$color "[1 0.65 0.22]"
+}
