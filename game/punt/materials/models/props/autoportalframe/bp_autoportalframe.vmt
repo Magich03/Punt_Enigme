@@ -1,0 +1,7 @@
+"vertexlitgeneric"
+{
+	"$basetexture" "propper/bp_autoportalframe"
+	"$surfaceprop" "glass"
+	"$selfillum" 1
+	"%keywords" "portal"
+}

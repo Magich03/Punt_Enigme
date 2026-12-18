@@ -1,0 +1,11 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "models/props_vectech/vent"
+	"$phong" "1"
+	"$phongexponent" "31"
+	"$phongboost" "1"	
+	"$phongfresnelranges"	"[1 1 1]"
+	"$halflambert" "0"
+	"$bumpmap" "models/props_vectech/vent_n"
+
+}

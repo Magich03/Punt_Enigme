@@ -1,0 +1,5 @@
+VertexLitGeneric
+{
+	$basetexture "random/placeholder_white"
+	$surfaceprop Default
+}

@@ -1,0 +1,5 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dev/dev_orange"
+	"$surfaceprop" "Concrete"
+}

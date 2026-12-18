@@ -1,0 +1,11 @@
+"VertexLitGeneric"
+{
+	// krzno usanke
+	"$basetexture"			"VGUI/white"
+	"$color2"				"[0.33 0.31 0.28]"
+	"$detail"				"models/characters/punt_char_detail_hair"
+	"$detailscale"			"10"
+	"$detailblendfactor"	"1.6"
+	"$lightwarptexture"		"models/characters/punt_char_lightwarp"
+	"$nocull"				"1"
+}

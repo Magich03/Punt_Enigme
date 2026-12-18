@@ -1,0 +1,7 @@
+VertexLitGeneric
+{
+	$basetexture "models/moddb_prepromo/paper"
+	$surfaceprop Paper
+
+	$nocull 1
+}

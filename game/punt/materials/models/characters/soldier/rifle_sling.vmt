@@ -1,0 +1,8 @@
+"VertexLitGeneric"
+{
+	"$basetexture"			"VGUI/white"
+	"$color2"				"[0.33 0.31 0.21]"
+	"$detail"				"models/characters/punt_char_detail_cloth"
+	"$detailscale"			"20"
+	"$detailblendfactor"	"0.7"
+}

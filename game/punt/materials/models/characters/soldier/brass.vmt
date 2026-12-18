@@ -1,0 +1,14 @@
+"VertexLitGeneric"
+{
+	// mesingana dugmad i kopca
+	"$basetexture"			"VGUI/white"
+	"$color2"				"[0.42 0.33 0.14]"
+	"$detail"				"models/characters/punt_char_detail_leather"
+	"$detailscale"			"4"
+	"$detailblendfactor"	"0.5"
+	"$lightwarptexture"		"models/characters/punt_char_lightwarp"
+	"$phong"				"1"
+	"$phongexponent"		"30"
+	"$phongboost"			"2"
+	"$phongfresnelranges"	"[0.6 0.8 1]"
+}

@@ -1,0 +1,10 @@
+"VertexLitGeneric"
+{
+	// AK - drveni kundak (originalna Punt tekstura)
+	"$basetexture"			"wood/lobby_wood_diffuse"
+	"$color2"				"[0.62 0.36 0.22]"
+	"$phong"				"1"
+	"$phongexponent"		"12"
+	"$phongboost"			"0.5"
+	"$phongfresnelranges"	"[0.4 0.8 1]"
+}

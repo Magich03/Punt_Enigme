@@ -1,0 +1,10 @@
+"VertexLitGeneric"
+{
+	// AK - celik (originalna Punt tekstura)
+	"$basetexture"			"Metal/metalwall_light_diffuse"
+	"$color2"				"[0.2 0.2 0.21]"
+	"$phong"				"1"
+	"$phongexponent"		"35"
+	"$phongboost"			"1.2"
+	"$phongfresnelranges"	"[0.4 0.8 1]"
+}

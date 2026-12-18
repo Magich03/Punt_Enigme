@@ -1,0 +1,21 @@
+"VertexlitGeneric"
+{
+	"$basetexture" 			"models/characters/lobbylady/lobbylady_pants"
+	"$bumpmap" 				"models/characters/lobbylady/lobbylady_pants_n"
+	"$envmap"				"env_cubemap"
+	"$envmaptint"			"[ .05 .04 .04]"
+	"$envmapblurlevel"		"0.8"
+
+	"$phong"				"1"
+	"$phongexponent"		"6"
+	"$phongboost"			"0.02"
+	"$phongfresnelranges"	"[1.0 0.5 0.0]"
+
+	"$rimlight"				"1"
+	"$rimlightexponent"		"2"
+	"$rimlightboost"		"0.2"
+
+	"$detail"				"models/characters/punt_char_detail_leather"
+	"$detailscale"			"10"
+	"$detailblendfactor"	"0.42"
+}
