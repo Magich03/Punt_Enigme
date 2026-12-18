@@ -1,0 +1,11 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "glass/glass_clear_tube"
+	"$surfaceprop" "glass"
+	"%keywords" "punt glass"
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[.20 .30 .35]"
+//	"$additive" "1"
+	"$translucent" 1
+//	"$nocull" "1"
+}

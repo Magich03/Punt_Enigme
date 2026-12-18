@@ -1,0 +1,19 @@
+Refract
+{
+	$surfaceprop Glass
+
+	$refract 1
+	$normalmap "glass/rainstuff_normal"
+	$refractamount 0.1
+	$bluramount 2
+
+	Proxies
+	{
+		TextureScroll
+		{
+			texturescrollvar "$bumpTransform"
+			texturescrollRate 0.01
+			texturescrollangle 270.00
+		}
+	}
+}

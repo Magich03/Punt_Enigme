@@ -1,0 +1,17 @@
+"Refract"
+{
+ 	"$model" 1
+	"$refractamount" ".025"
+ 	"$bluramount" "1"
+	"$REFRACTTINT" "{255 233 155}"
+	"$scale" "[1 1]"
+	"%keywords" "punt glass"
+	"$refracttinttexture" "glass/glasswindow007a"
+	"$dudvmap" "glass/obs_glass_refract"
+	"$normalmap" "glass/obs_glass_refract"
+	"$surfaceprop" "glass"
+	"$envmap" "env_cubemap"
+	"$envmapcontrast" "1"
+	"$envmapsaturation" "[1 1 1]"
+	"$envmaptint" "[.71 .79 .85]"
+}

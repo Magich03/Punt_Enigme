@@ -1,0 +1,6 @@
+LightmappedGeneric
+{
+$baseTexture "lights/light_labroom_fluoresent01"
+$selfillum 1
+$surfaceprop glass
+}

@@ -1,0 +1,11 @@
+"LightmappedGeneric"
+{
+	"$basetexture"		"glass/glass_clear"
+	"$surfaceprop"		"glass"
+	"%keywords"		"punt glass"
+	"$envmap"		"env_cubemap"
+	"$envmaptint"		"[.20 .30 .35]"
+	//"$additive"		"1"	//darken too
+	"$translucent"		"1"
+	"$envmapsaturation"	"0"	//gameplay+graphics+art
+}

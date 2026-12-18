@@ -1,0 +1,21 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "fields/green_field"
+	"$normalmap" "effects/cleanser_n"
+	"$dudvmap" "effects/cleanser_d"
+	"$additive" 1
+	"$alphatest" 1
+	"$translucent" 1
+
+	Proxies
+		{
+			TextureScroll
+			{
+				texturescrollvar $bumpTransform
+				texturescrollrate 0.08
+				texturescrollangle 320.00
+			}
+		}
+
+
+}

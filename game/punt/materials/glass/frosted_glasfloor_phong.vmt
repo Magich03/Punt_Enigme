@@ -1,0 +1,15 @@
+LightmappedGeneric
+{
+	$basetexture "glass/frosted_glasfloor_phongd"
+	$bumpmap "glass/frosted_glasfloor_normal"
+	$surfaceprop Glass
+
+	$additive 1
+
+	$normalmapalphaenvmapmask 1
+
+	$phong 1
+	$phongexponent 128
+	$phongamount "[2 2 2 1]"
+	$phongmaskcontrastbrightness "[1.39 1]"
+}

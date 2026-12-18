@@ -1,0 +1,11 @@
+UnlitGeneric
+{
+	"$basetexture" "vgui/white"
+	"Proxies"
+	{
+		"MovieRT"
+		{
+			// Optional "moviename" selects a particular screen.
+		}
+	}
+}

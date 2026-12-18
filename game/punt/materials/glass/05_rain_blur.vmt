@@ -1,0 +1,20 @@
+Refract
+{
+	$surfaceprop Glass
+
+	$envmap "env_cubemap"
+	$envmaptint "[0.80 0.80 0.80]"
+
+	$refract 1
+	//$normalmap "glass/05_rain_normal"
+	//$normalmap2 "glass/05_rain_normal_layer2"
+	$refractamount 0.3
+
+	%tooltexture "glass/05_rain_blur_texture"
+
+	$refractmask "glass/05_rain_blur_texture"
+	$separableblur 1
+	$separableblurintensity 1.0
+
+
+}

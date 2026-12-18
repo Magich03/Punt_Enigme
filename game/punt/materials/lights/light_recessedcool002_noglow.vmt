@@ -1,0 +1,7 @@
+UnlitGeneric
+{
+	$basetexture "lights/light_recessedcool002"
+	$surfaceprop Glass
+
+	%keywords "portal"
+}

@@ -1,0 +1,18 @@
+UnlitGeneric
+{
+	$additive 1
+
+	$color "[0.08 0.36 0.37]"
+
+	Proxies
+	{
+		GaussianNoise
+		{
+			mean 0.7
+			halfWidth 0.05
+			minVal 0.5
+			maxVal 0.9
+			resultVar "$alpha"
+		}
+	}
+}

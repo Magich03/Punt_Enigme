@@ -1,0 +1,7 @@
+"patch"
+{
+	"include" "materials/glass/glass_clear.vmt"
+	"insert"
+	{
+	}
+}

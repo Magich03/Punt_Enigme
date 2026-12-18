@@ -1,0 +1,16 @@
+Refract
+{
+	$surfaceprop Glass
+
+	$envmap "env_cubemap"
+	$envmaptint "[0.82 0.82 0.82]"
+
+	$refract 1
+	$refracttinttexture "glass/obs_test"
+
+	%tooltexture "glass/obs_test"
+
+	$refractmask "glass/obs_test"
+	$separableblur 1
+	$separableblurintensity 1.0
+}

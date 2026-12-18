@@ -1,0 +1,6 @@
+"unlitgeneric"
+{
+	"$basetexture" "lights\bts_light"
+	"$reflectivity" "[0 0 0]"
+	"%keywords" "punt"
+}

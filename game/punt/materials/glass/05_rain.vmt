@@ -1,0 +1,35 @@
+Refract
+{
+	$surfaceprop Glass
+
+	$envmap "env_cubemap"
+	$envmaptint "[0.80 0.80 0.80]"
+
+	$refract 1
+	$normalmap "glass/05_rain_normal"
+	$normalmap2 "glass/05_rain_normal_layer2"
+	$refractamount 0.3
+
+	%tooltexture "glass/05_rain_blur_texture"
+
+	$refractmask "glass/05_rain_blur_texture"
+	$separableblur 1
+	$separableblurintensity 1.0
+
+	Proxies
+	{
+		TextureScroll
+		{
+			texturescrollvar "$bumpTransform"
+			texturescrollRate 0.014
+			texturescrollangle 270.00
+		}
+
+		TextureScroll
+		{
+			texturescrollvar "$bumpTransform2"
+			texturescrollRate 0.004
+			texturescrollangle 270.00
+		}
+	}
+}

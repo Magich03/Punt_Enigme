@@ -1,0 +1,19 @@
+"Refract"
+{	
+	"$model" 0
+
+	$normalmap "glass/05_rain_normal_layer2"
+	$refractamount 0.3
+
+	"$surfaceprop" "glass"
+	
+	Proxies
+	{
+		TextureScroll
+		{
+			texturescrollvar "$bumpTransform"
+			texturescrollRate 0.004
+			texturescrollangle 270.00
+		}
+	}
+}

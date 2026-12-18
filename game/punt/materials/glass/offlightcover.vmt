@@ -1,0 +1,8 @@
+UnlitGeneric
+{
+	"$basetexture"	"glass\offlightcover_punt"
+	"$surfaceprop"	"glass"
+	"$envmap"	"env_cubemap"
+	"$envmapmask"	"glass\offlightcover_punt_ref"
+	"$translucent"	"1"
+}

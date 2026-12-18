@@ -1,0 +1,9 @@
+Refract
+{
+	$surfaceprop Glass
+
+	$refract 1
+	$normalmap "glass/rainstuff_nostreak_normal"
+	$refractamount 0.1
+	$bluramount 2
+}

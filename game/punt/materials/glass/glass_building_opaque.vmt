@@ -1,0 +1,19 @@
+LightmappedGeneric
+{
+	$basetexture "glass/glass_building_opaque"
+
+	$envmap "env_cubemap"
+	$basealphaenvmapmask 1
+	$envmaptint "[0.32 0.32 0.32]"
+	$envmaplightscale 0.45
+	$envmaplightscaleminmax "[0 1]"
+	
+	$bumpmap "dev/flat_normal"
+	
+	$phong 1
+	$basemapalphaphongmask 1
+	
+	$phongexponent 500
+	$phongmaskcontrastbrightness "[4.25 1.65]"
+	$phongamount "[10 10 10 1]"
+}

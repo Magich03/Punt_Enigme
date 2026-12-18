@@ -1,0 +1,8 @@
+"lightmappedgeneric"
+{
+	"$additive" "1"
+	"$basetexture" "glass/harmonics_glass_icon_white"
+	"$surfaceprop" "glass"
+	"$translucent" "1"
+	"%keywords" "punt harmonics glass icon"
+}

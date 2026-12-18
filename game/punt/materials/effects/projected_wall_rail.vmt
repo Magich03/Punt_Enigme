@@ -1,0 +1,27 @@
+//"UnlitTwoTexture"
+//"Modulate"
+"UnlitGeneric"
+{
+	"$baseTexture"  "effects/projected_wall_rail_mips/projected_wall_rail_mip0"
+//	"$Texture2" "effects/bluelaser1_smoke"
+	"$nocull" "1"	
+	"$nodecal" "1"
+	"$additive" "1"
+	"$no_fullbright" 1
+	"$model" "1"
+	"$nofog" "1"
+	
+	"!srgb?$color" "[.5 .5 .5]"
+
+	"Proxies"
+	{
+		"Sine"
+		{
+			"sineperiod"	.1
+			"sinemin"	".8"
+			"sinemax"	"1.0"
+			"resultVar"	"$alpha"
+		}
+
+	}
+}

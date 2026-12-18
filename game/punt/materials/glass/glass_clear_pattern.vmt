@@ -1,0 +1,21 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "glass/glass_clear_pattern"
+	"$bumpmap" "glass/glass_clear_pattern_normal"
+	"$surfaceprop" "glass"
+	"%keywords" "punt glass"
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[.20 .30 .35]"
+	"$additive" "1"
+	"$translucent" 1
+	"$nocull" "1"
+
+	"$normalmapalphaenvmapmask" "1"
+
+	"$phong" "1"
+	"$phongexponent" "400"
+	"$phongamount" "[2 2 2 1]"
+	"$phongmaskcontrastbrightness" "[0.001 5]"
+	//"$phongbasetint" "1"
+
+}

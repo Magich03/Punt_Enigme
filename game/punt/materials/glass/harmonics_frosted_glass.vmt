@@ -1,0 +1,14 @@
+"Refract"
+{	
+	"$model" 0
+
+	"$SEPARABLEBLUR" "1"
+	"$SeparableBlurIntensity" "1.0"
+	"$RefractMask" "glass/harmonics_frosted_glass"
+	"$USEOVERLAYMASKSAMETRANSFORMASBUMP" "1"
+	"$refractamount" ".025"
+	"$REFRACTTINTTEXTURE"	"glass/harmonics_frosted_glass"
+
+	"%tooltexture" "glass/harmonics_frosted_glass"
+	"$surfaceprop" "glass"
+}
