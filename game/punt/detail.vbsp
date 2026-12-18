@@ -1,0 +1,17 @@
+detail
+{
+	"punt_grass"
+	{
+		"density" "1600"
+		
+		"Group1"
+		{	
+			"Model1"
+			{
+				"model"			"models/path_to_whatever.mdl"
+			}
+		}
+	}
+}
+
+	

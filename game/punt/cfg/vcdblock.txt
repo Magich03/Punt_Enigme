@@ -1,0 +1,19 @@
+VcdBlock
+{
+    toolwindow
+    {
+        bounds "0.5000000000 0.4717741907 0.5000000000 0.5000000000"
+        windows
+        {
+            panel "properties"
+        }
+    }
+    toolwindow
+    {
+        bounds "0.0000000000 0.0282258056 0.5000000000 0.9717741609"
+        windows
+        {
+            panel "entityreport"
+        }
+    }
+}

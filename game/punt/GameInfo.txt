@@ -1,0 +1,22 @@
+"GameInfo"
+{
+	game		"PUNT"
+	title		"PUNT"
+	GameData	"punt_editor.fgd"
+	gamelogo	1
+	PuntStaticPropLighting	1
+	SupportsDX8	0
+	SupportsXbox360	0
+	InstancePath	"|gameinfo_path|../sdk_content/maps/instances"
+	FileSystem
+	{
+		SteamAppId	507500
+		ToolsAppId	530910
+		SearchPaths
+		{
+			Game		|gameinfo_path|.
+			Game		|gameinfo_path|../punt_donotship
+			platform	|gameinfo_path|../platform
+		}
+	}
+}
