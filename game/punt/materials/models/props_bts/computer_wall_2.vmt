@@ -1,0 +1,13 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_bts/computer_wall_2_diffuse"
+	$bumpmap "models/props_bts/computer_wall_2_normal"
+	$surfaceprop Metal
+
+	$phong 1
+	$phongexponenttexture "models/props_bts/computer_wall_2_exponent"
+	$phongfresnelranges "[0.5 0.75 1]"
+	$phongboost 0.75
+
+	$blendtintbybasealpha 1
+}

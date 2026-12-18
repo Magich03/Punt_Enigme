@@ -1,0 +1,13 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/props_bts/desktop_computer"
+	"$surfaceprop" "MetalPanel"
+	"$phong" "1"
+	"$bumpmap" "models/props_bts/desktop_computer_n"
+	"$basemapluminancephongmask" "1"
+	"$phongexponent" "80"
+	"$phongboost" ".67"
+	"$phongfresnelranges" "[1 1 1]"
+	"$selfillum" "1"
+	"$softwareskin" "1"
+}

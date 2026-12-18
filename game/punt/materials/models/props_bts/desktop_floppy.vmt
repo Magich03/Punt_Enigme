@@ -1,0 +1,45 @@
+VertexLitGeneric
+{
+	//"$color2" "{117 158 240}"
+	"$basetexture" "models/props_bts/desktop_floppy"
+	"$bumpmap" "models/props_bts/desktop_floppy_n"
+	"$phong" "1"
+	"$phongexponent" "1020"
+	"$phongboost" "4"
+	"$phongfresnelranges" "[ .2 .5 1 ]"
+	"$softwareskin" "1"
+	"$envmap" "ENV_CUBEMAP"
+	"$envmaptint" "[ 1 1 .875 ]"
+	//"$envmaptint" "[ 8 8 7 ]"
+	"$envmapblurlevel" ".5"
+	//"$basealphaenvmapmask" "1"
+	//"$envmapanisotropy" "1"
+	//"$envmapanisotropyscale" "1"
+	"$normalmapalphaenvmapmask" "1"
+	
+	//$envmapmask models/props_bts/desktop_floppy_tint
+	//"$tintmasktexture" "models/props_bts/desktop_floppy_tint"
+	//"$envmapmaskintintmasktexture" "1"
+	//"$decaltexture" "models/props_bts/desktop_floppy_overlay"
+	//"$decalblendmode" "0"
+	"$detail" "models/props_bts/desktop_floppy_overlay"
+		//56.594432 megabytes
+		//452,755,456 bits
+		//8% of a CD
+	//"$detailblendmode" "2"
+	//"$detailscale" "1"
+	//"$detailtint" "[ 0 0 1 ]"
+	"$detailscale" "[ .25 2 ]"
+	"$detailtexturetransform" "center .5 .5 scale 1 1 rotate 0 translate 0 -.125"
+	$blendtintbybasealpha 1
+	//$detailframe 3
+	//$3 3
+	//Proxies
+	//{
+	//EntityRandom
+	//{
+	//scale $3
+	//resultVar $detailframe
+	//}
+	//}
+}
