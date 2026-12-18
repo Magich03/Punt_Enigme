@@ -1,0 +1,15 @@
+"VertexLitGeneric"
+{
+	"$basetexture"		"models/props_gameplay/chamberdoor_glass_frame"
+	"$surfaceprop"		"metal"
+	"$envmap"		"ENV_CUBEMAP"
+	"$basealphaenvmapmask"	"1"
+	"$phong"			"1"
+	"$phongboost"		"1"
+	"$phongfresnelranges"	"[1 .7 .3]"
+	"$envmaptint"		"[ .1 .1 .1 ]"
+	"$envmapconstrast"	"1"
+	"$softwareskin"		"1"
+
+	//"Dont Touch My Shit"	"Motherfucker"
+}

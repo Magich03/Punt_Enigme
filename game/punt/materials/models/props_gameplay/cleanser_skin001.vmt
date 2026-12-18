@@ -1,0 +1,8 @@
+"Patch"
+{
+	"include"		"materials\models\props_gameplay\cleanser.vmt"
+	"insert"
+	{
+		"$basetexture" "models\props_gameplay\cleanser_skin001"
+	}
+}
