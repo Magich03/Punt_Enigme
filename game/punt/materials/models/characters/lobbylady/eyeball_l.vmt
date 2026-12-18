@@ -1,0 +1,19 @@
+"EyeRefract"
+{
+	"$Iris"					"models/characters/lobbylady/eyeball"	// Iris color in RGB with cornea noise in A
+	"$bumpmap" 				"models/characters/lobbylady/eyeball_n"
+	"$lightwarptexture"		"models/characters/punt_char_lightwarp"
+	"$envmap"				"env_cubemap"
+
+	"$AmbientOcclTexture"	"Engine\eye-extra"		// Ambient occlusion in RGB, A unused
+	"$CorneaTexture"		"Engine\eye-cornea"		// Special texture that has 2D cornea normal in RG and other data in BA
+	"$EyeballRadius"		"0.57"					// Default 0.5
+	"$AmbientOcclColor"		"[ 0.33 0.33 0.33 ]"	// Default 0.33, 0.33, 0.33
+	"$Dilation"				"0.5"					// Default 0.5
+	"$ParallaxStrength"		"0.25"        			// Default 0.25
+	"$CorneaBumpStrength"	"1.0"					// Default 1.0
+	"$glossiness"			"4"
+
+	"$RaytraceSphere"		"1"						// Default 1 - Enables raytracing in the pixel shader to make the eyeball look round
+	"$SphereTexkillCombo"	"1"						// Default 1 - Enables killing pixels that don't ray-intersect the sphere
+}

@@ -1,0 +1,10 @@
+LightmappedGeneric
+{
+	$basetexture "metal/window_frame_brush_diffuse"
+	$surfaceprop Metal
+
+	$envmap "env_cubemap"
+	$basealphaenvmapmask 1
+	$envmaptint "[0.5 0.5 0.5]"
+	$envmapblurlevel "0.3"
+}

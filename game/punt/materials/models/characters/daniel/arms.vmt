@@ -1,0 +1,26 @@
+VertexLitGeneric
+{
+	"$basetexture"				"models/characters/daniel/arms_d"
+	"$bumpmap"					"models/characters/daniel/arms_n"
+	"$envmap"					"env_cubemap"
+	"$envmaptint"				"[0.5 0.5 0.5]"
+	"$normalmapalphaenvmapmask"	"1"
+	"$envmapblurlevel"			"0.76"
+
+	"$phong"					"1"
+	"$phongboost"				"1"
+	"$phongfresnelranges"		"[1.0 0.5 0.0]"
+	"$basemapalphaphongmask"	"1"
+	"$phongexponenttexture"		"models/characters/daniel/arms_phongExp"
+
+	"$rimlight"					"1"
+	"$rimlightexponent"			"1"
+	"$rimlightboost"			"1"
+	"$rimmask"					"1"
+
+	"$lightwarptexture"			"models/characters/punt_char_lightwarp"
+
+	"$detail"					"models/characters/punt_char_detail_skin"
+	"$detailscale"				"30"
+	"$detailblendfactor"		"2"
+}

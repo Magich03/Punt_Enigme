@@ -1,0 +1,18 @@
+LightmappedGeneric
+{
+	$basetexture "metal/windowframe_diffuse"
+	$bumpmap "metal/windowframe_normal"
+	$surfaceprop Metal
+
+	$envmap "env_cubemap"
+	$normalmapalphaenvmapmask 1
+	$envmaplightscale 0.8
+	$envmaplightscaleminmax "[0 1]"
+
+	$phong 1
+	$phongexponent 8
+	$phongamount "[1.5 1.5 1.5 1]"
+	$phongmaskcontrastbrightness "[2 1.5]"
+
+	$envmapblurlevel 0.5
+}

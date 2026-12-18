@@ -1,0 +1,14 @@
+"VertexLitGeneric"
+{
+	"$basetexture"				"VGUI/white"
+	"$bumpmap" 					"models/characters/daniel/body_misc_tabs_n"
+	"$color"					"[0.2 0.2 0.2]"
+	"$envmap"					"env_cubemap"
+	"$envmaptint"				"[0.22 0.22 0.22]"
+	"$normalmapalphaenvmapmask"	"1"
+
+	"$phong"					"1"
+	"$phongexponent"			"65"
+	"$phongboost"				"0.4"
+	"$phongfresnelranges"		"[2 1 5]"
+}

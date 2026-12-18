@@ -1,0 +1,8 @@
+VertexLitGeneric
+{
+	$basetexture "metal/rail_light"
+	$surfaceprop Metal
+
+	$selfillum 1
+	$selfillumtint "[0.50 0.50 0.50]"
+}

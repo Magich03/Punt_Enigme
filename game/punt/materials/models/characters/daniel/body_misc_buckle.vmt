@@ -1,0 +1,15 @@
+"VertexLitGeneric"
+{
+	"$basetexture"				"VGUI/white"
+	"$bumpmap"					"models/characters/daniel/body_misc_buckle_n"
+	"$color"					"[0.25 0.25 0.25]"
+	"$envmap"					"env_cubemap"
+	"$normalmapalphaenvmapmask"	"1"
+	"$envmaptint"				"[0.05 0.05 0.05]"
+	"$envmapblurlevel"			"0.55"
+
+	"$phong"					"1"
+	"$phongfresnelranges"		"[2 1 5]"
+	"$phongexponent"			"55"
+	"$phongboost"				"0.2"
+}

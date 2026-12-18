@@ -1,0 +1,12 @@
+VertexLitGeneric
+{
+	$basetexture "metal/nthx_metalbrightfloor_diffuse"
+	$bumpmap "metal/nthx_metalbrightfloor_normal"
+	$surfaceprop Metal
+
+	$envmap "env_cubemap"
+	$normalmapalphaenvmapmask 1
+	$envmaptint "[0.35 0.35 0.35]"
+
+	$envmapblurlevel 0.57
+}
