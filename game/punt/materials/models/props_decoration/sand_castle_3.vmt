@@ -1,0 +1,10 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_decoration/sand_castle_3_diffuse"
+	$bumpmap "models/props_decoration/sand_castle_3_normal"
+	$surfaceprop Sand
+
+	$detail "detail/perlinnoise"
+	$detailscale 11
+	$detailblendfactor 0.32
+}

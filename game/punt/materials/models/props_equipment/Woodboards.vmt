@@ -1,0 +1,19 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_equipment/woodboards_diffuse"
+	$bumpmap "models/props_equipment/woodboards_normal"
+	$surfaceprop Wood
+
+	$envmap "env_cubemap"
+	$basealphaenvmapmask 1
+	$envmaptint "[0.28 0.28 0.28]"
+	$envmapcontrast 0.5
+
+	$phong 1
+	$phongfresnelranges "[0.5 0.75 1]"
+	$phongexponent 7
+	$phongboost 0.51
+	$basemapalphaphongmask 1
+
+	$envmapblurlevel 0.55
+}

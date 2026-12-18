@@ -1,0 +1,10 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_decoration/mug_diffuse"
+	$surfaceprop Metal
+
+	$envmap "env_cubemap"
+	$envmaptint "[0.40 0.40 0.40]"
+
+	$envmapblurlevel 0.45
+}
