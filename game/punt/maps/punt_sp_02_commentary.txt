@@ -1,0 +1,33 @@
+"Entities"
+{
+	"entity"
+	{
+		"classname" "point_commentary_node"
+		"targetname" "02.1_Commentary"
+		"origin" "79.4400024414 -944.7600097656 60.6300010681"
+		"angles" "0 -179.6499938965 0"
+		"precommands" ""
+		"postcommands" ""
+		"commentaryfile" "#commentary\02.1.wav"
+		"viewtarget" ""
+		"viewposition" ""
+		"prevent_movement" 0
+		"speakers" "Tristan Halcomb"
+		"synopsis" "Test"
+	}
+	"entity"
+	{
+		"classname" "point_commentary_node"
+		"targetname" "02.3_Commentary"
+		"origin" "738.8200073242 1240.2099609375 87.8600006104"
+		"angles" "0 90.3700027466 0"
+		"precommands" ""
+		"postcommands" ""
+		"commentaryfile" "#commentary\02.3.wav"
+		"viewtarget" ""
+		"viewposition" ""
+		"prevent_movement" 0
+		"speakers" "Tristan Halcomb"
+		"synopsis" "Test"
+	}
+}

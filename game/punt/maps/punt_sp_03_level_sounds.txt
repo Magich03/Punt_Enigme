@@ -1,0 +1,7 @@
+"PUNT.ElevatorDing"
+{
+	"channel"		"CHAN_ITEM"
+	"volume"		"0.0"
+	"soundlevel"	"SNDLVL_85dB"
+	"wave"			"common/null.wav"
+}
