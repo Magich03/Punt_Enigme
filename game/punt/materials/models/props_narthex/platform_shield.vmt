@@ -1,0 +1,12 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_narthex/platform_shield_diffuse"
+	$bumpmap "models/props_narthex/platform_shield_normal"
+	$surfaceprop Metal
+
+	$envmap "env_cubemap"
+	$basealphaenvmapmask 1
+	$envmaptint "[0.70 0.70 0.70]"
+
+	$envmapblurlevel 0.55
+}
