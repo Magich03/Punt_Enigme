@@ -181,5 +181,12 @@ thirdparty/vphysics-jolt/joltphysics/src/Build/*
 !materialsystem/stdshaders/fxctmp9/
 materialsystem/stdshaders/fxctmp9/*
 !materialsystem/stdshaders/fxctmp9/*.inc
+!materialsystem/stdshaders/vshtmp9/
+materialsystem/stdshaders/vshtmp9/*
+!materialsystem/stdshaders/vshtmp9/*.inc
+!thirdparty/protobuf-2.3.0/src/google/protobuf/descriptor.pb.*
+!thirdparty/protobuf-2.3.0/src/google/protobuf/compiler/plugin.pb.*
 !devtools/cmake/**/*
 !devtools/python/**/*
+devtools/cmake/bin/*.exe
+devtools/python/*.exe

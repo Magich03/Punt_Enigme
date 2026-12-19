@@ -181,6 +181,32 @@ def connect_dependencies(projects, update_paths=None):
         write_project(tree,path)
 
 
+def check_files(projects):
+    """Stop if a project uses a file that neither exists nor is written by a build step."""
+    files,outputs=[],set()
+    for name,rel,_ in projects:
+        path=SRC/rel.replace('\\','/')
+        if path.resolve().is_relative_to(SRC/'build'): continue
+        root=ET.parse(path).getroot()
+        for step in root.iter(tag('CustomBuild')):
+            for node in step.findall(tag('Outputs')):
+                values=(node.text or '').replace('%(Filename)',Path(step.get('Include','')).stem).split(';')
+                outputs.update(os.path.normcase(os.path.normpath(path.parent/value.strip())) for value in values if value.strip())
+        for kind in ('ClCompile','ClInclude','ResourceCompile','CustomBuild','MASM','Library'):
+            for item in root.iter(tag(kind)):
+                include=item.get('Include')
+                if not include or '$(' in include or '%(' in include: continue
+                excluded=[node.text for node in item.findall(tag('ExcludedFromBuild'))]
+                if excluded and all(value=='true' for value in excluded): continue
+                files.append((name,os.path.normpath(path.parent/include)))
+    missing={}
+    for name,file in files:
+        if not os.path.exists(file) and os.path.normcase(file) not in outputs: missing.setdefault(file,[]).append(name)
+    if missing:
+        for file,users in sorted(missing.items()): print(f'MISSING {os.path.relpath(file,SRC)} (used by {", ".join(sorted(set(users)))})')
+        raise SystemExit(f'ERROR: {len(missing)} source files are missing from this checkout.')
+
+
 def configure_libraries(platform):
     out = ROOT/'build'
     if platform=='x64':
@@ -215,7 +241,9 @@ def main():
     projects_to_generate=list(PROJECTS)
     if find_mfc(): projects_to_generate+=HAMMER
     else: print('WARNING: MFC (Visual Studio Installer: "C++ MFC for latest v143 build tools (x86 & x64)") nije instaliran - Hammer se preskace.')
-    subprocess.run([str(SRC/'devtools/bin/vpc.exe'),'/portal2','/f',*['+'+name for name in projects_to_generate],'/mksln','punt_vpc.sln','/nop4add'],cwd=SRC,check=True)
+    # Valve's prebuilt libraries are not in git: connect_dependencies replaces them with the projects
+    # that build them, so VPC must not reject them. check_files reports what is really missing.
+    subprocess.run([str(SRC/'devtools/bin/vpc.exe'),'/portal2','/f',*['+'+name for name in projects_to_generate],'/mksln','punt_vpc.sln','/nop4add','/nocheckfiles'],cwd=SRC,check=True)
     sln=SRC/'punt_vpc.sln'
     text=sln.read_text(encoding='utf-8-sig').replace('EndProjectProject(', 'EndProject\nProject(')
     projects=re.findall(r'^Project\([^\n]+\) = "([^"]+)", "([^"]+)", "({[^}]+})"',text,re.M)
@@ -226,6 +254,7 @@ def main():
     out=configure_libraries('Win32')
     win32=external_projects(out)
     connect_dependencies(projects+win32)
+    check_files(projects)
     write_solution(SRC/'punt.sln', projects+win32, 'Win32')
     write_debugger_settings()
     if args.platform!='Win32':
@@ -235,6 +264,7 @@ def main():
             x64.append((name,str(project.relative_to(SRC)),guid))
         x64.extend(external_projects(configure_libraries('x64')))
         update_references(x64)
+        check_files(x64)
         write_solution(SRC/'punt_win64.sln',x64,'x64')
         user=SRC/'launcher_main/launcher_main.vcxproj.user'
         settings=user.read_text().replace('|Win32','|x64').replace('punt.exe','punt_win64.exe')

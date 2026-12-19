@@ -3,10 +3,33 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 
 
-CMAKE = Path(__file__).resolve().parents[1] / 'cmake/bin/cmake.exe'
+VSWHERE = next((path for path in (Path(os.environ.get(name, '')) / 'Microsoft Visual Studio/Installer/vswhere.exe'
+                                  for name in ('ProgramFiles(x86)', 'ProgramFiles')) if path.is_file()), None)
+
+
+def find_cmake():
+    """The copy in devtools (its .exe is not in git), then the one in Visual Studio, then PATH."""
+    bundled = Path(__file__).resolve().parents[1] / 'cmake/bin/cmake.exe'
+    if bundled.is_file():
+        return str(bundled)
+    if VSWHERE:
+        found = subprocess.check_output([
+            str(VSWHERE), '-products', '*', '-sort', '-find',
+            'Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe', '-utf8'], encoding='utf-8-sig').splitlines()
+        if found:
+            return found[0]
+    installed = shutil.which('cmake')
+    if installed:
+        return installed
+    raise SystemExit('ERROR: CMake was not found. Add "C++ CMake tools for Windows" in the Visual Studio Installer, '
+                     'or install CMake from https://cmake.org/download/ and add it to PATH.')
+
+
+CMAKE = find_cmake()
 
 
 def generator_arguments(build_directory, platform):
@@ -25,9 +48,10 @@ def generator_arguments(build_directory, platform):
             raise RuntimeError(f'{cache} is not a Visual Studio {platform} cache; use a separate build directory.')
         return ['-G', generator, '-A', platform]
 
-    vswhere = Path(os.environ.get('ProgramFiles(x86)', 'C:/Program Files (x86)')) / 'Microsoft Visual Studio/Installer/vswhere.exe'
+    if not VSWHERE:
+        raise SystemExit('ERROR: vswhere.exe not found. Install Visual Studio with the Desktop C++ workload.')
     installations = json.loads(subprocess.check_output([
-        str(vswhere), '-products', '*', '-requires', 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64',
+        str(VSWHERE), '-products', '*', '-requires', 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64',
         '-format', 'json', '-utf8'], encoding='utf-8-sig'))
     generators = json.loads(subprocess.check_output([CMAKE, '-E', 'capabilities'], text=True))['generators']
     supported = {int(match[1]): entry['name'] for entry in generators

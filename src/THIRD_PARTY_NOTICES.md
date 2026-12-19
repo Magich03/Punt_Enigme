@@ -8,6 +8,6 @@ libmad by Underbit Technologies, Inc. (GPL 2.0 or later) is used by vaudio_mad. 
 
 The local Steam API runtime uses the user-provided Goldberg build in game/bin and game/bin/x64.
 
-The project generator uses an isolated CPython 3.14.7 runtime and a subset of its standard library. See devtools/python/LICENSE.txt.
+The project generator uses an installed Python 3.11 or newer. devtools/python contains parts of a CPython 3.14.7 runtime that it no longer uses; see devtools/python/LICENSE.txt.
 
 CMake 4.2.3 and its generator modules are distributed with their notices in devtools/cmake/doc/cmake and devtools/cmake/share/cmake-4.2/Licenses.
