@@ -1,0 +1,14 @@
+UnlitGeneric
+{
+	$basetexture "models/props_observatory/observatory_computer_screen_6"
+
+	Proxies
+	{
+		AnimatedTexture
+		{
+			animatedtexturevar $basetexture
+			animatedTextureFrameNumVar $frame
+			animatedTextureFrameRate 2
+		}
+	}
+}

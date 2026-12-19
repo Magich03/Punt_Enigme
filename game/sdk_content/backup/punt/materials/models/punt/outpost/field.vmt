@@ -1,0 +1,5 @@
+"VertexLitGeneric"
+{
+ "$basetexture" "models/punt/outpost/field"
+ "$halflambert" "1"
+}

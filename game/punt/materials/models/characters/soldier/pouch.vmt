@@ -1,0 +1,10 @@
+"VertexLitGeneric"
+{
+	// platnena torbica za okvire
+	"$basetexture"			"VGUI/white"
+	"$color2"				"[0.26 0.245 0.17]"
+	"$detail"				"models/characters/punt_char_detail_cloth"
+	"$detailscale"			"14"
+	"$detailblendfactor"	"0.9"
+	"$lightwarptexture"		"models/characters/punt_char_lightwarp"
+}

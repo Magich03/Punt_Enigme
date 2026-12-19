@@ -1,0 +1,20 @@
+VertexLitGeneric
+{
+	$BASETEXTURE "models/player/daniel/jumpsuit_diffuse"
+
+	"$phong" "1"
+	"$phongexponent" "6"
+	"$phongboost" "0.05"	
+	"$lightwarptexture" "models/characters/punt_char_lightwarp"
+	"$phongfresnelranges"	"[2 1 5]"
+	"$halflambert" "1"
+
+	// Rim lighting parameters
+	"$rimlight" "1"
+	"$rimlightexponent" "4"
+	"$rimlightboost" "1"
+
+	$detail	"models/characters/punt_char_detail_cloth"
+	$detailscale		15
+	$detailblendfactor	0.03
+}

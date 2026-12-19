@@ -1,0 +1,7 @@
+LightmappedGeneric
+{
+	$basetexture "overlays/harmonicslogo_black_overfuck"
+
+	$translucent 1
+	$decal 1
+}

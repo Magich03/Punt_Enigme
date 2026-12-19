@@ -1,0 +1,8 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_transition/interior_main_placeholder"
+
+	$detail "models/props_transition/train_bake/control_steer"
+	$detailblendmode 8
+	$detailscale 1
+}

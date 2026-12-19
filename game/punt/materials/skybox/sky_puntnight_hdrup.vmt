@@ -1,0 +1,7 @@
+UnlitGeneric
+{
+	"$hdrcompressedTexture" "skybox/sky_puntrain_hdrside"
+	$basetexture "skybox/sky_puntnight_up"
+
+	$nofog 1
+}

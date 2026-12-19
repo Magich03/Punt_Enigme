@@ -1,0 +1,6 @@
+LightmappedGeneric
+{
+	$basetexture "nature/rock_wall_diffuse"
+	$bumpmap "nature/rock_wall_normal"
+	$surfaceprop Rock
+}

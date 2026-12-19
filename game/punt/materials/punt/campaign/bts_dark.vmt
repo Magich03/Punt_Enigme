@@ -1,0 +1,6 @@
+"LightmappedGeneric"
+{
+    "$basetexture" "vgui/white"
+    "$color" "[0.055 0.073 0.085]"
+    "$surfaceprop" "Tile"
+}

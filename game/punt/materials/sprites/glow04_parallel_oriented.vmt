@@ -1,0 +1,14 @@
+Sprite
+{
+	"$basetexture" "sprites/glow04"
+	"$spriteorientation" oriented
+	"$spriteorigin" "[ 0.50 0.50 ]"
+
+	Proxies
+	{
+		LampHalo
+		{
+		}
+	}
+	
+}

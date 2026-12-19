@@ -1,0 +1,8 @@
+LightmappedGeneric
+{
+	$basetexture "nature/grassthing_diffuse"
+
+	$basetexture2 "nature/grassthing_diffuse_dirt"
+
+	$blendmodulatetexture "nature/grassthing_blendtexture"
+}

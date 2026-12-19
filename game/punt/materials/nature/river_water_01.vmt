@@ -1,0 +1,38 @@
+LightmappedGeneric
+{
+	$basetexture "nature/water/01_river_water_basetexture"
+	$bumpmap "liquids/water_river_normal_sharp"
+
+	$envmap "env_cubemap"
+	$envmaplightscale 0.25
+	$envmaplightscaleminmax "[0 1]"
+	$envmapanisotropy 1
+	$envmapanisotropyscale 0.5
+
+	$svar "[0.08 0.08]"
+	$tvar "[0 0]"
+
+	Proxies
+	{
+		LinearRamp
+		{
+			rate 0.1
+			initialvalue 0
+			resultVar "$tvar[0]"
+		}
+
+		LinearRamp
+		{
+			rate 0.02
+			initialvalue 0
+			resultVar "$tvar[1]"
+		}
+
+		TextureTransform
+		{
+			translateVar "$tvar"
+			scaleVar "$svar"
+			resultVar "$bumptransform"
+		}
+	}
+}

@@ -1,0 +1,39 @@
+"VertexlitGeneric"
+{
+	"$basetexture"					"models/props_gameplay/floorbutton"
+	"$bumpmap"						"models/props_gameplay/floorbutton_normal"
+	"$basetexturetransform"			"center 0 0 scale .5 1 rotate 0 translate 0 0"
+	"$bumptransform"				"center 0 0 scale .5 1 rotate 0 translate 0 0"
+	"$normalmapalphaenvmapmask"		"1"
+	"$surfaceprop"					"metal"
+
+	"$envmap"						"env_cubemap"
+	"$envmaptint"					"[ .1 .1 .1 ]"
+	"$envmapconstrast"				"1"
+	$envmapblurlevel "0.6"
+
+	"$selfillum"					"1"
+	"$selfillumtint"				"[1 1 1]"
+	"$selfillumnoise"				"1"			//proxy
+
+	"$phong"						"1"
+	"$phongboost"					"1"
+	"$phongfresnelranges"			"[1 .7 .3]"
+
+	Proxies
+	{
+		GaussianNoise
+		{
+			mean			0.8
+			halfWidth		0.03125
+			minVal			0.4
+			maxVal			1
+			resultVar		$selfillumnoise
+		}
+		Equals
+		{
+			srcVar1			$selfillumnoise
+			resultVar		$selfillumtint
+		}
+	}
+}

@@ -1,0 +1,24 @@
+"lightmappedreflective"
+{
+	"%tooltexture" "tile/officewall_tile_b"
+
+	"$basetexture" "tile/officewall_tile_d"
+	"$bumpmap" "bump/tile_floor"
+	"$surfaceprop" "Tile"
+	"$refracttexture" "_rt_WaterRefraction"
+	"$refractamount" "1"
+	"$refracttint" "[0 0 0]"
+
+	"$reflecttexture" "_rt_WaterReflection"
+	"$reflectamount" "0"
+	"$reflecttint" "[.7 .7 .7]"
+
+	"$fresnelpower" "0"
+	"$minreflectivity" "1.0"
+	"$maxreflectivity" "1.0"
+
+	"$normalmap" "bump/tile_floor"
+
+	"$bumpframe" "0"
+}
+

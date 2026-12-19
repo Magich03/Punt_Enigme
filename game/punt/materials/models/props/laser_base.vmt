@@ -1,0 +1,8 @@
+"vertexlitGeneric"
+{
+	"$basetexture" "models/props/laser_base"
+	"$surfaceprop" "metal"
+	//"$basealphaenvmapmask" 1
+	//"$envmap" "env_cubemap"
+}
+

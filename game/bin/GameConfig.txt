@@ -1,0 +1,31 @@
+"Configs"
+{
+	"Games"
+	{
+		"PUNT"
+		{
+			"GameDir"		"C:\Users\huza\Desktop\Punt\game\punt"
+			"Hammer"
+			{
+				"GameData0"		"C:\Users\huza\Desktop\Punt\game\punt\punt_editor.fgd"
+				"TextureFormat"		"5"
+				"MapFormat"		"4"
+				"DefaultTextureScale"		"0.250000"
+				"DefaultLightmapScale"		"16"
+				"GameExe"		"C:\Users\huza\Desktop\Punt\game\punt.exe"
+				"DefaultSolidEntity"		"func_detail"
+				"DefaultPointEntity"		"info_player_start"
+				"BSP"		"C:\Users\huza\Desktop\Punt\game\bin\vbsp.exe"
+				"Vis"		"C:\Users\huza\Desktop\Punt\game\bin\vvis.exe"
+				"Light"		"C:\Users\huza\Desktop\Punt\game\bin\vrad.exe"
+				"GameExeDir"		"C:\Users\huza\Desktop\Punt\game"
+				"MapDir"		"C:\Users\huza\Desktop\Punt\game\sdk_content\maps"
+				"BSPDir"		"C:\Users\huza\Desktop\Punt\game\punt\maps"
+				"PrefabDir"		"C:\Users\huza\Desktop\Punt\game\bin\Prefabs"
+				"CordonTexture"		"tools\toolsskybox"
+				"MaterialExcludeCount"		"0"
+			}
+		}
+	}
+	"SDKVersion"		"4"
+}

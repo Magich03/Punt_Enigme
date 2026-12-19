@@ -1,0 +1,10 @@
+LightmappedGeneric
+{
+	$basetexture "nature/grassthing_diffuse"
+	$bumpmap	"dev/flat_normal"
+
+	$basetexture2 "nature/rock_wall_diffuse"
+	$bumpmap2	"nature/rock_wall_normal"
+
+	$blendmodulatetexture "nature/rock_wall_blendmodulate"
+}

@@ -1,0 +1,14 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/props_decoration/paintcan_2"
+	"$bumpmap" "models/props_decoration/paintcan_normal"
+	"$surfaceprop" "Metal_Box"
+	"$surfaceprop2" "SolidMetal"
+	"$translucent" 0
+	"$BLENDTINTBYBASEALPHA" 1
+
+	$envmap "env_cubemap"
+	$basealphaenvmapmask 1
+	$envmaptint "[0.04 0.04 0.04]"
+	$INVERTENVMAPMASK 1
+}

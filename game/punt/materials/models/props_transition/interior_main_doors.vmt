@@ -1,0 +1,12 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_transition/interior_main_doors_diffuse"
+
+	$detail "models/props_transition/train_bake/int_main_doors"
+	$detailscale 1
+
+	$envmap "models/props_transition/train_cube"
+	$basealphaenvmapmask 1
+
+	$envmapblurlevel 0.35
+}

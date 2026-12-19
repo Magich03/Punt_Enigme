@@ -1,0 +1,11 @@
+"VertexLitGeneric"
+{
+	// vuneni sal
+	"$basetexture"			"VGUI/white"
+	"$color2"				"[0.27 0.26 0.24]"
+	"$detail"				"models/characters/punt_char_detail_cloth"
+	"$detailscale"			"18"
+	"$detailblendfactor"	"1.2"
+	"$lightwarptexture"		"models/characters/punt_char_lightwarp"
+	"$nocull"				"1"
+}

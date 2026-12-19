@@ -1,0 +1,10 @@
+LightmappedGeneric
+{
+	// Istrosene drvene daske - originalna Punt tekstura, zatamnjena
+	"$basetexture" "wood/lobby_wood_panelled_diffuse"
+	"$color" "[0.5 0.47 0.47]"
+	"$detail" "detail/noise"
+	"$detailscale" "14"
+	"$detailblendfactor" "0.9"
+	"$surfaceprop" "Wood"
+}

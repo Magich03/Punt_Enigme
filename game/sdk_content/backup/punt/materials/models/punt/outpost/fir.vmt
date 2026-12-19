@@ -1,0 +1,7 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "nature/rock_wall_diffuse"
+    "$model" "1"
+    "$color2" "[.21 .38 .4]"
+    "$halflambert" "1"
+}

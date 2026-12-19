@@ -1,0 +1,10 @@
+LightmappedGeneric
+{
+	$basetexture "tools/toolstrigger"
+
+	$translucent 1
+
+	%keywords "tools, sdk, platform"
+
+	%compiletrigger 1
+}

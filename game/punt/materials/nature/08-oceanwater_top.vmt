@@ -1,0 +1,18 @@
+Refract
+{
+	$refract 1
+	$normalmap "nature/ocean_water_normal"
+	$refractamount 0.25
+
+	$nofog 1
+
+	Proxies
+	{
+		TextureScroll
+		{
+			textureScrollVar "$bumptransform"
+			textureScrollRate 0.015
+			textureScrollAngle 35
+		}
+	}
+}

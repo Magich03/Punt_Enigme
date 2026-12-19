@@ -1,0 +1,7 @@
+UnlitGeneric
+{
+	$basetexture "skybox/cloudcard02_night"
+
+	$alpha 0.75
+	$translucent 1
+}

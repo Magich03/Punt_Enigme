@@ -1,0 +1,7 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "concrete/conc_cln_base_l_diffuse"
+	"$color" "[0.82 0.8 0.74]"
+	"$surfaceprop" "concrete"
+	"%keywords" "punt"
+}

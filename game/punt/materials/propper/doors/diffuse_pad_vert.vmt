@@ -1,0 +1,16 @@
+"VertexLitGeneric"
+{
+
+	"$baseTexture" "models\props_gameplay\diffuse_pad_vert"
+	"$bumpmap" "models\props_gameplay\bump_pad_vert"
+	"$model" "1"
+	//"$envmap" "env_cubemap"
+	//"$normalmapalphaenvmapmask" "1"
+
+	"$phong" "1"
+	//"$phongexponent" "25"
+	"$phongexponenttexture" "models\props_gameplay\mask_pad_vert"
+	"$phongboost" "10"
+	"$phongfresnelranges" "[.05 .05 .05]"
+
+}

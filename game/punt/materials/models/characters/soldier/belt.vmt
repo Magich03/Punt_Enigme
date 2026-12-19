@@ -1,0 +1,14 @@
+"VertexLitGeneric"
+{
+	// kozni opasac
+	"$basetexture"			"VGUI/white"
+	"$color2"				"[0.13 0.085 0.05]"
+	"$detail"				"models/characters/punt_char_detail_leather"
+	"$detailscale"			"10"
+	"$detailblendfactor"	"1.0"
+	"$lightwarptexture"		"models/characters/punt_char_lightwarp"
+	"$phong"				"1"
+	"$phongexponent"		"12"
+	"$phongboost"			"0.4"
+	"$phongfresnelranges"	"[0.3 0.6 1]"
+}

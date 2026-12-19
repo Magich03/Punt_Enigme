@@ -1,0 +1,12 @@
+LightmappedGeneric
+{
+	$basetexture "tools/toolsplayerclip"
+
+	$translucent 1
+
+	%keywords "tools, sdk, platform, player, clip"
+
+	%compilenodraw 1
+	%compilepassbullets 1
+	%playerclip 1
+}

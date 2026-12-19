@@ -1,0 +1,21 @@
+"VertexlitGeneric"
+{
+	"$basetexture"	"models/props_gameplay/chamberdoor_skin001"
+	"$bumpmap"	"dev/flat_normal"
+
+	"$detail"	"models/props_gameplay/chamberdoor_detail"
+	"$detailblendmode"	"7"
+	"$detailscale" "[8.66 4.33]"
+
+	"$envmap"	"env_cubemap"
+	"$envmaptint"	"[ .25 .25 .25]"
+	$basealphaenvmapmask 1
+
+	"$phong"		"1"
+	"$phongexponent"	"5"
+	"$phongboost"	"1"
+	"$phongfresnelranges"	"[0 0.5 1]"
+	"$selfillum"	"1"
+	"$selfillumtint"	"[.75 .75 .75]"
+	"$softwareskin"	"1"
+}

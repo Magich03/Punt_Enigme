@@ -1,0 +1,9 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_backstage/obs_desk_screen"
+
+	$envmap "env_cubemap"
+	$envmaptint "[0.06 0.06 0.06]"
+
+	$allowdiffusemodulation 0
+}

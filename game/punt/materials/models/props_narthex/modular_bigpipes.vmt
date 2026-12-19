@@ -1,0 +1,9 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_narthex/modular_bigpipes_diffuse"
+	$bumpmap "models/props_narthex/modular_bigpipes_normal"
+
+	$envmap "env_cubemap"
+
+	$blendtintbybasealpha 1
+}

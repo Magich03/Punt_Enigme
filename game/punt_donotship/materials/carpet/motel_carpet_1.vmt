@@ -1,0 +1,7 @@
+LightmappedGeneric
+{
+	$basetexture "carpet/motel_carpet_1"
+	$bumpmap "concrete/motel_carpet_normal"
+	$surfaceprop Carpet
+	$ssbump 1
+}

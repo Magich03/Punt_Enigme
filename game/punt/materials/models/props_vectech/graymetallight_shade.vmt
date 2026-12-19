@@ -1,0 +1,5 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "models/props_vectech/graymetallight_shade"
+	"$translucent" 1
+}

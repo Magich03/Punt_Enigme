@@ -1,0 +1,9 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_backstage/05_train_railing_diffuse"
+
+	$envmap "env_cubemap"
+	$envmaptint "[0.45 0.45 0.45]"
+	$envmapcontrast 0.84
+	$envmapblurlevel 0.35
+}

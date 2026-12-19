@@ -1,0 +1,12 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_skybox/building_glass"
+	$surfaceprop Metal
+	"$additive" 0
+	"$alphatest" 0
+	"$translucent" 0
+
+	$envmap "models/props_skybox/funnycubemap"
+	$envmaptint "{28 29 33}"
+	$basealphaenvmapmask 1
+}

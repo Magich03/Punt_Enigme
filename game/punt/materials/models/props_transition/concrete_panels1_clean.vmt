@@ -1,0 +1,9 @@
+LightmappedGeneric
+{
+	$basetexture "concrete/concrete_panels1_clean_diffuse"
+	$bumpmap "concrete/concrete_panels1_clean_normal"
+	$surfaceprop Concrete
+
+	$detail "detail/noise"
+	$detailblendmode 1
+}

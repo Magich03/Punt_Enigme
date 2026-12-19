@@ -1,0 +1,9 @@
+"Patch"
+{
+	"include"		"materials\models\props_gameplay\punt_box.vmt"
+	"insert"
+	{
+		"$basetexture" "models\props_gameplay\punt_box8"
+		"$DISABLE_BASEALPHA_TRANSLUSCENT_LOOKUP" "1"
+	}
+}

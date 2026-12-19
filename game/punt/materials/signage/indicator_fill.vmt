@@ -1,0 +1,15 @@
+UnlitGeneric
+{
+	$basetexture "signage/indicator_fill"
+	$surfaceprop Glass
+
+	Proxies
+	{
+		ToggleTexture
+		{
+			toggleTextureVar $baseTexture
+			toggleTextureFrameNumVar $frame
+			toggleShouldWrap 0
+		}
+	}
+}

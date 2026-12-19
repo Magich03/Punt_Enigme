@@ -1,0 +1,8 @@
+"Patch"
+{
+	"include"		"materials\models\props_gameplay\punt_box.vmt"
+	"insert"
+	{
+		"$basetexture" "models\props_gameplay\punt_box11"
+	}
+}

@@ -1,0 +1,17 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_gameplay/dropper_front_diffuse"
+	$bumpmap "models/props_gameplay/dropper_front_normal"
+	$surfaceprop Metal
+
+	$envmap "env_cubemap"
+	$basealphaenvmapmask 1
+	$envmaptint "[0.18 0.18 0.18]"
+
+	$phong 1
+	$phongfresnelranges "[0.5 0.75 1]"
+	$phongexponent 28
+	$phongboost 1.2
+	$INVERTENVMAPMASK 1
+	$envmapblurlevel "0.1"
+}

@@ -1,0 +1,5 @@
+LightmappedGeneric
+{
+	$basetexture "to_win_the_game_you_must_kill_me"
+	$surfaceprop Flesh
+}

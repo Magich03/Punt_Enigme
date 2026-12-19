@@ -1,0 +1,745 @@
+// ==================================================
+// Copyright LunchHouse Software
+// ==================================================
+
+@include "base.fgd"
+@include "halflife2.fgd"
+
+////////////////
+// Point Entites
+////////////////
+
+@PointClass base(Weapon) studio("models/weapons/puntgun/w_puntgun.mdl") = weapon_echo : "PUNT Gun" []
+
+@PointClass base(Targetname, EnableDisable) iconsprite("editor/logic_gravity_control.vmt") = logic_gravity_control : "Gravity Controller." //To Do: make sprite
+[
+	input FlipGravity(void) : "Flips the current gravity."
+	input ResetGravity(void) : "Reset gravity to normal."
+	input Toggle(void) : "Toggle the relay between enabled and disabled."
+	output OnGravityFlipped( void ) : "Fired When the gravity is flipped."
+	output OnGravityNormal( void ) : "Fired When the gravity is off flipped."
+//	output OnReset( void ) : "Fired When the gravity is reset."
+]
+
+@PointClass base(Targetname, EnableDisable) iconsprite("editor/env_collision_toggle.vmt") = env_collision_toggle : "Collision Toggle." //To Do: make sprite
+[
+	StartDisabled(boolean) : "Start Disabled" : 1
+	target(target_destination) : "Target Entity" : "" : "Entity to set the collision group of"
+	CollisionGroup(choices) :"Collision Group" : 0 =
+	[
+		0: "NONE" //Nothing
+		1: "ECHO" //Punt gun fire trace
+		2: "LASER" //Laser Fire Trace
+		3: "DEBRIS" // Collides with nothing but world and static stuff
+		4: "DEBRIS_TRIGGER" // Same as debris, but hits triggers
+		5: "INTERACTIVE_DEBRIS" // Collides with everything except other interactive debris or debris
+		6: "INTERACTIVE" // Collides with everything except interactive debris or debris
+		7: "PLAYER" //Player
+		8: "BREAKABLE_GLASS"
+		9: "VEHICLE"
+		10: "PLAYER_MOVEMENT" // For HL2, same as Player, for TF2, this filters out other players and CBaseObjects
+		11: "NPC" // Generic NPC group
+		12: "IN_VEHICLE" // for any entity inside a vehicle
+		13: "WEAPON" // for any weapons that need collision detection
+		14: "VEHICLE_CLIP" // vehicle clip brush to restrict vehicle movement
+		15: "PROJECTILE" // Projectiles!
+		16: "DOOR_BLOCKER" // Blocks entities not permitted to get near moving doors
+		17: "PASSABLE_DOOR" // Doors that the player shouldn't collide with
+		18: "DISSOLVING" // Things that are dissolving are in this group
+		19: "PUSHAWAY" // Nonsolid on client and server, pushaway in player code
+		20: "NPC_ACTOR" // Used so NPCs in scripts ignore the player.
+		21: "NPC_SCRIPTED" // USed for NPCs in scripts that should not collide with each other
+		22: "PZ_CLIP"
+		23: "DEBRIS_BLOCK_PROJECTILE" // Only collides with bullets
+		24: "PUNTABLE" // Objects that can be punted OFF of.
+		25: "SEMIPUNTABLE" // Objects that don't push you when punted. Special cubes use this.
+		26: "UNPUNTABLE" // Objects that you're unable to punt. Normal cubes and func_unpunt_surface use this.
+		27: "BOMBBOX" // The collision group for bomb cubes
+		28: "GRATE" // Grate collision group. Used to signify objects that active vapor cubes can fall thru.
+		29: "VAPOR" // The collision group for active vapor cubes. When inactive, SEMIPUNTABLE is used.
+		30: "EMITTER" // The collision group for laser emitters. Stops the laser from being caught in it.
+		31 : "PHYSICSPROP" //The collision group used for physics props. Used for crosshair detection and vapor collisions.
+	]
+	
+	input ChangeGroup(void) : "Apply the selected collision group to target object"
+]
+
+@PointClass base(Targetname, EnableDisable) iconsprite("editor/logic_gravity_include.vmt") = logic_gravity_include : "Mark objects to receive flip cube updates." //To Do: make sprite
+[
+	target(target_destination) : "Target Entity" : "" : "Entity to update"
+]
+
+@SolidClass base(Reflection, Trigger, Targetname) = trigger_punt_cleanser : 
+	"A trigger volume that disolves any entities that touch it and fizzles active portals when the player touches it."
+[
+	input FizzleTouchingPortals(void) : "Cause any portals in our volume to immediately fizzle."
+	
+	Visible(boolean) : "Visible" : "1" : "If the fizzler is visible."
+	UseScanline(boolean) : "Use Scanline" : "0" : "If the field uses a scanline."	
+
+	// Outputs
+	output OnDissolve(void) : "Fired whenever an entity is dissolved."
+	output OnFizzle(void) : "Fired whenever an portals are fizzled."
+	output OnDissolveBox(void) : "This cleanser disolved an entity with targetname=Box."
+]
+
+
+@PointClass base(Targetname, EnableDisable) = logic_achievement :
+	"Sends an achievement system related event from the map to the achievement system."
+[
+	//keyvalues -- Update this to use dropdown list once achievements are final.
+	achievementname(string) : "Achievement Name" : ""
+	// Inputs
+	input Toggle(void) : "Toggle the relay between enabled and disabled."
+	input FireEvent(void) : "Tells the achievement system the specifed event has occured."
+	input SetTargetPlayer(target_destination) : "Set the player who will be awarded this achievement."
+	
+	// Outputs
+	output OnFired(void) : "When the event fires, this fires."
+]
+
+@PointClass base(Targetname, Parentname, Angles, DamageFilter) studioprop("models/props_interiors/cleaning_robot.mdl") = npc_cleaner_bot : ""
+[
+]
+////////////////
+// CUBES
+////////////////
+
+@PointClass base(Targetname, Parentname, Angles, DamageFilter) studioprop("models/props_gameplay/puntbox.mdl") = prop_punt_box : ""
+[
+
+	BoxType(choices) : "Type of Box" : 0 : "" =
+	[
+		0 : "Standard"
+		1 : "Flip"
+		2 : "Pause"
+		3 : "Bomb"
+		4 : "Vapor"
+		5 : "Inversion"
+	]
+
+
+	enablepunt(choices) : "Enable Punting" : 1 : "Enable Punt on Spawn?" =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+
+	input Kill(void) : ""
+	input Activate(void) : ""
+	input Deactivate(void) : ""
+	input Dissolve(void) : ""
+	input SilentDissolve(void) : ""
+	input EnablePunt(void) : ""
+	input DisablePunt(void) : ""
+	input IncrementCubeType(void) : ""
+
+	output OnTakeDamage(void) : "Fired each time this breakable takes any damage."
+	output OnPlayerUse( void ) : ""
+	output OnPlayerPickup( void ) : ""
+	output OnPhysGunDrop( void ) : ""
+	output OnPhysGunPunt( void ) : ""
+	output OffPhysGunPunt( void ) : ""
+	output OnExplode( void ) : ""
+]
+
+//Box Dropper
+@PointClass base(Targetname, Parentname, Angles) studioprop("models/props_gameplay/boxshoot.mdl") = prop_boxdropper :
+"Box Dropper"
+[
+	BoxType(choices) : "Type of Box" : 0 : "" =
+	[
+		0 : "Standard"
+		1 : "Flip"
+		2 : "Pause"
+		3 : "Bomb"
+		4 : "Vapor"
+		5 : "Inversion"
+	]
+	
+	SpawnedEntityName(string) : "Spawned Entity Name" : "" : "Give a name to any entities this Boxdropper spawns. NOTE: THIS IS NOT CLASSNAME"
+	
+	output OnCubeDissolved(void) : "Called when the cube it spawns is dissolved."
+	output OnSpawn(void) : "Called when a new entity is spawned."
+	
+	output OnOpen(void) : "Called when the door has started its open animation."
+	output OnClose(void) : "Called when the door has started its close animation."
+	output OnFullyOpen(void) : "Called when the door has finished its open animation."
+	output OnFullyClosed(void) : "Called when the door has finished its close animation."
+	output OnSpawnedObjectPickup(void) : "Called when spawned object is picked up"
+	output OnSpawnedObjectDrop(void) : "Called when spawned object is dropped."
+	
+	input SpawnSelected(void) : "Spawns the cube type selected in the entity."
+	input DispenseEntity(string) : "Dispenses the entity and fizzles previous."
+	input KillSpawnedEntity(void) : "Kills the spawned entity."
+	input DissolveSpawnedEntity(void) : "Dissolves the spawned entity."
+]
+
+//Moving Grates.
+@PointClass base(Targetname, Parentname, Angles) studioprop() = prop_punt_grate :
+"Grate Props"
+[
+	model(choices) : "Grate Size" : "models/props_gameplay/grate-128.mdl" : "How wide is the grate in hammer units? (You can also add a custom model here by writing the model manually)" =
+	[
+		"models/props_gameplay/grate-128.mdl" 		: "128 Wide"
+		"models/props_gameplay/grate-192.mdl" 		: "192 Wide"
+		"models/props_gameplay/grate-256.mdl" 		: "256 Wide"
+		"models/props_gameplay/grate-512.mdl" 		: "512 Wide"
+		"models/props_gameplay/grate-1024.mdl" 		: "1024 Wide"
+	]
+	
+	input Open(void) : "Open the grate"
+	input Close(void) : "Close the grate"
+	output OnOpen(void) : "Called when the door has started its open animation."
+	output OnClose(void) : "Called when the door has started its close animation."
+	output OnFullyOpen(void) : "Called when the door has finished its open animation."
+	output OnFullyClosed(void) : "Called when the door has finished its close animation."
+]
+
+
+//Brush Ents
+@SolidClass base(Targetname, Parentname, EnableDisable) = func_punt_surface : "A Brush that the player launches off of."
+[	
+	//Inputs
+	input Enable( void ) : "Enable"
+	input Disable( void ) : "Disable"
+
+]
+
+@SolidClass base(Targetname, Parentname, EnableDisable) = func_puntable : "A Brush that can fire an output once punted."
+[	
+	StartDisabled(boolean) : "Start Disabled" : 0
+	dropperpanel(choices) : "Disable via Fizzler?" : 0 : "If set to 'Yes', This object will not be reset once a player walks through a fizzer." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	//Inputs
+	input Enable( void ) : "Enable"
+	input Disable( void ) : "Disable"
+	input Reset(void) : "Reset"
+	output OnActivate(void) : "On Activate"
+	output OnReset(void) : "On Reset"
+]
+
+@SolidClass base(Targetname, Parentname, EnableDisable) = func_punt_coil : "A Brush version of prop_punt_coil"
+[
+	activationlevel(choices) : "Activation Level" : "1" : "Choose the amount of punts needed to activate the PUNT Coil." =
+	[
+		"1" : "1"
+		"2" : "2"
+		"3" : "3"
+		"4" : "4"
+		"5" : "5"
+		"6" : "6"
+		"7" : "7"
+		"8" : "8"
+		"9" : "9"
+	]
+	istimed(choices) : "Is Timed?" : 0 : "If set to 'Yes', this panel will be timed." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	shouldtickdown(choices) : "Should Tick Down?" : 1 : "If set to 'Yes', this panel will tick down post punt" =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	timeamount(float) report : "Time Amount" : "" : "Time amount if timed."
+	placementhelper(target_destination) : "Placement Helper" : "" : "Placement helper for PUNT coil."
+	
+	tickupsound(sound) report : "Tick Up Sound" : "" : "Sound played when punted. Also supports direct .wav filenames."
+	fullyactivatesound(sound) report : "Fully Activate Sound" : "" : "Sound played on fully activated. Also supports direct .wav filenames."
+	partialdischargesound(sound) report : "Partial Discharge Sound" : "" : "Sound played on partial discharge. Also supports direct .wav filenames."
+	fullydischargesound(sound) report : "Fully Discharge Sound" : "" : "Sound played on fully discharged. Also supports direct .wav filenames."
+	
+	dischargerate(integer) : "Discharge Rate" : 2 : "Rate at which this punt coil will discharge (in seconds per level)"
+	
+	input ForceTickDown ( void ) :"Force Tick Down"
+	input ForceTickUp ( void ) : "Force Tick Up"
+	input Reset( void ) : "Reset"
+	input Lock( void ) : "lock"
+	input Unlock( void ) : "unlock"
+	input SnapToPlacementHelper( void ) : "Snap To Placement Helper"
+	input SetPlacementHelper(string) : "Set placement helper (by entity name)"
+	input Dissolve( void ) : "Dissolve"
+	input SetMaxCharge( void ) : "SetMaxCharge"
+	input DisableGravity( void ) : "DisableGravity"
+	input EnableGravity( void ) : "EnableGravity"
+	
+	output OnFullyActivated ( void ) : ""
+	output OnFullyDischarged ( void ) : ""
+	output OnPartialDischarge ( void ) : ""
+	output OnPunt ( void ) : ""
+	output OnSnapToPlacementHelper ( void ) : ""
+	output OnPickedUp ( void ) : ""
+	output OnDropped ( void ) : ""
+]
+
+@SolidClass base(Trigger, Angles) = trigger_cleanser :
+	"A volumetric trigger that disintegrates objects, or can kill the player."
+[ 
+	filtertype(choices) : "Cleanser Type" : "Fizzler" : "Type of Cleanser" =
+	[
+		0 : "Fizzler"
+		1 : "Soild"
+		2 : "Deadly"
+	]
+
+	Hum(choices) : "Play Humming" : "No" : "Toggle this if you want the cleanser to play a humming tone." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+
+	output OnDissolveBox(void) : "Fired when a Box is fizzled."
+
+]
+
+@SolidClass base(Targetname, Parentname, EnableDisable) = func_unpunt_surface : "A Brush that blocks punts."
+[	
+	//Inputs
+	input Enable( void ) : "Enable"
+	input Disable( void ) : "Disable"
+
+]
+
+@SolidClass base(func_brush) = func_nopunt_volume :
+	"A shield that stops only bullets."
+[
+	input Activate(void) : "Activate."
+	input Deactivate(void) : "Deactivate."
+	input Toggle(void) : "Toggle."
+]
+
+@SolidClass base(Targetname, Parentname, EnableDisable) = func_punt_grate : "Brush entity to make grate handling easier."
+[	
+	//Inputs
+	input Enable( void ) : "Enable"
+	input Disable( void ) : "Disable"
+
+]
+
+@SolidClass base(Targetname, Parentname, EnableDisable) = func_bounce_dampener : "Brush entity to dampen cube bounces"
+[	
+	//Inputs
+	input Enable( void ) : "Enable"
+	input Disable( void ) : "Disable"
+
+]
+
+@SolidClass base(Trigger, Angles) = trigger_cleanser :
+	"A volumetric trigger that disintegrates objects, or can kill the player."
+[ 
+	filtertype(choices) : "Cleanser Type" : "Fizzler" : "Type of Cleanser" =
+	[
+		0 : "Fizzler"
+		1 : "Soild"
+		2 : "Deadly"
+	]
+
+	Hum(choices) : "Play Humming" : "No" : "Toggle this if you want the cleanser to play a humming tone." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+
+	output OnDissolveBox(void) : "Fired when a Box is fizzled."
+
+]
+
+@PointClass base(Targetname, Angles ) studioprop("models/props_gameplay/puntpanel_001.mdl") line(255 255 0, targetname, target) = prop_punt_panel : "" 
+[
+
+	target(target_destination) : "Indicator Lights" : "" : "If supplied, assumes this is a group of indicators lights to toggle when the indicator is toggled."
+	invertindicator(choices) : "Invert Indicator Output?" : 0 : "If set to 'Yes', selected indicators will invert in its changes via outputs." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	
+	indicator2(target_destination) : "Indicator 2 Lights " : "" : "If supplied, assumes this is a group of indicators lights to toggle when the indicator is toggled."
+	invertindicator2(choices) : "Invert Indicator 2 Output?" : 0 : "If set to 'Yes', selected indicators will invert in its changes via outputs." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	
+	indicator3(target_destination) : "Indicator 3 Lights " : "" : "If supplied, assumes this is a group of indicators lights to toggle when the indicator is toggled."
+	invertindicator3(choices) : "Invert Indicator 3 Output?" : 0 : "If set to 'Yes', selected indicators will invert in its changes via outputs." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	
+	dropperpanel(choices) : "Dropper Panel?" : 0 : "If set to 'Yes', This panel will not be reset once a player walks through a fizzer. Only use this when connected to droppers in order to avoid cube spam." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	
+	timed(choices) : "Timed?" : 0 : "If set to 'Yes', The panel will reset after a certain amount of time." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	
+	timeamount(float) : "Time Amount" : 1 : "If 'Timed?' is set, this will be the amount of time in seconds that it will be for it to reset."
+	// Inputs
+	input Reset(void) : "Resets Panel"
+
+	// Output
+	output OnActivate( void ) : ""
+	output OnDeactivate( void ) : ""
+]
+
+@PointClass base(Targetname, Parentname, Angles ) studioprop() = prop_punt_coil : "" 
+[
+	model(studio) : "Coil Model" : "models/props_gameplay/puntpanel_001.mdl" : "Model for the PUNT Coil Custom models can be used."
+	activationlevel(choices) : "Activation Level" : "1" : "Choose the amount of punts needed to activate the PUNT Coil." =
+	[
+		"1" : "1"
+		"2" : "2"
+		"3" : "3"
+		"4" : "4"
+		"5" : "5"
+		"6" : "6"
+		"7" : "7"
+		"8" : "8"
+		"9" : "9"
+	]
+	istimed(choices) : "Is Timed?" : 0 : "If set to 'Yes', this panel will be timed." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	shouldtickdown(choices) : "Should Tick Down?" : 1 : "If set to 'Yes', this panel will tick down post punt" =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	timeamount(float) report : "Time Amount" : "" : "Time amount if timed."
+	placementhelper(target_destination) : "Placement Helper" : "" : "Placement helper for PUNT coil."
+	usephysics(choices) : "Use Physics?" : 0 : "If set to 'Yes', this panel will use physics." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	tickupsound(sound) report : "Tick Up Sound" : "" : "Sound played when punted. Also supports direct .wav filenames."
+	fullyactivatesound(sound) report : "Fully Activate Sound" : "" : "Sound played on fully activated. Also supports direct .wav filenames."
+	partialdischargesound(sound) report : "Partial Discharge Sound" : "" : "Sound played on partial discharge. Also supports direct .wav filenames."
+	fullydischargesound(sound) report : "Fully Discharge Sound" : "" : "Sound played on fully discharged. Also supports direct .wav filenames."
+	
+	dischargerate(integer) : "Discharge Rate" : 2 : "Rate at which this punt coil will discharge (in seconds per level)"
+	
+	input ForceTickDown ( void ) :"Force Tick Down"
+	input ForceTickUp ( void ) : "Force Tick Up"
+	input Reset( void ) : "Reset"
+	input Lock( void ) : "lock"
+	input Unlock( void ) : "unlock"
+	input SnapToPlacementHelper( void ) : "Snap To Placement Helper"
+	input SetPlacementHelper(string) : "Set placement helper (by entity name)"
+	input Dissolve( void ) : "Dissolve"
+	input SetMaxCharge( void ) : "SetMaxCharge"
+	input DisableGravity( void ) : "DisableGravity"
+	input EnableGravity( void ) : "EnableGravity"
+	
+	output OnFullyActivated ( void ) : ""
+	output OnFullyDischarged ( void ) : ""
+	output OnPartialDischarge ( void ) : ""
+	output OnPunt ( void ) : ""
+	output OnSnapToPlacementHelper ( void ) : ""
+	output OnPickedUp ( void ) : ""
+	output OnDropped ( void ) : ""
+]
+
+@PointClass base(Targetname, Angles ) studio("models/props_vectech/indicator_panel.mdl") line(255 255 0, targetname, target) = prop_indicator_panel : "" 
+[
+
+	target(target_destination) : "Indicator Lights" : "" : "If supplied, assumes this is a group of indicators lights to toggle when the indicator is toggled."
+	invertindicator(choices) : "Invert Indicator Output?" : 0 : "If set to 'Yes', selected indicators will invert in its changes via outputs." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	
+	indicator2(target_destination) : "Indicator 2 Lights " : "" : "If supplied, assumes this is a group of indicators lights to toggle when the indicator is toggled."
+	invertindicator2(choices) : "Invert Indicator 2 Output?" : 0 : "If set to 'Yes', selected indicators will invert in its changes via outputs." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	
+	indicator3(target_destination) : "Indicator 3 Lights " : "" : "If supplied, assumes this is a group of indicators lights to toggle when the indicator is toggled."
+	invertindicator3(choices) : "Invert Indicator 3 Output?" : 0 : "If set to 'Yes', selected indicators will invert in its changes via outputs." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+
+	timed(choices) : "Timed?" : 0 : "Does this reset after X amount of time?" =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	timeamount(float) : "Time Amount" : 1 : "If 'Timed?' is set, this will be the amount of time in seconds that it will be for it to reset."
+	quiet(choices) : "Quiet?" : 0 : "If set to 'Yes' A clock sound will be not be played." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	// Inputs
+	input Activate(void) : "Activate"
+	input Deactivate(void) : "Deactivate"
+
+	// Output
+	output OnActivate( void ) : "Fired when the indicator is activated."
+	output OnDeactivate( void ) : "Fired when the indicator is deactivated."
+]
+
+
+@PointClass base(Targetname, Angles ) studio("models/props_gameplay/wall_button.mdl") line(255 255 0, targetname, target) = prop_button_wall : "" 
+[
+
+	target(target_destination) : "Indicator Lights" : "" : "If supplied, assumes this is a group of indicators lights to toggle when the indicator is toggled."
+	invertindicator(choices) : "Invert Indicator Output?" : 0 : "If set to 'Yes', selected indicators will invert in its changes via outputs." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	
+	timed(choices) : "Timed?" : 0 : "Does this reset after X amount of time?" =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	timeamount(float) : "Time Amount" : 1 : "If 'Timed?' is set, this will be the amount of time in seconds that it will be for it to reset."
+	// Inputs
+	input Press(void) : "Activate"
+	input Release(void) : "Deactivate"
+
+	// Output
+	output OnPressed( void ) : "Fired when the indicator is activated."
+	output OnReleased( void ) : "Fired when the indicator is deactivated."
+]
+
+////////////////
+// BUTTON
+////////////////
+
+@BaseClass = BasePortButton : "The base for the various floor buttons."
+[
+	target(target_destination) : "Indicator Lights" : "" : "If supplied, assumes this is a group of indicators lights to toggle when the indicator is toggled."
+	invertindicator(choices) : "Invert Indicator Output?" : 0 : "If set to 'Yes', selected indicators will invert in its changes via outputs." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	
+	indicator2(target_destination) : "Indicator 2 Lights " : "" : "If supplied, assumes this is a group of indicators lights to toggle when the indicator is toggled."
+	invertindicator2(choices) : "Invert Indicator 2 Output?" : 0 : "If set to 'Yes', selected indicators will invert in its changes via outputs." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	
+	indicator3(target_destination) : "Indicator 3 Lights " : "" : "If supplied, assumes this is a group of indicators lights to toggle when the indicator is toggled."
+	invertindicator3(choices) : "Invert Indicator 3 Output?" : 0 : "If set to 'Yes', selected indicators will invert in its changes via outputs." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	
+	SuppressAnimSounds(boolean) : "Suppress Animation Sounds" : 0 : "Prevent the model from playing any sounds."
+	input PressIn(void) : "Activate the button as if it was pressed, sending it to the bottom position."
+	input PressOut(void) : "Release the button, sending it to the top position."
+	output OnPressed(void) : "Called when the button has been pressed."
+	output OnUnPressed(void) : "Called when the button has been released."
+]
+
+@PointClass base(Targetname, Parentname, Angles, ToggleDraw, RenderFields, BasePortButton) studioprop() = prop_floor_button :
+"A Button, which is pressed by a player or objects."
+[
+	model(choices) : "Button model" : "models/props_gameplay/test_floorbutton.mdl" : "Choose the amount of damage for the button, or type in a custom model." =
+	[
+		"models/props_gameplay/test_floorbutton.mdl"			: "Clean"
+	]
+]
+
+///////////////
+// LASER
+///////////////
+
+@PointClass base(Targetname)
+	studio("models/editor/axis_helper.mdl")
+	iconsprite("editor/point_laser_target.vmt") = point_laser_target : 
+"Invisible Discouragement Beam detector, for logic use. The entity will fire outputs when struck and unstruck."
+[
+	terminalpoint(boolean) : "Terminal Point" : 1 : "Will lasers auto-aim towards this? It may also make the laser stop here."
+
+	output OnPowered(void) : "Fired when a laser hits the target."
+	output OnUnpowered(void) : "Fired when a laser has stopped hitting the target."
+]
+
+@PointClass base(Targetname, Angles, Parentname, Reflection, ToggleDraw, RenderFields) studioprop() = env_portal_laser : 
+" A Thermal Discouragement Beam that will move through portals, redirect using Redirection Cubes and reflect off of Reflection Gel."
+[
+	NoPlacementHelper(boolean) : "No placement helper" : 0 : "Don't automatically create a portal placement helper at the end of the laser."
+	model(choices) : "Laser Position" : "models/props/laser_emitter.mdl" : "Is the laser offset? (You can also add a custom model here.)" =
+	[
+		"models/props_gameplay/laser_emitter.mdl" : "Centered"
+		"models/props_gameplay/laser_emitter.mdl" 		: "Offset"
+	]
+	
+	StartState(choices) : "Start off?" : 0 =
+	[
+		1 : "Yes"
+		0 : "No"
+	]
+	
+	AutoAimEnabled(boolean) : "Should auto aim" : 1 : "Allow the laser to bend to activate catchers or relays."
+
+	input Toggle( void ) : "Toggle the laser on and off."
+	input TurnOn( void ) : "Turn the laser on."
+	input TurnOff( void ) : "Turn the laser off."
+]
+
+@PointClass base(Targetname, Angles, Parentname, Reflection, ToggleDraw, RenderFields) studioprop() = prop_laser_catcher: 
+"Discouragement Beam Catcher that detects a laser, absorbing the beam. The entity will fire outputs when struck and unstruck."
+[
+	target(target_destination) : "Indicator Lights" : "" : "If supplied, assumes this is a group of indicators lights to toggle when the indicator is toggled."
+	invertindicator(choices) : "Invert Indicator Output?" : 0 : "If set to 'Yes', selected indicators will invert in its changes via outputs." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	
+	indicator2(target_destination) : "Indicator 2 Lights " : "" : "If supplied, assumes this is a group of indicators lights to toggle when the indicator is toggled."
+	invertindicator2(choices) : "Invert Indicator 2 Output?" : 0 : "If set to 'Yes', selected indicators will invert in its changes via outputs." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	
+	indicator3(target_destination) : "Indicator 3 Lights " : "" : "If supplied, assumes this is a group of indicators lights to toggle when the indicator is toggled."
+	invertindicator3(choices) : "Invert Indicator 3 Output?" : 0 : "If set to 'Yes', selected indicators will invert in its changes via outputs." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	
+	//Add indicator lights 2 here::.
+	
+	SkinType(choices) : "Skin Type" : 0 : "Set the type of catcher to use." =
+	[
+		0 : "Clean"
+		1 : "Rusted"
+	]
+	
+	StartActive(choices) : "Start Active?" : 1 : "On map spawn, does the laser point directly at this catcher, unobstructed?" =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+
+	
+	skin(choices) : "[H] Skin Type" : 0 : "The skin to show in Hammer." =
+	[
+		0 : "Clean  - Off"
+		1 : "Clean  - On"
+		2 : "Rusted - Off"
+		3 : "Rusted - On"
+	]
+	
+	model(choices) : "Laser Catcher Model" : "models/props/laser_catcher.mdl" : "Is the catcher offset? (You can also add a custom model here.)" =
+	[
+		"models/props_gameplay/laser_catcher.mdl" : "Centered"
+		"models/props_gameplay/laser_catcher.mdl" 		: "Offset"
+	]
+	output OnPowered(void) : "Fired when a laser hits the target."
+	output OnUnpowered(void) : "Fired when a laser has stopped hitting the target."
+]
+
+@PointClass base(Targetname, Angles, Parentname, Reflection, ToggleDraw, RenderFields) studioprop() = prop_laser_relay : "Discouragement Beam Relay that detects lasers, whilst allowing it to pass through and hit other Relays. The entity will fire outputs when struck and unstruck."
+[
+	model(studio) : "Laser Relay Model" : "models/props/laser_receptacle.mdl" : "Choose a custom model for the relay."
+	output OnPowered(void) : "Fired when a laser hits the target."
+	output OnUnpowered(void) : "Fired when a laser has stopped hitting the target."
+]
+
+///////////////
+// NPCs
+///////////////
+@NPCClass base(TalkNPC) studio("models/characters/lobbylady/lobbylady.mdl") = npc_lobbylady : "Lobby Lady NPC"
+[
+]
+
+///////////////
+// Effects
+///////////////
+@PointClass base(Targetname) = env_caustics : "An entity that interfaces with the CSM caustics effect."
+[
+	StartEnabled(choices) : "Start Enabled?" : 0 : "If set to 'Yes', CSM caustics will be enabled on map spawn." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	
+	input Enable(void) : "Enable the caustics."
+	input Disable(void) : "Disable the caustics."
+
+]
+
+///////////////
+// Poster
+///////////////
+
+//Change this model
+@PointClass base(Targetname, Parentname, Angles, DamageFilter) studio("models/props_gameplay/puntbox.mdl") = prop_poster : "Poster Prop"
+[
+	ShouldHum(boolean) : "Should Hum?" : 1 : "Enables/disables poster hum."
+	//Change default.
+	texturename(material) : "Texture Name" : "effects/flashlight001"
+	input SetPoster( void ) : "Set the poster texture."
+	input SetSoundState( void ) : "Set the hum state of the poster."
+]
+
+///////////////////
+// Misc P2 Stuff
+///////////////////
+@PointClass base(Targetname) iconsprite("editor/game_end.vmt") = point_changelevel : "Level Change Entity"
+[
+	input ChangeLevel(string) : "Changes the level to the map name supplied as a parameter."
+	output OnChangeLevel(void) : "Fired when the level is about to change."
+]
+
+@PointClass base(Targetname) iconsprite("editor/info_landmark_entry") = info_landmark_entry : "Entry landmark"
+[
+]
+
+@PointClass base(Targetname) iconsprite("editor/info_landmark_exit") = info_landmark_exit : "Exit landmark"
+[
+]
+
+@PointClass base(Targetname, Angles) studio("models/editor/cone_helper.mdl") sphere(radius) sphere(inner_radius) frustum(influence_cone, inner_radius, radius, 255 255 255 10,-1) = point_push: "Pulls objects to, or pushes them away from a point. If a portal is placed nearby, it will transfer the suction and produce a 'broken_tube_suck' effect for Diversity Vents."
+[
+	spawnflags(Flags) = 
+	[
+		1 : "Test LOS before pushing" : 0
+		2 : "Use angles for push direction" : 0
+		4 : "No falloff (constant push at any distance)" : 0
+		8 : "Push players" : 1
+		16 : "Push physics" : 1
+	]
+	
+	enabled(boolean) : "Start Enabled"	: 1
+	
+	magnitude(float) : "Magnitude" : 100 : "How strongly to push away from the center."
+	radius(float) : "Radius" : 128 : "Radius to affect items in."
+	inner_radius(float) : "Inner radius" : "0" : "If not zero, the LOS is calculated from a point intersecting this sphere."
+	influence_cone(float) : "Cone of Influence" : "0" : "If greater than zero, the cone (in degrees) within which the object must lie for it to be affected."
+
+	input Enable(void) : "Enable the push."
+	input Disable(void): "Disable the push."
+]

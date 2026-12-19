@@ -1,0 +1,80 @@
+"VertexlitGeneric"
+{
+	"$BASETEXTURE"	"models/dev/puntguy_bust_palette"
+	"$bumpmap"		"dev/flat_normal"
+
+	"$detail" "effects/tiledfire/fireLayeredSlowTiled512.vtf"	
+	"$detailscale" "5"
+	"$detailblendfactor" ".0"
+	"$detailblendmode" "6"
+	
+	// Required for fire overlay
+	"$phong" "1"
+	"$phongboost" "0" 
+
+	"$envmap" "models/items/berserk_glow"
+	"$envmaptint" "[0 0 0]"
+	"$envmaptint_rage" "[1 0.3 0]"
+	"$envmaptint_orig" "[0 0 0]"
+	"$envmapfresnel" "1"
+
+	"$rage" "0"
+	"$rage_compare" ".5"
+	"$phongfresnelranges_rage"	"[0 1 10]"
+	"$phongfresnelranges_orig"	"[.3 1 8]"
+
+	"$cloakPassEnabled" "1"
+	"Proxies"
+	{
+		"invis"
+		{
+		}
+		"AnimatedTexture"
+		{
+			"animatedtexturevar" "$detail"
+			"animatedtextureframenumvar" "$detailframe"
+			"animatedtextureframerate" 30
+		}
+		"BurnLevel"
+		{
+			"resultVar" "$detailblendfactor"
+		}
+		
+		"BerserkLevel"
+		{
+			"resultVar" "$rage"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$phongfresnelranges"
+			"greaterVar"	"$phongfresnelranges_orig"
+			"srcVar1"		"$rage"
+			"srcVar2"		"$rage_compare"
+			"resultVar"		"$phongfresnelranges"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$envmaptint"
+			"greaterVar"	"$envmaptint_orig"
+			"srcVar1"		"$rage"
+			"srcVar2"		"$rage_compare"
+			"resultVar"		"$envmaptint"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$phongfresnelranges"
+			"greaterVar"	"$phongfresnelranges_rage"
+			"srcVar1"		"$rage_compare"
+			"srcVar2"		"$rage"
+			"resultVar"		"$phongfresnelranges"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$envmaptint"
+			"greaterVar"	"$envmaptint_rage"
+			"srcVar1"		"$rage_compare"
+			"srcVar2"		"$rage"
+			"resultVar"		"$envmaptint"
+		}
+	}
+}

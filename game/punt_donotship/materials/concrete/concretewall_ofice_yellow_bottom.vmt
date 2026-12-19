@@ -1,0 +1,7 @@
+LightmappedGeneric
+{
+	$basetexture "concrete/concretewall_yellow_bottom"
+	$bumpmap "bump/concretewall_gray_normal"
+	"$ssbump" "1"
+	$surfaceprop Concrete
+}

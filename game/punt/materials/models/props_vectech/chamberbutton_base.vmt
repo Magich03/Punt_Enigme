@@ -1,0 +1,5 @@
+"vertexlitgeneric"
+{
+	"$basetexture" "models/props_vectech/chamberbutton_base"
+	"$surfaceprop"	"metal"
+}

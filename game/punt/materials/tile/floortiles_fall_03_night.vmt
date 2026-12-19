@@ -1,0 +1,10 @@
+"patch"
+{
+	"include" "materials\tile\floortiles_shared.vmt"
+	"insert"
+	{
+		$color "{184 73 26}"
+		$phongexponent 125
+		$phongamount "[0.08 0.08 0.08 1]"
+	}
+}

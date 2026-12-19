@@ -1,0 +1,19 @@
+"LightmappedGeneric"
+{
+    "$basetexture" "metal/nthx_metaldarkfloor_diffuse"
+    "$surfaceprop" "Metal"
+    "$bumpmap" "dev/water_normal"
+    "$bumptransform" "center .5 .5 scale 2 2 rotate 0 translate 0 0"
+    "$envmap" "maps/punt_sp_finale/env_cubemap_11"
+    "$envmaptint" "[0.18 0.27 0.32]"
+    "$envmapblurlevel" "0.35"
+    "Proxies"
+    {
+        "AnimatedTexture"
+        {
+            "animatedTextureVar" "$bumpmap"
+            "animatedTextureFrameNumVar" "$bumpframe"
+            "animatedTextureFrameRate" "18"
+        }
+    }
+}

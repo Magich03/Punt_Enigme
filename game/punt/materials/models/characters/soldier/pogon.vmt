@@ -1,0 +1,10 @@
+"VertexLitGeneric"
+{
+	// naramenice
+	"$basetexture"			"VGUI/white"
+	"$color2"				"[0.22 0.23 0.17]"
+	"$detail"				"models/characters/punt_char_detail_cloth"
+	"$detailscale"			"8"
+	"$detailblendfactor"	"0.8"
+	"$lightwarptexture"		"models/characters/punt_char_lightwarp"
+}

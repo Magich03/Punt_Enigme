@@ -1,0 +1,6 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "Models/props_trainstation/TrackProps01a"
+	"$surfaceprop" "metal"
+
+}

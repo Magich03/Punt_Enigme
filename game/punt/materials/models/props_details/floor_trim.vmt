@@ -1,0 +1,20 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_details/floor_trim_diffuse"
+	$bumpmap "models/props_details/floor_trim_normal"
+	$surfaceprop Rubber
+
+	$envmap env_cubemap
+	$envmapblurlevel 0.485
+	$envmaptint "[0.61 0.61 0.61]"
+	$envmapcontrast 0.1
+	$envmapsaturation 0.95
+	$envmapfresnel 1.65
+	
+	$normalmapalphaenvmapmask 1
+
+	$phong 1
+	$phongexponenttexture "models/props_details/floor_trim_exponent"
+	$phongfresnelranges "[0.5 0.75 1]"
+	$phongboost 1.35
+}

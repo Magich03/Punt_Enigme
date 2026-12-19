@@ -1,0 +1,8 @@
+"Patch"
+{
+	"include" "materials/models/props_gameplay/punt_box_crt.vmt"
+	"insert"
+	{
+		"$color2" "[1.0 0.69 0.32]"
+	}
+}

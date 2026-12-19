@@ -1,0 +1,9 @@
+"WorldVertexTransition"
+{
+	"$basetexture" "Nature/puntsnow01a"
+	"$basetexture2" "tile/chambertile_floor001a"
+	"%tooltexture" "Nature/puntsnow01a"
+	"%keywords" "punt"
+	"$surfaceprop" "dirt"
+	"$surfaceprop2" "default"
+}

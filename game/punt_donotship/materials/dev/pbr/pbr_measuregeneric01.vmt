@@ -1,0 +1,8 @@
+PBR_MRAO
+{
+	$basetexture			"dev/pbr/pbr_measuregeneric01"
+	$NORMALTEXTURE			"dev/pbr/pbr_measuregeneric_normal"
+	$MRAOTEXTURE			"dev/pbr/pbr_measuregeneric_mro"
+	$envmap			"env_cubemap"
+	$surfaceprop	"concrete"
+}

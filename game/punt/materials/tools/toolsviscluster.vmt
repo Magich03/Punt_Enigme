@@ -1,0 +1,11 @@
+LightmappedGeneric
+{
+	$basetexture "tools/toolsviscluster"
+
+	$translucent 1
+
+	%tooltexture "tools/toolsviscluster"
+	%keywords "tools, sdk, vis, cluster"
+
+	%compiletrigger 1
+}

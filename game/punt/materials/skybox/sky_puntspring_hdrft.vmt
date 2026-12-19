@@ -1,0 +1,8 @@
+"unlitgeneric"
+{
+	
+	"$hdrcompressedTexture" "skybox/sky_puntspring_hdrSIDE"
+	"$nofog" 1
+	"$basetexture" "skybox/sky_puntspringSIDE"
+	"%keywords" "punt"
+}

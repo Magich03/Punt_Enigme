@@ -1,0 +1,69 @@
+"VertexlitGeneric"
+{
+	"$basetexture"	"models/props_gameplay/punt_box"
+	"$detail"		"models/props_gameplay/scanline"
+	"$bumpmap"	"dev/flat_normal"
+	"$surfaceprop" "glass"
+
+	"$envmap"	"env_cubemap"
+	"$envmaptint"	"[ .25 .25 .25]"
+
+	"$phong"		"1"
+	"$phongexponent"	"50"
+	"$phongboost"	"1"
+	"$phongfresnelranges"	"[0 0.5 1]"
+
+	"$selfillum"	"1"
+	"$softwareskin"	"1"
+
+	$evar		0
+	$lvar		0
+	$lvar1		0
+	$lvar2		0
+	$dvar		"-0.0078125"
+
+	$cvar		"[.5 .5]"
+	$svar		"[.5 .5]"
+	$rvar		0
+	$tvar		"[0 0]"
+
+	Proxies
+	{
+		linearramp
+		{
+			rate		32
+			initialValue	0
+			resultVar		$lvar
+		}
+		EntityRandom
+		{
+			scale		128
+			resultVar		$evar
+		}
+		Add
+		{
+			srcVar1		$lvar
+			srcVar2		$evar
+			resultVar		$lvar1
+		}
+		Int
+		{
+			srcVar1		$lvar1
+			resultVar		$lvar2
+		}
+		Multiply
+		{
+			srcVar1		$lvar2
+			srcVar2		$dvar
+			resultVar		"$tvar[1]"
+		}
+		texturetransform
+		{
+			centerVar		$cvar
+			scaleVar		$svar
+			rotateVar		$rvar
+			translateVar	$tvar
+			resultVar		$detailtexturetransform
+		}
+	}
+}

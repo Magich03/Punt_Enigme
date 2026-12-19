@@ -1,0 +1,87 @@
+"UserConfigData"
+{
+	"resource"
+	{
+		"mdlpicker.res"
+		{
+			"FileBrowserSplitter"
+			{
+				"child0"
+				{
+					"AssetSplitter"
+					{
+						"child1"
+						{
+							"AssetBrowser"
+							{
+								"lastBarWidth"		"474"
+								"0_hidden"		"0"
+								"0_width"		"52"
+								"1_hidden"		"0"
+								"1_width"		"211"
+								"2_hidden"		"0"
+								"2_width"		"212"
+							}
+						}
+						"0_splitter_pos"		"366.000000"
+						"1_splitter_pos"		"732.000000"
+					}
+				}
+				"child1"
+				{
+					"PreviewSplitter"
+					{
+						"child1"
+						{
+							"ViewsSheet"
+							{
+								"SequencesPage"
+								{
+									"SequencesList"
+									{
+										"lastBarWidth"		"0"
+										"0_hidden"		"0"
+										"0_width"		"52"
+									}
+								}
+								"ActivitiesPage"
+								{
+									"ActivitiesList"
+									{
+										"lastBarWidth"		"0"
+										"0_hidden"		"0"
+										"0_width"		"52"
+									}
+								}
+								"SkinsPage"
+								{
+									"SkinsList"
+									{
+										"lastBarWidth"		"0"
+										"0_hidden"		"0"
+										"0_width"		"52"
+									}
+								}
+								"InfoPage"
+								{
+									"PropData"
+									{
+										"lastBarWidth"		"0"
+										"0_hidden"		"0"
+										"0_width"		"250"
+										"1_hidden"		"0"
+										"1_width"		"52"
+									}
+								}
+							}
+						}
+						"0_splitter_pos"		"366.000000"
+						"1_splitter_pos"		"732.000000"
+					}
+				}
+				"0_splitter_pos"		"502.000000"
+				"1_splitter_pos"		"1004.000000"
+			}
+		}
+	}
+}

@@ -1,0 +1,31 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_foliage/tube_coral_d"
+	$bumpmap "models/props_foliage/tube_coral_n"
+	$surfaceprop Flesh
+
+	$lightwarptexture "models/props_foliage/coralwarp"
+
+	$phong 1
+	$phongfresnelranges "[0.5 0.75 1]"
+	$phongexponent 8
+	$phongboost 0.6
+
+	$blendtintbybasealpha 1
+
+	$treesway 1
+	$treeswayheight 60
+	$treeswaystartheight 0.3
+	$treeswayradius 10
+	$treeswaystartradius 0.3
+	$treeswaystrength 0.16
+	$treeswayspeed 0.05
+	$treeswayfalloffexp 5
+	$treeswayscrumblestrength 0.04
+	$treeswayscrumblespeed 0.8
+	$treeswayscrumblefrequency 10
+	$treeswayscrumblefalloffexp 7
+	$treeswayspeedhighwindmultiplier 5
+	$treeswayspeedlerpstart 2
+	$treeswayspeedlerpend 6
+}

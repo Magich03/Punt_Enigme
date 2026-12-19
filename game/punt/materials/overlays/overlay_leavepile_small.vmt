@@ -1,0 +1,7 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "overlays/overlay_leavepile_small"
+	"$translucent" 1
+	"$decal" 1
+	"%keywords" "punt"
+}

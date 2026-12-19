@@ -1,0 +1,14 @@
+"VertexLitGeneric"
+{
+	// kirza cizme
+	"$basetexture"			"VGUI/white"
+	"$color2"				"[0.075 0.068 0.06]"
+	"$detail"				"models/characters/punt_char_detail_leather"
+	"$detailscale"			"16"
+	"$detailblendfactor"	"1.0"
+	"$lightwarptexture"		"models/characters/punt_char_lightwarp"
+	"$phong"				"1"
+	"$phongexponent"		"18"
+	"$phongboost"			"0.6"
+	"$phongfresnelranges"	"[0.3 0.7 1]"
+}

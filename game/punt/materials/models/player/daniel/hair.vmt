@@ -1,0 +1,20 @@
+VertexLitGeneric
+{
+	$BASETEXTURE "models/player/daniel/hair_diffuse"
+
+	"$halflambert" "1"
+	"$phong" "1"
+	"$phongboost" "0.1"
+	"$phongexponent" "10"
+	"$phongtint" "[0.96863 0.78824 0.6941]"
+	"$phongfresnelranges" "[.2 .5 5]"
+	"$lightwarptexture" "models/characters/punt_char_lightwarp"
+	// Rim lighting parameters
+	"$rimlight" "1"
+	"$rimlightexponent" "1"
+	"$rimlightboost" "0.36"
+
+	$detail	"models/characters/punt_char_detail_leather"
+	$detailscale		3
+	$detailblendfactor	0.06
+}

@@ -1,0 +1,23 @@
+LightmappedGeneric
+{
+	$basetexture "nature/rock_wall_diffuse"
+	$bumpmap "nature/rock_wall_normal"
+
+	$basetexture2 "nature/coral_blend_generic_diffuse"
+	$bumpmap2 "nature/coral_blend_generic_normal"
+
+	$blendmodulatetexture "nature/coral_blend_generic_blendmodulate"
+
+	$layertint1 "[0.59 0.36 0.19]"
+	$layertint2 "[1 0.26 0.01]"
+	
+	$phong 1
+	$phongamount "[0 0 0 1]"
+	$phongexponent 64
+	$phongamount2 "[0.5 0.5 0.5 1]"
+	$phongexponent2 32
+	$phongmaskcontrastbrightness "[6 1.5]"
+	
+	$envmap "env_cubemap"
+	$envmaptint "[0 0 0]"
+}

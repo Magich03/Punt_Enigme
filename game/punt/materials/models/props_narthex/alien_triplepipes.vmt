@@ -1,0 +1,12 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_narthex/alien_triplepipes_diffuse"
+	$bumpmap "models/props_narthex/alien_triplepipes_normal"
+	$surfaceprop Metal
+
+	$envmap "env_cubemap"
+	$normalmapalphaenvmapmask 1
+	$envmaptint "[0.75 0.75 0.75]"
+
+	$envmapblurlevel 0.56
+}

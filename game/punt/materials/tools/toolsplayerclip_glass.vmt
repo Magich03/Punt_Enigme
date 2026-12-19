@@ -1,0 +1,13 @@
+LightmappedGeneric
+{
+	$basetexture "tools/toolsplayerclip_glass"
+	$surfaceprop Glass
+
+	$translucent 1
+
+	%keywords "player clip"
+
+	%compilenodraw 1
+	%compilepassbullets 1
+	%playerclip 1
+}

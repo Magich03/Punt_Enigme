@@ -1,0 +1,9 @@
+LightmappedGeneric
+{
+	"$basetexture" "wood/lobby_wood_panelled_diffuse"
+	"$color" "[0.36 0.33 0.33]"
+	"$detail" "detail/noise"
+	"$detailscale" "14"
+	"$detailblendfactor" "0.9"
+	"$surfaceprop" "Wood"
+}

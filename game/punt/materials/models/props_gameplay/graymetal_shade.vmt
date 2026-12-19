@@ -1,0 +1,5 @@
+"vertexlitgeneric"
+{
+	"$basetexture" "models/props_gameplay/graymetal_shade"
+	"$surfaceprop"	"metal"
+}

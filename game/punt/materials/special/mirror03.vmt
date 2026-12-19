@@ -1,0 +1,23 @@
+"lightmappedreflective"
+{
+	"$basetexture" "special/mirror03"
+	"$envmapmask" "special/mirror03_mask"
+	"$translucent" 1
+	
+	"$refracttexture" "_rt_WaterRefraction"
+	"$refractamount" "-0.2"
+	"$refracttint" "[1 1 1]"
+
+	"$reflecttexture" "_rt_WaterReflection"
+	"$reflectamount" "0.2"
+	"$reflecttint" "[1 1 1]"
+
+	"$fresnelpower" "1"
+	"$minreflectivity" "1.0"
+	"$maxreflectivity" "1.0"
+	
+	"$normalmap" "special/mirror03_normal"
+
+	"$surfaceprop" "glass"
+	"$bumpframe" "0"
+}

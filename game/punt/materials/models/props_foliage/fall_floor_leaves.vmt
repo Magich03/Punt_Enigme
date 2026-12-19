@@ -1,0 +1,15 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_foliage/leaf_time_diffuse"
+	$bumpmap "models/props_foliage/leaf_time_normal"
+	$surfaceprop Foliage
+
+	$alphatest 1
+
+	$phong 1
+	$phongfresnelranges "[0.5 0.75 1]"
+	$phongexponent 14
+	$phongboost 0.22
+
+	$allowalphatocoverage 1
+}

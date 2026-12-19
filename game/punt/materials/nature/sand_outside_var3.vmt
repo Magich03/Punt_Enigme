@@ -1,0 +1,12 @@
+lightmapped_4wayblend
+{
+	$basetexture "nature/sand_wet_diffuse"
+	$surfaceprop Dirt
+	$bumpmap "nature/sand_normal"
+
+	$envmap "env_cubemap"
+	"$basealphaenvmapmask" "1"
+	$envmaptint "[0.05 0.05 0.05]"
+
+	%keywords "punt"
+}

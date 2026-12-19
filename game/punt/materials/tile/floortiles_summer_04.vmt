@@ -1,0 +1,12 @@
+"patch"
+{
+	"include" "materials\tile\floortiles_shared.vmt"
+	"insert"
+	{
+		$color "{201 125 10}"
+	}
+	"replace"
+	{
+		$envmaptint "[0.75 0.75 0.75]"
+	}
+}

@@ -1,0 +1,8 @@
+"patch"
+{
+	"include" "materials\tile\floortiles_shared.vmt"
+	"insert"
+	{
+		$color "{184 73 26}"
+	}
+}

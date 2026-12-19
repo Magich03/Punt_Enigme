@@ -1,0 +1,13 @@
+LightmappedGeneric
+{
+	$basetexture "tile/narthex_tile1_diffuse"
+	$bumpmap "tile/narthex_tile1_normal"
+	$surfaceprop Tile
+
+	$envmap "env_cubemap"
+	$normalmapalphaenvmapmask 1
+	$envmaptint "[0.50 0.50 0.50]"
+	$envmapcontrast 0.25
+
+	$envmapblurlevel 0.55
+}

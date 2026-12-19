@@ -1,0 +1,7 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "punt/wasteland/roof"
+    "$model" "1"
+    "$color2" "[.65 .7 .8]"
+    "$halflambert" "1"
+}

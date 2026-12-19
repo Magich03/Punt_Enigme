@@ -1,0 +1,10 @@
+"VertexLitGeneric"
+{
+	// vunene rukavice
+	"$basetexture"			"VGUI/white"
+	"$color2"				"[0.2 0.19 0.16]"
+	"$bumpmap"				"models/characters/daniel/arms_n"
+	"$detail"				"models/characters/punt_char_detail_cloth"
+	"$detailscale"			"30"
+	"$detailblendfactor"	"0.7"
+}

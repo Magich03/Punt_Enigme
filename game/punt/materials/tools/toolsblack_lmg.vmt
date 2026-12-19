@@ -1,0 +1,7 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "Tools/toolsblack"
+	"%compileNoLight" 1
+
+	"%keywords" "tools, sdk,  platform"
+}

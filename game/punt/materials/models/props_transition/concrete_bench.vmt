@@ -1,0 +1,6 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_transition/concrete_bench_diffuse"
+	$bumpmap "models/props_transition/concrete_bench_normal"
+	$surfaceprop Concrete
+}

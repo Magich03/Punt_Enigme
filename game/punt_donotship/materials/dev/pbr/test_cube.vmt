@@ -1,0 +1,9 @@
+"PBR_MRAO"
+{
+	$BASETEXTURE		"dev\pbr\test_cube_albedo"
+	$EMISSIONTEXTURE	"dev\pbr\test_cube_emissive"
+	$MRAOTEXTURE		"dev\pbr\test_cube_mrao"
+	$NORMALTEXTURE		"dev\pbr\test_cube_normal"
+
+	"$surfaceprop" "metal"
+}

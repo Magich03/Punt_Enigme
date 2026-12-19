@@ -1,0 +1,7 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_transition/interior_main_placeholder"
+
+	$detail "models/props_transition/train_bake/tram_inside_doors"
+	$detailscale 1
+}

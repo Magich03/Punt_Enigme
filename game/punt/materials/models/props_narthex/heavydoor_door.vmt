@@ -1,0 +1,17 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_narthex/heavydoor_door_diffuse"
+	$bumpmap "models/props_narthex/heavydoor_door_normal"
+	$surfaceprop Metal
+
+	$envmap "env_cubemap"
+	$basealphaenvmapmask 1
+	$envmaptint "[0.80 0.80 0.80]"
+
+	$phong 1
+	$phongexponenttexture "models/props_narthex/heavydoor_door_exponent"
+	$phongfresnelranges "[0.5 0.75 1]"
+	$phongboost 0.64
+
+	$envmapblurlevel 0.55
+}

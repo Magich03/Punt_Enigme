@@ -1,0 +1,16 @@
+VertexLitGeneric
+{
+	"$basetexture"	"models/weapons/arms_daniel/jumpsuit_diffuse"
+
+	"$phong"		"1"
+	"$phongexponent"	"4"
+	"$phongboost"		"0.035"	
+	"$lightwarptexture"	"models/characters/punt_char_lightwarp"
+	"$phongfresnelranges"	"[2 1 5]"
+	"$halflambert"		"1"
+
+
+	"$detail"	"models/characters/punt_char_detail_cloth_synthetic"
+	"$detailscale"		10
+	"$detailblendfactor"	0.05
+}

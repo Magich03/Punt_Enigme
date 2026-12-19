@@ -1,0 +1,11 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_interiors/window_frame/window_frame_diffuse"
+	$surfaceprop Metal
+
+	$envmap "env_cubemap"
+	$basealphaenvmapmask 1
+	$INVERTENVMAPMASK 1
+	$envmaptint "[0.33 0.33 0.33]"
+	$envmapblurlevel "0.3"
+}

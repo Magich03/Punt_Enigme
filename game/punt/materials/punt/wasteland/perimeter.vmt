@@ -1,0 +1,10 @@
+LightmappedGeneric
+{
+	// Sovjetski montazni beton - originalna Punt tekstura
+	"$basetexture" "concrete/concrete_panels2_dirty_splashes_diffuse"
+	"$color" "[0.58 0.59 0.6]"
+	"$detail" "detail/noise"
+	"$detailscale" "20"
+	"$detailblendfactor" "0.82"
+	"$surfaceprop" "Concrete"
+}

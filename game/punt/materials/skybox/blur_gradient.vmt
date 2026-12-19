@@ -1,0 +1,14 @@
+Refract
+{
+	$surfaceprop Glass
+
+	$refract 1
+
+	%tooltexture "skybox/blur_gradient"
+
+	$refractmask "skybox/blur_gradient"
+	$separableblur 1
+	$separableblurintensity 0.55
+
+	$nofog 1
+}

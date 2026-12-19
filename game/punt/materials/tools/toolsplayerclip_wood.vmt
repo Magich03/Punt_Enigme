@@ -1,0 +1,11 @@
+"LightmappedGeneric"
+{
+	// Original shader: BaseTimesLightmap
+	"$basetexture" "Tools/toolsplayerclip_wood"
+	"$translucent" "1"
+	"%compilenodraw" 1
+	"%compilepassbullets" 1
+	"%playerclip" 1
+	"%keywords" "Player Clip"
+}
+

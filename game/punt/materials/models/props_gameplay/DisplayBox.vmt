@@ -1,0 +1,5 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "models/props_gameplay/DisplayBox"
+	"$envmapmask" "models/props_gameplay/DisplayBox_spec"
+}

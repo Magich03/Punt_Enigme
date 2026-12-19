@@ -1,0 +1,8 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "Metal/metalgrate013a"
+	"$surfaceprop" "metalgrate"
+	"%keywords" "punt"
+	"$alphatest" "1"
+	"$nodecal" "1"
+}

@@ -1,0 +1,17 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_signage/text_signage_diffuse"
+	$bumpmap "dev/flat_normal"
+	$surfaceprop Metal
+	
+	$envmap	"env_cubemap"
+	$envmaptint		"[ 0.045 0.045 0.045 ]"
+	$envmapcontrast 0.35
+	$envmapblurlevel 0.6
+	$envmapsaturation 0.85
+
+	$phong 1
+	$phongfresnelranges "[0.47 0.73 1]"
+	$phongexponent 15
+	$phongboost 0.15
+}

@@ -1,0 +1,16 @@
+VertexLitGeneric
+{
+	$BASETEXTURE "models/player/daniel/laces_diffuse"
+
+	"$phong" "1"
+	"$phongexponent" "15"
+	"$phongboost" "0.1"	
+	"$lightwarptexture" "models/characters/punt_char_lightwarp"
+	"$phongfresnelranges"	"[2 1 5]"
+	"$halflambert" "1"
+
+	// Rim lighting parameters
+	"$rimlight" "1"
+	"$rimlightexponent" "4"
+	"$rimlightboost" "2"
+}

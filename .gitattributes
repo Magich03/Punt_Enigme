@@ -1,0 +1,14 @@
+/game/punt/maps/punt_sp_01.bsp filter=lfs diff=lfs merge=lfs -text
+/game/punt/maps/punt_sp_03.bsp filter=lfs diff=lfs merge=lfs -text
+/game/punt/maps/punt_sp_05.bsp filter=lfs diff=lfs merge=lfs -text
+/game/punt/maps/punt_sp_06.bsp filter=lfs diff=lfs merge=lfs -text
+/game/punt/maps/punt_sp_07.bsp filter=lfs diff=lfs merge=lfs -text
+/game/punt/maps/punt_sp_08.bsp filter=lfs diff=lfs merge=lfs -text
+/game/punt/maps/punt_sp_09.bsp filter=lfs diff=lfs merge=lfs -text
+/game/punt/maps/punt_sp_10.bsp filter=lfs diff=lfs merge=lfs -text
+/game/punt/maps/punt_sp_11.bsp filter=lfs diff=lfs merge=lfs -text
+/game/punt/maps/punt_sp_11_2.bsp filter=lfs diff=lfs merge=lfs -text
+/game/punt/maps/punt_sp_12.bsp filter=lfs diff=lfs merge=lfs -text
+/game/punt/maps/punt_sp_13.bsp filter=lfs diff=lfs merge=lfs -text
+/game/punt/maps/punt_sp_14.bsp filter=lfs diff=lfs merge=lfs -text
+/game/punt/media/puntbg.bik filter=lfs diff=lfs merge=lfs -text

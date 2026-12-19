@@ -1,0 +1,23 @@
+"LightmappedGeneric"
+{
+	"$basetexture"	"plastic/plasticwall004b"
+	"$bumpmap" "plastic/plasticwall004a_height-ssbump"
+	"$ssbump" "1"
+	"%keywords" "punt"
+
+	// NOTE: Even though env_cubemap is here, it will turned off for DX6
+	// because $multipass 1 isn't defined
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[ .03 .03 .03 ]"
+	"$envmapcontrast" 0.5
+	"$envmapsaturation" 1
+
+	"$normalmapalphaenvmapmask" "1"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongmaskcontrastbrightness" "[2 1]"
+	"$phongamount" "[0.8 0.8 0.8 1]"
+
+ 	//"$phongbasetint" "0.1"
+}

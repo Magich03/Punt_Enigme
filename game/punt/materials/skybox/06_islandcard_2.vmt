@@ -1,0 +1,6 @@
+UnlitGeneric
+{
+	$basetexture "skybox/06_islandcard_2"
+
+	$translucent 1
+}

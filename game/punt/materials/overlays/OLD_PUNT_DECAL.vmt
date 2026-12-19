@@ -1,0 +1,7 @@
+LightmappedGeneric
+{
+	$basetexture "overlays/OLD_PUNT_DECAL"
+
+	$translucent 1
+	$decal 1
+}

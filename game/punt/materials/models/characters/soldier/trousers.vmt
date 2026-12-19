@@ -1,0 +1,10 @@
+"VertexLitGeneric"
+{
+	// vatirane hlace
+	"$basetexture"			"VGUI/white"
+	"$color2"				"[0.2 0.2 0.15]"
+	"$detail"				"models/characters/punt_char_detail_cloth"
+	"$detailscale"			"30"
+	"$detailblendfactor"	"0.8"
+	"$lightwarptexture"		"models/characters/punt_char_lightwarp"
+}

@@ -1,0 +1,52 @@
+"VertexlitGeneric"
+{
+	"$basetexture"	"models/weapons/puntgun/puntgun_core_emi"
+	"$bumpmap"	"dev/flat_normal"
+	"$detail"	"models/props_gameplay/scanline"
+
+	"$envmap"	"env_cubemap"
+	"$envmaptint"	"[ .05 .05 .15]"
+
+	$phong 1
+	$phongexponent 93
+	$phongboost	18
+	$phongfresnelranges	"[0.05 0.5 1]"
+	$phongtint		"[0.05 0.2 1]"
+
+	$evar			0
+	$lvar			0
+
+	$cvar			"[1 1]"
+	$svar			"[1 1]"
+	$rvar			0
+	$tvar			"[0 0]"
+
+	Proxies
+	{
+		linearramp
+		{
+			rate		-0.35
+			initialValue	0
+			resultVar		$lvar
+		}
+		EntityRandom
+		{
+			scale		3
+			resultVar		$evar
+		}
+		Add
+		{
+			srcVar1		$lvar
+			srcVar2		$evar
+			resultVar		"$tvar[1]"
+		}
+		texturetransform
+		{
+			centerVar		$cvar
+			scaleVar		$svar
+			rotateVar		$rvar
+			translateVar	$tvar
+			resultVar		$detailtexturetransform
+		}
+	}
+}

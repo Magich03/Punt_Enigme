@@ -1,0 +1,11 @@
+"vertexlitgeneric"
+{
+	"$basetexture" "glass/glass_clear"
+	"$translucent" "1"
+	"$bumpmap" "models\blank_normal"
+ 	"$envmap" "env_cubemap"
+	"$normalmapalphaenvmapmask" 1
+	"$phong"	"1"
+	"$phongboost"	"0.3"
+	"$phongfresnelranges"	"[1 1.5 2]"
+}

@@ -1,0 +1,7 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "wood/wooddoor01"
+	"$color" "[0.8 0.78 0.75]"
+	"$surfaceprop" "Wood"
+	"%keywords" "punt"
+}

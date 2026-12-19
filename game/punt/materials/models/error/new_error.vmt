@@ -1,0 +1,32 @@
+VertexLitGeneric
+{
+	$basetexture "tools/toolswhite"
+	$selfillum 1
+
+	Proxies
+	{
+		Sine
+		{
+			resultVar "$color[0]"
+			sinemin 0.00
+			sinemax 1.00
+			sineperiod 0.4
+		}
+		Sine
+		{
+			resultVar "$color[1]"
+			sinemin 0.00
+			sinemax 1.00
+			sineperiod 0.8
+		}
+		Sine
+		{
+			resultVar "$color[2]"
+			sinemin 0.00
+			sinemax 1.00
+			sineperiod 0.12
+		}
+	}
+}
+
+

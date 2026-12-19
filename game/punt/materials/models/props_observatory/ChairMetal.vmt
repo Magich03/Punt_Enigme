@@ -1,0 +1,8 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/props_observatory/ChairMetal"
+	"$surfaceprop" "Metal"
+	"$surfaceprop2" "SolidMetal"
+	"$nocull" 1
+	"$translucent" 0
+}

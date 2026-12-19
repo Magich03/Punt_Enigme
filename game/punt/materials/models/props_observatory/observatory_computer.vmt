@@ -1,0 +1,9 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_observatory/observatory_computer_albedo"
+	$bumpmap "models/props_observatory/observatory_computer_normal"
+
+	$phong 1
+	$phongexponenttexture "models/props_observatory/observatory_computer_gloss"
+	$phongboost 200.11
+}

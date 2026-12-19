@@ -1,0 +1,7 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/props_gameplay/grate"
+	"$surfaceprop" "MetalGrate"
+	"$alphatest" 1
+	"$translucent" 1
+}

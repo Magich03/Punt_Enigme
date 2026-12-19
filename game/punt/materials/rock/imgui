@@ -1,0 +1,35 @@
+[Window][Debug##Default]
+Pos=60,60
+Size=400,400
+Collapsed=0
+
+[Window][Texture Properties]
+Pos=607,26
+Size=410,732
+Collapsed=0
+
+[Window][###Texture View]
+Pos=2,25
+Size=607,731
+Collapsed=0
+
+[Window][New Texture...]
+Pos=268,238
+Size=420,589
+Collapsed=0
+
+[Window][Dear ImGui Style Editor]
+Pos=147,37
+Size=550,680
+Collapsed=0
+DockId=0x00000001,1
+
+[Window][Dear ImGui Demo]
+Pos=147,37
+Size=550,680
+Collapsed=0
+DockId=0x00000001,0
+
+[Docking][Data]
+DockNode  ID=0x00000001 Pos=147,37 Size=550,680 Selected=0x6D551092
+

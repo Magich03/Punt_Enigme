@@ -1,0 +1,7 @@
+LightmappedGeneric
+{
+	$basetexture "overlays/logo_white"
+
+	$translucent 1
+	$decal 1
+}

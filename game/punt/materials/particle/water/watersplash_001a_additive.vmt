@@ -1,0 +1,8 @@
+"Patch"
+{
+	"include" "materials/particle/water/watersplash_001a.vmt"
+	"insert"
+	{
+		"$additive" "1"
+	}
+}

@@ -1,0 +1,8 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/props_glass/RingFrame"
+	"$surfaceprop" "Metal"
+	"$surfaceprop2" "Metal_Box"
+	"$nocull" 1
+
+}

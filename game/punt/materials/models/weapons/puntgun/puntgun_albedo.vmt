@@ -1,0 +1,25 @@
+VertexLitGeneric
+{
+	$basetexture "models/weapons/puntgun/punt_gun_diffuse"
+	$bumpmap "models/weapons/puntgun/punt_gun_normal"
+
+	$envmap "env_cubemap"
+	$envmaptint "[0.5 0.5 0.5]"
+	$envmapanisotropy 1
+	$envmapanisotropyscale 0.22
+	$basealphaenvmapmask 1
+	$envmapblurlevel "0.47"
+
+	$phong 1
+	$phongfresnelranges "[0 0.5 1]"
+	$phongexponent 15
+	$phongboost 3
+
+	$selfillum 1
+	$selfillummask "models/weapons/puntgun/punt_gun_selfillummask"
+	$selfillumtint "[0.77 0.95 1]"
+
+	"$detail"				"detail/metal_detail_01"
+	"$detailscale"			"15"
+	"$detailblendfactor"	"0.2"
+}

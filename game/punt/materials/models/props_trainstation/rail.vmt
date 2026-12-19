@@ -1,0 +1,7 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/props_trainstation/rail"
+	"$surfaceprop" "Concrete"
+	"$surfaceprop2" "MudSlipperySlime"
+	"$nocull" "1"
+}

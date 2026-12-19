@@ -1,0 +1,6 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_foliage/rock/rock_04_diffuse"
+	$bumpmap "models/props_foliage/rock/rock_04_normal"
+	$surfaceprop Rock
+}

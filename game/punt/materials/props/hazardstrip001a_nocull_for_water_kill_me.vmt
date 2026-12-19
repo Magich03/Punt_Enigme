@@ -1,0 +1,7 @@
+"LightmappedGeneric"
+{
+	// aaaaaaaaaaaaaaa - Graham
+	"$basetexture" "Props/hazardstrip001a"
+	"$surfaceprop" "metalpanel"
+	"$nocull"	"1"
+}

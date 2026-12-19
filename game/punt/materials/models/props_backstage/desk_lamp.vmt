@@ -1,0 +1,12 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_backstage/desk_lamp_diffuse"
+	$bumpmap "models/props_backstage/desk_lamp_normal"
+	$surfaceprop Metal
+
+	$envmap "env_cubemap"
+	$normalmapalphaenvmapmask 1
+	$envmaptint "[0.24 0.24 0.24]"
+
+	$blendtintbybasealpha 1
+}

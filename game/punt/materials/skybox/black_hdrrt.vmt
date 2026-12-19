@@ -1,0 +1,8 @@
+"unlitgeneric"
+{
+	"$hdrcompressedTexture" "tools\toolsblack"	
+	"$nofog" 1
+"$translucent" 1
+"%noportal" 1
+	"$basetexture" "tools\toolsblack"
+}

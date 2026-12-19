@@ -1,0 +1,6 @@
+UnlitGeneric
+{
+	"$basetexture" "punt/wasteland/exit"
+	"$model" "1"
+	"$nocull" "1"
+}

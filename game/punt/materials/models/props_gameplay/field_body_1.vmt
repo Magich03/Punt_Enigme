@@ -1,0 +1,8 @@
+"Patch"
+{
+	"include"		"materials\models\props_gameplay\field_body.vmt"
+	"insert"
+	{
+		"$basetexture" "models\props_gameplay\field_body_1"
+	}
+}

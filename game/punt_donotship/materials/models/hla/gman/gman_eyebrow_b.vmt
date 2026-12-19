@@ -1,0 +1,19 @@
+"VertexLitGeneric"
+{
+	"$basetexture" 		"models/HLA/Gman/Gman_Eyebrow_b_Diff"
+	"$bumpmap"		"models/HLA/Gman/Normal_Blank"
+	"$lightwarptexture" 	"models/HLA/Gman/base_m_caucasian_wrp"
+
+	"$phong" "1"
+	"$phongalbedotint" "1"
+	"$phongexponent" "7"
+        "$phongboost"	"0.01"
+	"$phongfresnelranges"	"[1 2 4]"
+	"$halflambert" "1"
+
+	"$alphatest" "1"
+	"$nocull" "1"
+
+	"$ambientocclusion" "0"
+
+}

@@ -1,0 +1,16 @@
+"VertexlitGeneric"
+{
+	"$basetexture" 	"models/characters/lobbylady/lobbylady_head_hair"
+//	"$bumpmap" 	"models/characters/lobbylady/lobbylady_head_hair_n"
+	"$model" 	"1"
+	"$halflambert"	"1"
+
+	"$phong"		"1"
+	"$phongexponent"	"3"
+	"$phongboost"		"0.03"
+	"$rimlight"		"1"												
+	"$rimlightexponent"	"25"										
+	"$rimlightboost"	"0.65"
+	"$lightwarptexture" "models/characters/punt_char_lightwarp"
+	"$phongfresnelranges"	"[2 1 5]"
+}

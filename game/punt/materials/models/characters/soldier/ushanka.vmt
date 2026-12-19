@@ -1,0 +1,10 @@
+"VertexLitGeneric"
+{
+	// ushanka - sukno
+	"$basetexture"			"VGUI/white"
+	"$color2"				"[0.27 0.265 0.25]"
+	"$detail"				"models/characters/punt_char_detail_cloth"
+	"$detailscale"			"20"
+	"$detailblendfactor"	"1.0"
+	"$lightwarptexture"		"models/characters/punt_char_lightwarp"
+}

@@ -1,0 +1,6 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/props_underwater/building_1"
+	"$surfaceprop" "Metal"
+	"%keywords" "underwater"
+}

@@ -1,0 +1,14 @@
+"VertexlitGeneric"
+{
+	"$basetexture"	"models/props_gameplay/platform"
+
+	"$selfillum"	"1"
+
+	"$surfaceprop"		"metal"
+	"$phong"			1
+	"$phongboost"		1
+	"$phongfresnelranges"	"[1 .7 .3]"
+	"$envmaptint"		"[ .1 .1 .1 ]"
+	"$envmapconstrast"	"1"
+	"$softwareskin"	"1"
+}

@@ -1,0 +1,8 @@
+"Patch"
+{
+	"include"		"materials\models\props_gameplay\puntpanel_crt.vmt"
+	"insert"
+	{
+		"$basetexture" "models\props_gameplay\puntpanel13"
+	}
+}

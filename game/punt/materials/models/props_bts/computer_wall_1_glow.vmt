@@ -1,0 +1,5 @@
+UnlitGeneric
+{
+	$basetexture "models/props_bts/computer_wall_1_diffuse"
+	$blendtintbybasealpha 1
+}

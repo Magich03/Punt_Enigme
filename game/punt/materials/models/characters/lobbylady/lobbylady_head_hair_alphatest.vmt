@@ -1,0 +1,19 @@
+"VertexlitGeneric"
+{
+	"$basetexture"			"models/characters/lobbylady/lobbylady_head_hair"
+	"$bumpmap"				"models/characters/lobbylady/lobbylady_head_hair_n"
+//	"$color"				"[ 0.8 1 1 ]"
+	"$nocull"				"1"
+	"$AlphaTest"			"1"
+	"$AlphaTestReference"	"0.8"
+	"$AllowAlphaToCoverage"	"1"
+	"$ambientocclusion"		"0"
+//SPECULAR
+	"$phong"				"1"
+	"$phongboost"			"0.05"
+	"$phongexponent"		"7"
+
+	"$rimlight"				"1"
+	"$rimlightexponent"		"6"
+	"$rimlightboost"		"0.08"
+}

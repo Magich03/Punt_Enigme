@@ -1,0 +1,10 @@
+LightmappedGeneric
+{
+	$basetexture "tools/toolsareaportal"
+
+	$translucent 1
+
+	%keywords "tools, sdk, platform, areaportal"
+
+	%compilenolight 1
+}

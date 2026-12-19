@@ -1,0 +1,10 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "models/weapons/puntgun/glall_diffuse"
+	"$bumpmap" "models/weapons/puntgun/glall_normal"
+	"$phong" "1"
+	"$phongexponenttexture" "models/weapons/puntgun/glall_exponent"
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[0.25 0.25 0.25]"
+	"$surfaceprop" "glass"
+}

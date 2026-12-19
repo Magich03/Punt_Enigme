@@ -1,0 +1,12 @@
+LightMappedGeneric
+{
+	$basetexture "concrete\tile_floor_white"
+	"$surfaceprop" "metal"
+	"%keywords" "punt tile white"
+	"$bumpmap" "bump/tile_floor"
+	$envmap env_cubemap
+	$envmapsaturation 1
+	$envmapcontrast 1
+	$envmaptint "[ .11 .11 .11 ]"
+	$normalmapalphaenvmapmask 1
+}

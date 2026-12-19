@@ -1,0 +1,13 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_newyears/solo_cup_diffuse"
+	$bumpmap "dev/flat_normal"
+
+	$envmap "env_cubemap"
+	$envmaptint "[0.15 0.15 0.15]"
+
+	$phong 1
+	$phongfresnelranges "[0.5 0.75 1]"
+	$phongexponent 10
+	$phongboost 0.55
+}

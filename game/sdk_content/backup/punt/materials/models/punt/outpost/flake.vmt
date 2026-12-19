@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+ "$basetexture" "models/punt/outpost/flake"
+ "$translucent" "1"
+ "$model" "1"
+ "$nocull" "1"
+}

@@ -1,0 +1,10 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_newyears/plate_diffuse"
+	$bumpmap "dev/flat_normal"
+
+	$phong 1
+	$phongfresnelranges "[0.5 0.75 1]"
+	$phongexponent 12
+	$phongboost 0.45
+}

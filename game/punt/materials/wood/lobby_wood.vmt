@@ -1,0 +1,17 @@
+LightmappedGeneric
+{
+	$basetexture "wood/lobby_wood_diffuse"
+	$bumpmap "wood/lobby_wood_normal"
+	$surfaceprop Wood
+
+	$envmap "env_cubemap"
+	$normalmapalphaenvmapmask 1
+	$envmaptint "[0.32 0.32 0.32]"
+
+	$phong 1
+	$phongexponent 5
+	$phongamount "[0.5 0.37 0.23 1]"
+	$phongmaskcontrastbrightness "[1.55 1]"
+	
+	$envmapblurlevel 0.45
+}

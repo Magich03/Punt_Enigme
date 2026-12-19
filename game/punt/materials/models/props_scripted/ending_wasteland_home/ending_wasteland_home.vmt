@@ -1,0 +1,6 @@
+VertexLitGeneric
+{
+	"$basetexture" "punt/wasteland/siding_dark"
+	"$color2" "[0.85 0.85 0.85]"
+	"$surfaceprop" "Wood"
+}

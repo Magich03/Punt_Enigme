@@ -1,0 +1,6 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_backstage/timetable_screen"
+
+	$selfillum 1
+}

@@ -1,0 +1,8 @@
+LightmappedGeneric
+{
+	$translucent 1
+	$basetexture "Tools/toolscubemapvolumetwosided"
+	"%compiletrigger" 1
+	"%compilenonsolid" 1
+	"%compilenolight" 1
+}

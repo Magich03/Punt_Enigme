@@ -1,0 +1,10 @@
+"interiormapping"
+{	
+	"$basetexture"	"dev/interiormap_test_albedo"
+	"$randomseed"	"0"
+	"$roomwidth"	"2"
+	"$roomdepth"	"1"
+	"$roomoffset"	"0"
+	"$USE_WORLDPOS_AS_RANDOM_SEED" "1"
+	"$model"		"1"
+}

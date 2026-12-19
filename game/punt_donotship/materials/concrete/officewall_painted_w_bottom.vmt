@@ -1,0 +1,7 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "concrete/officewall_painted_w_bottom"
+	"$surfaceprop" "concrete"
+	"$bumpmap" "bump/officewall_painted"
+	"%keywords" "punt observation bts"
+}

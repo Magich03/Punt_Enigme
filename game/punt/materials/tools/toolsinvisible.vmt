@@ -1,0 +1,11 @@
+LightmappedGeneric
+{
+	$basetexture "tools/toolsinvisible"
+
+	$translucent 1
+
+	%keywords "tools, sdk, platform"
+
+	%compilenodraw 1
+	%compilepassbullets 1
+}

@@ -1,0 +1,9 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "plaster/officeceiling_tiled"
+	"$surfaceprop" "plaster"
+	"%keywords" "punt observation bts"
+	"$bumpmap" "bump/tile001n"
+	"$ssbump" "1"
+}
+

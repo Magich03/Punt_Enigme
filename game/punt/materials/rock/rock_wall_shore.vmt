@@ -1,0 +1,10 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "models/props_skybox/rock_wall_shore"
+	"$bumpmap" "models/props_skybox/rock_wall_shore_n"
+//	"$blendtintbybasealpha" 1
+//	"$phong" 1
+//	"$phongboost" .2
+//	"$phongexponent" 2
+//	"$phongfresnelranges" "[0.125 0.5 1]"
+}

@@ -1,0 +1,18 @@
+"VertexLitGeneric"
+{
+	$basetexture "models/props_indicators/indicator_light_yellow"
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[ .25 .25 .25]"
+	"$surfaceprop" "metal"
+	"$phong" 1
+	"$phongexponent" 128
+	"$phongboost" .1
+	"$phongfresnelranges" "[1 .7 .3]"
+	"$softwareskin" "1"
+//	"$normalmapalphaenvmapmask" "1"
+	$detail models/props_indicators/indicator_light_yellow
+	$detailscale 1
+	$detailblendfactor .5
+	$detailblendmode 5
+	$detailtint "[5 1 1]"
+}

@@ -1,0 +1,9 @@
+LightmappedGeneric
+{
+	"$basetexture" "concrete/concrete_dirty_panelS_splashes_diffuse"
+	"$color" "[0.45 0.46 0.47]"
+	"$detail" "detail/noise"
+	"$detailscale" "20"
+	"$detailblendfactor" "0.82"
+	"$surfaceprop" "Concrete"
+}

@@ -1,0 +1,10 @@
+"WorldVertexTransition"
+{
+	"$basetexture" "Nature/puntgrass01a"
+	"$basetexture2" "Nature/puntgrass01c"
+	"%tooltexture" "Nature/puntgrass01c"
+//	"$blendmodulatetexture" "Nature/grass_blendmask"
+	"%keywords" "punt"
+	"$surfaceprop" "dirt"
+	"$surfaceprop2" "dirt"
+}

@@ -1,0 +1,17 @@
+Refract
+{
+	$model 1
+	$surfaceprop Glass
+
+	$envmap "env_cubemap"
+	$envmaptint "[0.80 0.80 0.80]"
+
+	$refract 1
+	$refracttinttexture "models/props_transition/tram_outside_doors_gls"
+
+	%tooltexture "models/props_transition/tram_outside_doors_gls"
+
+	$refractmask "models/props_transition/tram_outside_doors_gls"
+	$separableblur 1
+	$separableblurintensity 0.25
+}

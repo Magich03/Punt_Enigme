@@ -1,0 +1,10 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "tile/officewall_tile_y"
+	"$bumpmap" "bump/tile_floor"
+	"$surfaceprop" "Tile"
+	"$normalmap" "bump/tile_floor"
+	"$bumpframe" "0"
+	"$ssbump" "1"
+}
+

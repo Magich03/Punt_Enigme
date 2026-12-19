@@ -1,0 +1,6 @@
+UnlitGeneric
+{
+	$basetexture "skybox/sky_puntnight_sides"
+
+	$nofog 1
+}

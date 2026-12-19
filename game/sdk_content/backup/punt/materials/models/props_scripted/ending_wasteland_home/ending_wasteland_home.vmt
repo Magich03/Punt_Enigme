@@ -1,0 +1,6 @@
+VertexLitGeneric
+{
+	"$basetexture" "punt/wasteland/barracks"
+	"$surfaceprop" "Wood"
+	"$halflambert" "1"
+}

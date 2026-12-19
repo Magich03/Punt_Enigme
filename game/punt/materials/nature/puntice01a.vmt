@@ -1,0 +1,8 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "nature/puntice01a"
+	"$surfaceprop" "ice"
+	"%keywords" "ice"
+
+	"$translucent" 1
+}

@@ -1,0 +1,7 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_transition/interior_main_diffuse"
+
+	$detail "models/props_transition/train_bake/int_main"
+	$detailscale 1
+}

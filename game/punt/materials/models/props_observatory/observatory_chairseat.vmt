@@ -1,0 +1,13 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/props_observatory/observatory_chairseat"
+	//"$envmap" "models/props_observatory/observatory_chairseat_specexp"
+
+	"$phong"				"1"
+	"$phongexponent"		"10"
+	"$phongboost"			"0.1"
+	"$phongfresnelranges"	"[1 3 8]"
+	"$rimlight"				"1"
+	"$rimlightexponent"		"16"
+	"$rimlightboost"		"0.11"
+}

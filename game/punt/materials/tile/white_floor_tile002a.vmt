@@ -1,0 +1,7 @@
+"patch"
+{
+	"include" "materials/tile/floortiles_shared.vmt"
+	"insert"
+	{
+	}
+}

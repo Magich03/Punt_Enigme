@@ -1,0 +1,6 @@
+LightmappedGeneric
+{
+	"$basetexture" "concrete/concrete_clean_diffuse"
+	"$color" "[0.49 0.51 0.55]"
+	"$surfaceprop" "Concrete"
+}

@@ -1,0 +1,16 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_interiors/levels/01/01_stairs_diffuse"
+	$bumpmap "models/props_interiors/levels/01/01_stairs_normal"
+	$surfaceprop Wood
+
+	$envmap "env_cubemap"
+	$basealphaenvmapmask 1
+
+	$phong 1
+	$phongfresnelranges "[0.5 0.75 1]"
+	$phongexponent 7
+	$phongboost 0.81
+
+	$envmapblurlevel 0.42
+}

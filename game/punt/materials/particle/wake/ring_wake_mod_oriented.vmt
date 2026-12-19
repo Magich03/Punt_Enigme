@@ -1,0 +1,8 @@
+"Patch"
+{
+	"include" "materials/particle/wake/ring_wake_mod.vmt"
+	"insert"
+	{
+		"$orientation" "3"
+	}
+}

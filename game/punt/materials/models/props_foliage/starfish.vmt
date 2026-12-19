@@ -1,0 +1,13 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_foliage/starfish_diffuse"
+	$bumpmap "models/props_foliage/starfish_normal"
+	$surfaceprop Plastic
+
+	$lightwarptexture "models/props_foliage/coralwarp"
+
+	$phong 1
+	$phongfresnelranges "[0.5 0.75 1]"
+	$phongexponent 16
+	$phongboost 0.42
+}

@@ -1,0 +1,8 @@
+"Patch"
+{
+	"include" "materials/models/props_vectech/computer_wall.vmt"
+	"insert"
+	{
+		"$color2" "[0.60 0.75 1.0]"
+	}
+}

@@ -1,0 +1,11 @@
+VertexLitGeneric
+{
+	$basetexture "models/props_office/phones/videophone_diffuse"
+	$bumpmap "models/props_office/phones/videophone_normal"
+
+	$envmap "env_cubemap"
+	$normalmapalphaenvmapmask 1
+	$envmaptint "[0.55 0.55 0.55]"
+	$envmapcontrast 0.14
+	$envmapsaturation 0.4
+}

@@ -1,0 +1,99 @@
+versioninfo
+{
+	"editorversion" "400"
+	"editorbuild" "0"
+	"mapversion" "1"
+	"formatversion" "100"
+	"prefab" "1"
+}
+world
+{
+	"id" "1"
+	"classname" "worldspawn"
+	"mapversion" "1"
+}
+entity
+{
+	"id" "2"
+	"classname" "prop_boxdropper"
+	"targetname" "boxdropper"
+	"BoxType" "$cube_type"
+	"EditorDropper" "1"
+	"EditorFrontFacing" "1"
+	"DisableAutoDrop" "$disable_autodrop"
+	"DisableAutoRespawn" "$disable_autorespawn"
+	"SpawnedEntityName" "$spawned_cube_name"
+	"origin" "0 0 0"
+	"angles" "0 0 0"
+}
+entity
+{
+	"id" "3"
+	"classname" "math_counter"
+	"targetname" "counter"
+	"max" "$connectioncount"
+	"origin" "0 0 0"
+	connections
+	{
+		"OnHitMax" "boxdropper,SpawnSelected,,0,-1"
+	}
+}
+entity
+{
+	"id" "4"
+	"classname" "logic_relay"
+	"targetname" "cube_dropper_autorespawn_relay"
+	"StartDisabled" "$disable_autorespawn"
+	"origin" "0 0 0"
+	connections
+	{
+		"OnTrigger" "boxdropper,SpawnSelected,,0,-1"
+	}
+}
+entity
+{
+	"id" "5"
+	"classname" "func_instance_io_proxy"
+	"targetname" "proxy"
+	"origin" "0 0 0"
+	connections
+	{
+		"OnProxyRelay" "counter,Add,1,0,-1"
+		"OnProxyRelay" "counter,Subtract,1,0,-1"
+		"OnProxyRelay" "cube_dropper_autorespawn_relay,Trigger,,0,-1"
+	}
+}
+entity
+{
+	"id" "6"
+	"classname" "func_instance_parms"
+	"parm1" "$connectioncount integer 0"
+	"parm2" "$cube_type integer 0"
+	"parm3" "$disable_autorespawn boolean 1"
+	"parm4" "$disable_autodrop boolean 1"
+	"parm5" "$item_fall_straight_down boolean 1"
+	"parm6" "$spawned_cube_name string"
+	"origin" "0 0 0"
+}
+entity
+{
+	"id" "7"
+	"classname" "logic_relay"
+	"targetname" "input_on"
+	"origin" "0 0 0"
+	connections
+	{
+		"OnTrigger" "counter,Add,1,0,-1"
+	}
+}
+entity
+{
+	"id" "8"
+	"classname" "logic_relay"
+	"targetname" "input_off"
+	"origin" "0 0 0"
+	connections
+	{
+		"OnTrigger" "counter,Subtract,1,0,-1"
+	}
+}

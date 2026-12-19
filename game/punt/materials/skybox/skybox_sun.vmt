@@ -1,0 +1,7 @@
+"unlitgeneric"
+{
+	"$basetexture" "skybox/skybox_sun"
+	$translucent 1
+	"$nofog" "1"
+	"%keywords" "punt"
+}

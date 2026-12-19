@@ -1,0 +1,10 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "wood/wooden_floor"
+	"$bumpmap" "bump/wooden_floor"
+	"$surfaceprop" "Tile"
+	"$normalmap" "bump/wooden_floor"
+	"$bumpframe" "0"
+	"$ssbump" "1"
+}
+

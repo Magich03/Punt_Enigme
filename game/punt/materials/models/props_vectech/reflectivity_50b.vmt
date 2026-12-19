@@ -1,0 +1,11 @@
+"vertexlitgeneric"
+{
+	"$basetexture" "dev/reflectivity_50b"
+	"$bumpmap" "models/blank_normal"
+	"$surfaceprop" metal
+	"$selfillum" 1
+	"$phong" 1
+	"$phongexponenttexture" "models/props_gameplay/puntbox_exponent" 
+	"$phongboost" 1
+	"$phongfresnelranges" "[5 1 2]"
+}

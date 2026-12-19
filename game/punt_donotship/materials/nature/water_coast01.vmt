@@ -1,0 +1,39 @@
+Water
+{
+$forceexpensive 1
+$normalmap "liquids/water_river_normal_sharp"
+$bottommaterial "nature/water_coast01_beneath"
+$flowmap "water/water_coast_flowmap"
+$flow_timeintervalinseconds 0.2 
+$flow_uvscrolldistance 0.075 
+$flow_bumpstrength 1
+$flow_timescale 0.35
+$flow_noise_texture "liquids/water_noise"
+$flow_noise_scale 150
+$flow_debug 0
+$reflect3dskybox 0
+
+"$blurrefract"	"1"
+$reflecttexture _rt_WaterReflection
+$reflectamount "1"
+$reflecttint "{37 56 58}"
+
+$refracttexture _rt_WaterRefraction
+$refractamount ".5 "
+$refracttint "{124 180 185}"
+
+$reflectentities 1
+$pseudotranslucent 0
+$waterblendfactor 0.75
+$abovewater 1
+$fogenable 1
+$fogstart 15
+$fogend 128
+$lightmapwaterfog 0
+$nofog 1
+
+"$fogcolor" "{124 180 185}"
+$flashlighttint 1
+"%compilewater" 1
+"%tooltexture" "nature/water_frame01_normal"
+}

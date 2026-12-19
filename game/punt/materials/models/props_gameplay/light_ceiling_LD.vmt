@@ -1,0 +1,6 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/props_gameplay/light_ceiling_LD"
+	"$selfillum" 1
+	"$softwareskin"	"1"
+}

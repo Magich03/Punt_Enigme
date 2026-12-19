@@ -1,0 +1,7 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/props_gameplay/GlassBox"
+	"$additive" 1
+	"$alphatest" 0
+	"$translucent" 0
+}

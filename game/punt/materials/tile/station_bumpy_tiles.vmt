@@ -1,0 +1,14 @@
+LightmappedGeneric
+{
+	$basetexture "tile/station_bumpy_tiles_diffuse"
+	$bumpmap "tile/station_bumpy_tiles_normal"
+	$surfaceprop Tile
+
+	$envmap "env_cubemap"
+	$envmaptint "[0.70 0.66 0.52]"
+	$envmapcontrast 0.5
+
+	$color "[1 0.82 0.29]"
+
+	$envmapblurlevel 0.45
+}

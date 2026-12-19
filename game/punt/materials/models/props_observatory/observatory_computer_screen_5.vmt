@@ -1,0 +1,14 @@
+UnlitGeneric
+{
+	$basetexture "models/props_observatory/observatory_computer_screen_5"
+
+	Proxies
+	{
+		TextureScroll
+		{
+			textureScrollVar $basetexturetransform
+			textureScrollRate 10
+			textureScrollAngle 270
+		}
+	}
+}

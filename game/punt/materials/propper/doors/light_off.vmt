@@ -1,0 +1,5 @@
+"vertexlitgeneric"
+{
+	"$basetexture" "models\props_gameplay\light_off"	
+    "$selfillum" 1
+}

@@ -1,0 +1,5 @@
+"vertexlitgeneric"
+{
+	"$basetexture" "models/props_observatory/desklamp_skin_001"
+	"$surfaceprop" metal
+}
