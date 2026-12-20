@@ -125,6 +125,8 @@ $Project "Client (PUNT)"
 	$Folder	"Source Files"
 	{
 		$File "punt\c_light_punctual.cpp"
+		$File "punt\narthex_core.cpp"
+		$File "punt\narthex_core.h"
 		$File "rmlui\rmlui_panel.cpp"
 		{
 			$Configuration

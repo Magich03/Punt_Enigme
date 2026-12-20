@@ -17,7 +17,7 @@ static const COMDLG_FILTERSPEC source = { L"Model compile script", L"*.qc" };
 static const wchar_t extension[] = L".qc";
 #else
 static const wchar_t title[] = L"PUNT - Compile texture";
-static const COMDLG_FILTERSPEC source = { L"Source image", L"*.png;*.tga;*.bmp;*.jpg;*.jpeg" };
+static const COMDLG_FILTERSPEC source = { L"Source image", L"*.png;*.tga;*.bmp;*.jpg;*.jpeg;*.psd;*.txt" };
 #endif
 
 static wstring Directory( const wstring &path )
@@ -39,6 +39,20 @@ static HRESULT SelectSource( wstring &path, wstring &options )
 	controls->AddCheckButton( 1, L"Normal map", FALSE );
 	controls->AddCheckButton( 2, L"Clamp edges", FALSE );
 	controls->AddCheckButton( 3, L"Disable mipmaps", FALSE );
+	controls->AddCheckButton( 4, L"Disable LOD reduction", FALSE );
+	controls->AddCheckButton( 5, L"Trilinear filtering", FALSE );
+	controls->AddComboBox( 6 );
+	controls->AddControlItem( 6, 1, L"Texture only" );
+	controls->AddControlItem( 6, 2, L"Material - LightmappedGeneric" );
+	controls->AddControlItem( 6, 3, L"Material - VertexLitGeneric" );
+	controls->AddControlItem( 6, 4, L"Material - UnlitGeneric" );
+	controls->SetSelectedControlItem( 6, 1 );
+	controls->AddComboBox( 7 );
+	controls->AddControlItem( 7, 1, L"Compression from settings or automatic" );
+	controls->AddControlItem( 7, 2, L"DXT1 - opaque" );
+	controls->AddControlItem( 7, 3, L"DXT5 - alpha" );
+	controls->AddControlItem( 7, 4, L"RGBA8888 - uncompressed" );
+	controls->SetSelectedControlItem( 7, 1 );
 #elif defined(PUNT_STUDIOMDLGUI)
 	controls->AddCheckButton( 1, L"Fast build", FALSE );
 #endif
@@ -48,6 +62,22 @@ static HRESULT SelectSource( wstring &path, wstring &options )
 	if ( SUCCEEDED( controls->GetCheckButtonState( 1, &checked ) ) && checked ) options += L" -normal";
 	if ( SUCCEEDED( controls->GetCheckButtonState( 2, &checked ) ) && checked ) options += L" -clamp";
 	if ( SUCCEEDED( controls->GetCheckButtonState( 3, &checked ) ) && checked ) options += L" -nomip";
+	if ( SUCCEEDED( controls->GetCheckButtonState( 4, &checked ) ) && checked ) options += L" -nolod";
+	if ( SUCCEEDED( controls->GetCheckButtonState( 5, &checked ) ) && checked ) options += L" -trilinear";
+	DWORD material = 1;
+	if ( SUCCEEDED( controls->GetSelectedControlItem( 6, &material ) ) )
+	{
+		if ( material == 2 ) options += L" -shader LightmappedGeneric";
+		if ( material == 3 ) options += L" -shader VertexLitGeneric";
+		if ( material == 4 ) options += L" -shader UnlitGeneric";
+	}
+	DWORD compression = 1;
+	if ( SUCCEEDED( controls->GetSelectedControlItem( 7, &compression ) ) )
+	{
+		if ( compression == 2 ) options += L" -dxt1";
+		if ( compression == 3 ) options += L" -dxt5";
+		if ( compression == 4 ) options += L" -nocompress";
+	}
 #elif defined(PUNT_STUDIOMDLGUI)
 	if ( SUCCEEDED( controls->GetCheckButtonState( 1, &checked ) ) && checked ) options += L" -fastbuild";
 #endif
@@ -139,10 +169,17 @@ static int Run( const wchar_t *arg )
 #ifdef PUNT_VTEX_GUI3
 	wstring suffix = path.substr( dot );
 	if ( _wcsicmp( suffix.c_str(), L".tga" ) && _wcsicmp( suffix.c_str(), L".png" ) &&
-		 _wcsicmp( suffix.c_str(), L".bmp" ) && _wcsicmp( suffix.c_str(), L".jpg" ) && _wcsicmp( suffix.c_str(), L".jpeg" ) ) return 2;
+		 _wcsicmp( suffix.c_str(), L".bmp" ) && _wcsicmp( suffix.c_str(), L".jpg" ) && _wcsicmp( suffix.c_str(), L".jpeg" ) &&
+		 _wcsicmp( suffix.c_str(), L".txt" ) && _wcsicmp( suffix.c_str(), L".psd" ) ) return 2;
 	wstring output = path.substr( 0, dot ) + L".vtf";
 	if ( GetFileAttributesW( output.c_str() ) != INVALID_FILE_ATTRIBUTES &&
 		( arg || MessageBoxW( NULL, output.c_str(), L"Replace existing texture?", MB_YESNO | MB_DEFBUTTON2 ) != IDYES ) ) return 2;
+	if ( options.find( L" -shader " ) != wstring::npos )
+	{
+		wstring material = path.substr( 0, dot ) + L".vmt";
+		if ( GetFileAttributesW( material.c_str() ) != INVALID_FILE_ATTRIBUTES &&
+			MessageBoxW( NULL, material.c_str(), L"Replace existing material?", MB_YESNO | MB_DEFBUTTON2 ) != IDYES ) return 2;
+	}
 #else
 	if ( _wcsicmp( path.c_str() + dot, extension ) ) return 2;
 #endif

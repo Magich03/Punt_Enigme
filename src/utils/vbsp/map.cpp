@@ -2657,7 +2657,7 @@ void CMapFile::PostLoadInstances( )
 		entity_t	*pEntity = &entities[ i ];
 		char		*pClassName = ValueForKey( pEntity, "classname" );
 
-		if( !strcmp( "env_cubemap", pClassName ) )
+		if( !Q_stricmp( "env_cubemap", pClassName ) )
 		{
 			if ( !onlyents || !BSPVersionIsPunt( g_BSPWriteVersion ) )
 			{

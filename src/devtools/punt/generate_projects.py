@@ -279,6 +279,7 @@ def external_projects(out):
                           ('libpng','image-codecs/libpng.vcxproj'),
                           ('vpk','image-codecs/vpk.vcxproj'),
                           ('bspzip','image-codecs/bspzip.vcxproj'),
+                          ('motionmapper','image-codecs/motionmapper.vcxproj'),
                           ('hammer_run_map_launcher','image-codecs/hammer_run_map_launcher.vcxproj'),
                           ('npsclient','npsclient/npsclient.vcxproj'),
                           ('localize','localize/localize.vcxproj'),

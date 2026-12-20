@@ -35,6 +35,7 @@ public:
 	virtual bool TestCollision( const Ray_t &ray, unsigned int mask, trace_t &trace );
 
 	void DispenseEntity( const char *pszClassname );
+	void ReleaseSpawnedEntity();
 	void CloseDoors();
 	void AnimateThink();
 	bool IsOpen() const { return m_bIsOpen; }
@@ -48,6 +49,8 @@ public:
 	void InputKillSpawnedEntity( inputdata_t &inputdata );
 	void InputSetCubeType( inputdata_t &inputdata );
 
+	COutputEvent	m_OnSpawn;
+	COutputEvent	m_OnCubeDissolved;
 	COutputEvent	m_OnOpen;
 	COutputEvent	m_OnClose;
 	COutputEvent	m_OnFullyOpen;
@@ -126,6 +129,8 @@ BEGIN_DATADESC( CPropBoxDropper )
 
 	DEFINE_EMBEDDED( m_BoneFollowerManager ),
 
+	DEFINE_OUTPUT( m_OnSpawn, "OnSpawn" ),
+	DEFINE_OUTPUT( m_OnCubeDissolved, "OnCubeDissolved" ),
 	DEFINE_OUTPUT( m_OnOpen, "OnOpen" ),
 	DEFINE_OUTPUT( m_OnClose, "OnClose" ),
 	DEFINE_OUTPUT( m_OnFullyOpen, "OnFullyOpen" ),
@@ -357,7 +362,7 @@ void CPropBoxDropper::AnimateThink()
 	}
 
 	if ( m_pSpawnedEntity && ( m_pSpawnedEntity->GetFlags() & FL_DISSOLVING ) )
-		m_pSpawnedEntity = NULL;
+		ReleaseSpawnedEntity();
 
 	if ( m_bEditorDropper && IsClosed() && !m_bIsAnimating && !m_bIsLocked && !m_pSpawnedEntity
 		&& ( !m_bDisableAutoDrop || ( m_bEditorHasSpawned && !m_bDisableAutoRespawn ) ) )
@@ -435,6 +440,18 @@ void CPropBoxDropper::CreateLight()
 	m_hLight = CBaseEntity::Create( "env_projectedtexture", vecPos + Vector( 0, 0, 30.0f ), GetAbsAngles(), this );
 }
 
+void CPropBoxDropper::ReleaseSpawnedEntity()
+{
+	CBaseEntity *pEntity = m_pSpawnedEntity.Get();
+	m_pSpawnedEntity = NULL;
+	m_pBaseAnim = NULL;
+	m_pPUNTBox = NULL;
+	m_hLastSpawned = NULL;
+	if ( pEntity && ( pEntity->GetFlags() & FL_DISSOLVING ) &&
+		( FClassnameIs( pEntity, "prop_punt_box" ) || FClassnameIs( pEntity, "prop_box_bomb" ) ) )
+		m_OnCubeDissolved.FireOutput( pEntity, this );
+}
+
 void CPropBoxDropper::DispenseEntity( const char *pszClassname )
 {
 	if ( IsOpen() || m_bIsLocked )
@@ -454,7 +471,7 @@ void CPropBoxDropper::DispenseEntity( const char *pszClassname )
 			pAnim->Dissolve( NULL, gpGlobals->curtime, false, 0 );
 		else
 			UTIL_Remove( pPrev );
-		m_pSpawnedEntity = NULL;
+		ReleaseSpawnedEntity();
 	}
 
 	if ( !pszClassname || !pszClassname[0] )
@@ -467,6 +484,8 @@ void CPropBoxDropper::DispenseEntity( const char *pszClassname )
 	CBaseEntity *pEntity = CBaseEntity::Create( pszClassname, vecPos, GetAbsAngles() );
 	m_pSpawnedEntity = pEntity;
 	m_pBaseAnim = pEntity;
+	m_pPUNTBox = dynamic_cast<CPuntBox *>( pEntity );
+	m_hLastSpawned = NULL;
 	if ( !pEntity )
 		return;
 
@@ -477,6 +496,7 @@ void CPropBoxDropper::DispenseEntity( const char *pszClassname )
 	if ( pEntity->VPhysicsGetObject() )
 		pEntity->VPhysicsGetObject()->EnableGravity( false );
 	pEntity->SetOwnerEntity( this );
+	m_OnSpawn.FireOutput( pEntity, this );
 }
 
 void CPropBoxDropper::InputSpawnSelected( inputdata_t &inputdata )
@@ -511,7 +531,7 @@ void CPropBoxDropper::InputSpawnSelected( inputdata_t &inputdata )
 			else if ( CBaseAnimating *pAnim = dynamic_cast<CBaseAnimating *>( m_pBaseAnim.Get() ) )
 				pAnim->Dissolve( NULL, gpGlobals->curtime, false, 0 );
 		}
-		m_pSpawnedEntity = NULL;
+		ReleaseSpawnedEntity();
 	}
 
 	Vector vecPos = SpawnPosition();
@@ -583,6 +603,7 @@ void CPropBoxDropper::InputSpawnSelected( inputdata_t &inputdata )
 	PushSpawnedEntity( pEntity );
 	if ( pEntity->VPhysicsGetObject() )
 		pEntity->VPhysicsGetObject()->EnableGravity( false );
+	m_OnSpawn.FireOutput( pEntity, this );
 }
 
 void CPropBoxDropper::InputDispenseEntity( inputdata_t &inputdata )
@@ -606,7 +627,7 @@ void CPropBoxDropper::InputDissolveSpawnedEntity( inputdata_t &inputdata )
 			pAnim->Dissolve( NULL, gpGlobals->curtime, false, 0 );
 		}
 	}
-	m_pSpawnedEntity = NULL;
+	ReleaseSpawnedEntity();
 }
 
 void CPropBoxDropper::InputKillSpawnedEntity( inputdata_t &inputdata )
@@ -627,7 +648,7 @@ void CPropBoxDropper::InputKillSpawnedEntity( inputdata_t &inputdata )
 		}
 		pCube->KillCube();
 	}
-	m_pSpawnedEntity = NULL;
+	ReleaseSpawnedEntity();
 }
 
 void CPropBoxDropper::InputSetCubeType( inputdata_t &inputdata )

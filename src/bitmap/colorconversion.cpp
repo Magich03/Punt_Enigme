@@ -1244,7 +1244,23 @@ bool ConvertImageFormat( const uint8 *src, ImageFormat srcImageFormat,
 			return true;
 		}
 	}
-	
+	else if ( srcImageFormat == IMAGE_FORMAT_RGBA32323232F && dstImageFormat == IMAGE_FORMAT_RGBA16161616F )
+	{
+		// Keep the full linear range when storing floating-point cubemap mip levels.
+		if ( !srcStride )
+			srcStride = width * 4 * sizeof( float );
+		if ( !dstStride )
+			dstStride = width * 4 * sizeof( float16 );
+		for ( int y = 0; y < height; ++y )
+		{
+			const float *in = reinterpret_cast<const float *>( src + y * srcStride );
+			float16 *out = reinterpret_cast<float16 *>( dst + y * dstStride );
+			for ( int c = 0; c < width * 4; ++c )
+				out[c].SetFloat( in[c] );
+		}
+		return true;
+	}
+
 	// Fast path for just copying a compressed texture
 	if ( ( dstImageFormat == IMAGE_FORMAT_DXT1 || dstImageFormat == IMAGE_FORMAT_DXT3 ||
 		   dstImageFormat == IMAGE_FORMAT_DXT5 || dstImageFormat == IMAGE_FORMAT_ATI1N ||

@@ -86,7 +86,7 @@ function AdvanceFight()
         EntFire("@music_script", "CallScriptFunction", "ProgressCycle");
         g_FightTimer.InterruptTimer();
         c_Core.Start1to2Transition();
-        VS.EventQueue.AddEvent( ResumeAttackCycle, 5.0, [this] );
+        VS.EventQueue.AddEvent( FinishPhaseTransition, 5.0, [this, fightStep] );
         break;
     case 2:
         fightStep = 3;
@@ -102,7 +102,7 @@ function AdvanceFight()
         EntFire("@music_script", "CallScriptFunction", "ProgressCycle");
         c_Core.Start2to3Transition();
         g_FightTimer.InterruptTimer();
-        VS.EventQueue.AddEvent( ResumeAttackCycle, 5.0, [this] );
+        VS.EventQueue.AddEvent( FinishPhaseTransition, 5.0, [this, fightStep] );
         break;
     case 4:
         fightStep = 5;
@@ -117,7 +117,7 @@ function AdvanceFight()
         fightStep = 6;
         c_Core.Start3to4Transition();
         g_FightTimer.InterruptTimer();
-        VS.EventQueue.AddEvent( ResumeAttackCycle, 5.0, [this] );
+        VS.EventQueue.AddEvent( FinishPhaseTransition, 5.0, [this, fightStep] );
         break;
     case 6:
         fightStep = 7;
@@ -135,11 +135,9 @@ function AdvanceFight()
         c_Core.StartFinale();
         break;
     case 8:
-        fightStep = 9;
-        VS.EventQueue.AddEvent( CorePostBossTimerEnd, 30.0, [this] );
-        break;
     case 9:
-        fightStep = 10;
+        ++fightStep;
+        VS.EventQueue.CancelEventsByInput( CorePostBossTimerEnd );
         VS.EventQueue.AddEvent( CorePostBossTimerEnd, 30.0, [this] );
         break;
     }
@@ -166,6 +164,8 @@ function EndFight(success)
     if (fightStep >= 11) return
     if (fightStep < 8 || Entities.FindByName(null, "pulse_inner")) StopCoreAttacks()
     fightStep = success ? 11 : 12
+    g_FightTimer.StopTimer()
+    VS.EventQueue.CancelEventsByInput(CorePostBossTimerEnd)
     EntFire("core", "RunScriptCode", "VS.EventQueue.Clear()")
     EntFire("arena_sector_*", "TurnOff")
     EntFire("phase2_weird_particles", "Stop")
@@ -756,7 +756,13 @@ function StartAttackCycle()
     if (fightStep == 0) AdvanceFight();
 }
 
+function FinishPhaseTransition(step)
+{
+    if (fightStep == step) AdvanceFight();
+}
+
 function ResumeAttackCycle()
 {
-    if (fightStep > 0 && fightStep < 10) AdvanceFight();
+    if (fightStep == 1 || fightStep == 3 || fightStep == 5 || fightStep == 7 || fightStep == 8 || fightStep == 9)
+        AdvanceFight();
 }

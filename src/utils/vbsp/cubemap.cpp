@@ -287,8 +287,28 @@ void Cubemap_BuildPuntData()
 			namedVolumes.Insert( name, i );
 	}
 
-	if ( !g_nCubemapSamples )
-		Warning( "WARNING: Map does not contain env_cubemaps. Add env_cubemap samples for local reflections.\n" );
+	const bool needsDefault = g_nCubemapSamples == 0;
+	entity_t fallback = {};
+	if ( needsDefault )
+	{
+		Warning( "WARNING: Map does not contain env_cubemaps.\n" );
+		fallback.origin.Init();
+		int i;
+		for ( i = 0; i < g_MainMap->num_entities; ++i )
+		{
+			entity_t &spawn = g_MainMap->entities[i];
+			if ( !Q_stricmp( ValueForKey( &spawn, "classname" ), "info_player_start" ) )
+			{
+				fallback.origin = spawn.origin + Vector( 0, 0, 64 );
+				Msg( "Placing default cubemap at info_player_start + eye height.\n" );
+				break;
+			}
+		}
+		if ( i == g_MainMap->num_entities )
+			Warning( "Placing default cubemap at world origin. This may cause problems!\n" );
+		Cubemap_InsertSample( fallback.origin, 0 );
+		Cubemap_SaveBrushSides( "" );
+	}
 
 	const int width = 256;
 	const int height = MAX_MAP_CUBEMAPSAMPLES;
@@ -306,10 +326,10 @@ void Cubemap_BuildPuntData()
 	s_PuntCubemapDetails.RemoveAll();
 	s_PuntCubemapVolumes.RemoveAll();
 	s_PuntCubemapBrushPriorities.RemoveAll();
-	for ( int i = 0; i < g_MainMap->num_entities; ++i )
+	for ( int i = needsDefault ? -1 : 0; i < g_MainMap->num_entities; ++i )
 	{
-		entity_t &entity = g_MainMap->entities[i];
-		if ( Q_stricmp( ValueForKey( &entity, "classname" ), "env_cubemap" ) )
+		entity_t &entity = i < 0 ? fallback : g_MainMap->entities[i];
+		if ( i >= 0 && Q_stricmp( ValueForKey( &entity, "classname" ), "env_cubemap" ) )
 			continue;
 		PuntCubemapDetailDisk_t detail = {};
 		detail.m_nIndex = s_PuntCubemapDetails.Count();

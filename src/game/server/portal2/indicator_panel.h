@@ -89,8 +89,28 @@ public:
 	void InputCheck( inputdata_t &indata );
 	void InputUncheck( inputdata_t &indata );
 
+#ifdef PUNT
+	using BaseClass::KeyValue;
+	bool KeyValue( const char *key, const char *value ) override;
+	void Activate() override;
+#endif
+
 private:
 	
+#ifdef PUNT
+	void InputPuntActivate( inputdata_t &data );
+	void InputPuntDeactivate( inputdata_t &data );
+	void PuntTimerExpired();
+	void SetPuntActive( bool active, CBaseEntity *pActivator );
+	void UpdatePuntIndicators();
+
+	bool m_bPuntPanel, m_bPuntActive, m_bPuntTimed, m_bPuntQuiet;
+	bool m_bPuntInvert, m_bPuntInvert2, m_bPuntInvert3;
+	string_t m_iszPuntIndicator2, m_iszPuntIndicator3;
+	float m_flPuntTimeAmount;
+	COutputEvent m_OnPuntActivate, m_OnPuntDeactivate;
+#endif
+
 	void CreateIndicatorPanel( void );
 	void ToggleIndicatorLights( bool bLightsOn );
 	void ToggleThink( void );

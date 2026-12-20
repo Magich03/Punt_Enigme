@@ -20,7 +20,6 @@
 #include "cdll_engine_int.h"
 #include "filesystem.h"
 #include "filesystem_engine.h"
-#include "ivtex.h"
 #include "materialsystem/itexture.h"
 #include "view.h"
 #include "tier0/dbg.h"
@@ -58,49 +57,84 @@ static ConVar mat_force_tonemap_scale( "mat_force_tonemap_scale", "0.0", FCVAR_C
 
 static const char *facingName[6] = { "rt", "lf", "bk", "ft", "up", "dn" };
 
-//-----------------------------------------------------------------------------
-// Load, unload vtex 
-//-----------------------------------------------------------------------------
-static IVTex* VTex_Load( CSysModule** pModule )
+#if !defined( DEDICATED )
+
+// Cubemap builds render outside the normal frame loop. Drain queued studio draws
+// before changing the view or reading the back buffer.
+extern void V_RenderVGuiOnly();
+
+class CCubemapRenderScope
 {
-	// load the vtex dll
-	IVTex *pIVTex = NULL;
-	*pModule = FileSystem_LoadModule( "vtex_dll" );
-	if ( *pModule )
+public:
+	CCubemapRenderScope() : m_bQueued( Host_AllowQueuedMaterialSystem( false ) )
 	{
-		CreateInterfaceFn factory = Sys_GetFactory( *pModule );
-		if ( factory )
-		{
-			pIVTex = ( IVTex * )factory( IVTEX_VERSION_STRING, NULL );
-		}
+		V_RenderVGuiOnly();
 	}
-
-	if ( !pIVTex )
+	~CCubemapRenderScope()
 	{
-		ConMsg( "Can't load vtex_dll.dll\n" );
+		Host_AllowQueuedMaterialSystem( m_bQueued );
 	}
+private:
+	bool m_bQueued;
+};
 
-	return pIVTex;
+static bool ValidCubemapSize( int size )
+{
+	return size > 0 && size <= 1024 && (size & (size - 1)) == 0 &&
+		size <= videomode->GetModeWidth() && size <= videomode->GetModeHeight();
 }
 
-static void VTex_Unload( CSysModule *pModule )
+static bool ReadCubemapFace( IMatRenderContext *ctx, int screenSize, IVTFTexture *cube, int face, bool hdr )
 {
-	FileSystem_UnloadModule( pModule );
+	const int size = cube->Width();
+	CUtlMemory<unsigned char> pixels( 0, screenSize * screenSize * (hdr ? 8 : 4) );
+	ImageLoader::ResampleInfo_t info;
+	info.m_nSrcWidth = info.m_nSrcHeight = screenSize;
+	info.m_nDestWidth = info.m_nDestHeight = size;
+	info.m_flSrcGamma = info.m_flDestGamma = 1.0f;
+	info.m_pDest = cube->ImageData( 0, face, 0 );
+	info.m_pSrc = pixels.Base();
+	if ( hdr )
+	{
+		ITexture *target = materials->FindTexture( "_rt_FullFrameFB", TEXTURE_GROUP_RENDER_TARGET );
+		if ( !target || target->IsError() )
+			return false;
+		ctx->PushRenderTargetAndViewport( target );
+		ctx->ReadPixels( 0, 0, screenSize, screenSize, pixels.Base(), IMAGE_FORMAT_RGBA16161616F );
+		ctx->PopRenderTargetAndViewport();
+		CUtlMemory<unsigned char> floats( 0, screenSize * screenSize * 16 );
+		if ( !ImageLoader::ConvertImageFormat( pixels.Base(), IMAGE_FORMAT_RGBA16161616F,
+			floats.Base(), IMAGE_FORMAT_RGBA32323232F, screenSize, screenSize ) )
+			return false;
+		info.m_pSrc = floats.Base();
+		if ( !ImageLoader::ResampleRGBA32323232F( info ) )
+			return false;
+		for ( int i = 0; i < size * size; ++i )
+			reinterpret_cast<float *>( info.m_pDest )[4*i+3] = 1.0f;
+	}
+	else
+	{
+		ctx->ReadPixels( 0, 0, screenSize, screenSize, pixels.Base(), IMAGE_FORMAT_RGBA8888 );
+		if ( !ImageLoader::ResampleRGBA8888( info ) )
+			return false;
+		for ( int i = 0; i < size * size; ++i )
+			info.m_pDest[4*i+3] = 255;
+	}
+	return !g_LostVideoMemory;
 }
+
 
 
 //-----------------------------------------------------------------------------
 // Main entry point for taking cubemap snapshots
 //-----------------------------------------------------------------------------
-static void TakeCubemapSnapshot( const Vector &origin, const char *pFileNameBase, int screenBufSize,
-						 int tgaSize, bool bPFM )
+static bool TakeCubemapSnapshot( Vector origin, const char *pFileNameBase, int tgaSize, bool bPFM, IVTFTexture *cube = NULL )
 {
-	if ( IsGameConsole() )
-		return;
+	if ( IsGameConsole() || g_LostVideoMemory || !ValidCubemapSize( tgaSize ) )
+		return false;
 
-	if ( g_LostVideoMemory )
-		return;
-
+	bool success = true;
+	const float previousExposure = mat_force_tonemap_scale.GetFloat();
 	ITexture *pSaveRenderTarget = NULL;
 	
 	CMatRenderContextPtr pRenderContext( materials );
@@ -112,9 +146,10 @@ static void TakeCubemapSnapshot( const Vector &origin, const char *pFileNameBase
 		pRenderContext->SetRenderTarget( NULL );
 	}
 
-	// HACK HACK HACK!!!!  
-	// If this is lower than the size of the render target (I think) we don't get water.
-	screenBufSize = 512;
+	// Render water reflections at 512 where possible, even for small samples.
+	int screenBufSize = MAX( 512, tgaSize );
+	while ( screenBufSize > videomode->GetModeWidth() || screenBufSize > videomode->GetModeHeight() )
+		screenBufSize >>= 1;
 	
 	char	name[1024];
 	CViewSetup	view;
@@ -130,8 +165,8 @@ static void TakeCubemapSnapshot( const Vector &origin, const char *pFileNameBase
 	view.x = 0;
 	view.y = 0;
 
-	view.width = ( float )screenBufSize;
-	view.height = ( float )screenBufSize;
+	view.width = view.m_nUnscaledWidth = screenBufSize;
+	view.height = view.m_nUnscaledHeight = screenBufSize;
 
 
 	const char *pExtension = ".tga";
@@ -230,19 +265,35 @@ static void TakeCubemapSnapshot( const Vector &origin, const char *pFileNameBase
 					exposure *= 0.75;
 					materials->SwapBuffers();
 				}
-				mat_force_tonemap_scale.SetValue( 0.0f );
-				Q_snprintf( name, sizeof( name ), "%s%s%s", pFileNameBase, facingName[side],pExtension );
-//				hdr_map.WritePFM(name);
+				mat_force_tonemap_scale.SetValue( previousExposure );
+				if ( cube )
+				{
+					float *dest = reinterpret_cast<float *>( cube->ImageData( 0, face_idx[side], 0 ) );
+					for ( int y = 0; y < tgaSize; ++y )
+					for ( int x = 0; x < tgaSize; ++x )
+					{
+						for ( int c = 0; c < 3; ++c )
+							*dest++ = hdr_map.Pixel( x, y, 0, c );
+						*dest++ = 1.0f;
+					}
+				}
 			}
 			else
 			{
 				g_ClientDLL->RenderView( view, nFlags, 0 );
+				if ( cube )
+				{
+					success = ReadCubemapFace( pRenderContext, screenBufSize, cube, face_idx[side], true );
+					if ( !success )
+						break;
+					continue;
+				}
 				Q_snprintf( name, sizeof( name ), "%s%s%s", pFileNameBase, facingName[side],pExtension );
 				Assert( strlen( name ) < 1023 );
 				videomode->TakeSnapshotTGARect( name, 0, 0, screenBufSize, screenBufSize, tgaSize, tgaSize, bPFM, face_idx[side]);
 			}
 		}
-		if (g_pMaterialSystemHardwareConfig->GetHDRType() == HDR_TYPE_INTEGER)
+		if ( !cube && g_pMaterialSystemHardwareConfig->GetHDRType() == HDR_TYPE_INTEGER)
 		{
 // 			FloatCubeMap_t OutEnvmap(tgaSize, tgaSize);
 // 			for(int f=0;f<6;f++)
@@ -268,6 +319,14 @@ static void TakeCubemapSnapshot( const Vector &origin, const char *pFileNameBase
 			
 			
 			g_ClientDLL->RenderView( view, nFlags, 0 );
+			if ( cube )
+			{
+				success = ReadCubemapFace( pRenderContext, screenBufSize, cube, face_idx[side], false );
+				materials->SwapBuffers();
+				if ( !success )
+					break;
+				continue;
+			}
 			Q_snprintf( name, sizeof( name ), "%s%s%s", pFileNameBase, facingName[side],pExtension );
 			Assert( strlen( name ) < 1023 );
 			videomode->TakeSnapshotTGARect( name, 0, 0, screenBufSize, screenBufSize, tgaSize, tgaSize, bPFM, face_idx[side]);
@@ -284,23 +343,8 @@ static void TakeCubemapSnapshot( const Vector &origin, const char *pFileNameBase
 	{
 		pRenderContext->SetRenderTarget( pSaveRenderTarget );
 	}
+	return success && !g_LostVideoMemory;
 }
-
-
-//-----------------------------------------------------------------------------
-// Interface factory for VTex
-//-----------------------------------------------------------------------------
-void* CubemapsFSFactory( const char *pName, int *pReturnCode )
-{
-	if ( IsGameConsole() )
-		return NULL;
-
-	if ( Q_stricmp( pName, FILESYSTEM_INTERFACE_VERSION ) == 0 )
-		return g_pFileSystem;
-
-	return NULL;
-}
-
 
 class CCubemapCollection
 {
@@ -330,64 +374,34 @@ bool CCubemapCollection::Add( char const *szCubemapFile )
 	}
 }
 
-
-//-----------------------------------------------------------------------------
-// Generates a cubemap .vtf from .TGA snapshots
-//-----------------------------------------------------------------------------
-static void BuildSingleCubemap( const char *pVTFName, const Vector &vecOrigin,
-	int nSize, bool bHDR, const char *pGameDir, IVTex *ivt, CCubemapCollection *pCC )
+static bool BuildSingleCubemap( const Vector &origin, int size, bool hdr, CUtlBuffer &output )
 {
-	if ( IsGameConsole() )
-		return;
-
-	if ( pCC && !pCC->Add( pVTFName ) )
-		return; // Already compiled
-
-	int nScreenBufSize = 4 * nSize;
-	TakeCubemapSnapshot( vecOrigin, pVTFName, nScreenBufSize, nSize, bHDR );
-
-	char pTXTName[ MAX_PATH ];
-	Q_strncpy( pTXTName, pVTFName, sizeof(pTXTName) );
-	Q_SetExtension( pTXTName, ".txt", sizeof(pTXTName) );
-
-	// HDRFIXME: Make this go to a buffer instead.
-	FileHandle_t fp = g_pFileSystem->Open( pTXTName, "w" );
-	if( bHDR )
+	if ( !ValidCubemapSize( size ) )
 	{
-		g_pFileSystem->FPrintf( fp, "\"pfm\" \"1\"\n" );
-		// HDRFIXME: Make sure that we can mip and lod and get rid of this.
+		Warning( "Bad cubemap size %d. Use a power of two within the current viewport.\n", size );
+		return false;
 	}
-	// don't let any dest alpha creep into the image
-	g_pFileSystem->FPrintf( fp, "\"stripalphachannel\" \"1\"\n" );
-	g_pFileSystem->Close( fp );
+	IVTFTexture *cube = CreateVTFTexture();
+	if ( !cube )
+		return false;
 
-	if ( ivt )
+	const ImageFormat format = hdr ? IMAGE_FORMAT_RGBA32323232F : IMAGE_FORMAT_RGBA8888;
+	bool ok = cube->Init( size, size, 1, format, TEXTUREFLAGS_ENVMAP, 1 );
+	if ( ok )
+		ok = TakeCubemapSnapshot( origin, NULL, size, hdr, cube );
+	if ( ok )
 	{
-		char *argv[64];
-		int iArg = 0;
-		argv[iArg++] = "";
-		argv[iArg++] = "-oldcubepath";		// Process one file per face (new authoring path uses one file per cubemap)
-		argv[iArg++] = "-quiet";
-		argv[iArg++] = "-UseStandardError";	// These are only here for the -currently released- version of vtex.dll.
-		argv[iArg++] = "-WarningsAsErrors";
-		argv[iArg++] = pTXTName;
-		ivt->VTex( CubemapsFSFactory, pGameDir, iArg, argv );
+		cube->FixCubemapFaceOrientation();
+		cube->GenerateMipmaps();
+		cube->ComputeReflectivity();
+		if ( hdr )
+			cube->ConvertImageFormat( IMAGE_FORMAT_RGBA16161616F, false );
+		ok = cube->Serialize( output );
 	}
-
-	g_pFileSystem->RemoveFile( pTXTName, NULL );
-
-	const char *pSrcExtension = bHDR ? ".pfm" : ".tga";
-	for( int i = 0; i < 6; i++ )
-	{
-		char pTempName[MAX_PATH];
-		Q_snprintf( pTempName, sizeof( pTempName ), "%s%s", pVTFName, facingName[i] );
-		Q_SetExtension( pTempName, pSrcExtension, sizeof(pTempName) );
-		g_pFileSystem->RemoveFile( pTempName, NULL );
-	}
+	DestroyVTFTexture( cube );
+	return ok;
 }
 
-
-#if !defined( DEDICATED )
 
 //-----------------------------------------------------------------------------
 // Grab six views for environment mapping tests
@@ -405,17 +419,17 @@ CON_COMMAND( envmap, "" )
 		Q_FileBase( modelloader->GetName( ( model_t *)world->GetModel() ), base, sizeof( base ) );
 	}
 	else
-	{
-		Q_strncpy( base, "Env", sizeof( base ) );
-	}
+		return;
 
 	int strLen = strlen( base ) + strlen( "cubemap_screenshots/" ) + 1;
 	char *str = ( char * )stackalloc( strLen );
 	Q_snprintf( str, strLen, "cubemap_screenshots/%s", base );
 	g_pFileSystem->CreateDirHierarchy( "cubemap_screenshots", "DEFAULT_WRITE_PATH" );
 
-	TakeCubemapSnapshot( MainViewOrigin(), str, mat_envmapsize.GetInt(), mat_envmaptgasize.GetInt(), 
-		g_pMaterialSystemHardwareConfig->GetHDRType() != HDR_TYPE_NONE );
+	CCubemapRenderScope renderScope;
+	if ( !TakeCubemapSnapshot( MainViewOrigin(), str, mat_envmaptgasize.GetInt(),
+			g_pMaterialSystemHardwareConfig->GetHDRType() != HDR_TYPE_NONE ) )
+		Warning( "Failed to capture cubemap faces.\n" );
 }
 
 
@@ -479,8 +493,8 @@ static void WriteLightProbe( const char *pBasePath, const LightingState_t& state
 			pLight->SetValue( "origin", wl.origin );
 			pLight->SetValue( "direction", wl.normal );
 			pLight->SetValue( "attenuation", Vector( wl.constant_attn, wl.linear_attn, wl.quadratic_attn ) );
-			pLight->SetValue( "theta", 2.0f * acos( wl.stopdot ) );
-			pLight->SetValue( "phi", 2.0f * acos( wl.stopdot2 ) );
+			pLight->SetValue( "theta", 2.0f * acosf( clamp( wl.stopdot, -1.0f, 1.0f ) ) );
+			pLight->SetValue( "phi", 2.0f * acosf( clamp( wl.stopdot2, -1.0f, 1.0f ) ) );
 			pLight->SetValue( "exponent", wl.exponent ? wl.exponent : 1.0f );
 			pLight->SetValue( "maxDistance", wl.radius );
 			break;
@@ -536,45 +550,38 @@ CON_COMMAND( lightprobe,
 		nTGASize = atoi( args[2] );
 	}
 
-	CSysModule *pModule;
-	IVTex *pIVTex = VTex_Load( &pModule );
-	if ( !pIVTex )
+	if ( !entitylist->GetClientEntity( 0 ) || !ValidCubemapSize( nTGASize ) ||
+		 !args[1][0] || V_IsAbsolutePath( args[1] ) || V_strstr( args[1], ".." ) ||
+		 V_strstr( args[1], ":" ) || V_strlen( args[1] ) > MAX_PATH - 40 )
+	{
+		Warning( "Use lightprobe <relative name> [power of two within viewport] on a loaded map.\n" );
 		return;
+	}
 
 	char pBasePath[MAX_PATH];
 	Q_snprintf( pBasePath, sizeof(pBasePath), "materials/lightprobes/%s", args[1] );
 	Q_StripFilename( pBasePath );
 	g_pFileSystem->CreateDirHierarchy( pBasePath, "DEFAULT_WRITE_PATH" );
 
-	char pTemp[MAX_PATH];
-	char pMaterialSrcPath[MAX_PATH];
-	Q_snprintf( pTemp, sizeof(pTemp), "materialsrc/lightprobes/%s", args[1] );
-	GetModContentSubdirectory( pTemp, pMaterialSrcPath, sizeof(pMaterialSrcPath) );
-	Q_StripFilename( pMaterialSrcPath );
-	g_pFileSystem->CreateDirHierarchy( pMaterialSrcPath, NULL );
-
-	char pGameDir[MAX_OSPATH];
-	COM_GetGameDir( pGameDir, sizeof( pGameDir ) );
-
-	bool bHDR = g_pMaterialSystemHardwareConfig->GetHDRType() != HDR_TYPE_NONE;
-	if ( bHDR )
+	CCubemapRenderScope renderScope;
+	const Vector origin = MainViewOrigin();
+	const bool bHDR = g_pMaterialSystemHardwareConfig->GetHDRType() != HDR_TYPE_NONE;
+	for ( int pass = bHDR ? 1 : 0; pass >= 0; --pass )
 	{
-		char pTemp2[MAX_PATH];
-		Q_snprintf( pTemp2, sizeof(pTemp2), "materialsrc/lightprobes/%s_hdr", args[1] );
-
-		GetModContentSubdirectory( pTemp2, pMaterialSrcPath, sizeof(pMaterialSrcPath) );
-		BuildSingleCubemap( pMaterialSrcPath, MainViewOrigin(), nTGASize, true, pGameDir, pIVTex, NULL );
+		CUtlBuffer texture;
+		char path[MAX_PATH];
+		Q_snprintf( path, sizeof( path ), "materials/lightprobes/%s%s.vtf", args[1], pass ? "_hdr" : "" );
+		if ( !BuildSingleCubemap( origin, nTGASize, pass != 0, texture ) ||
+			 !g_pFileSystem->WriteFile( path, "MOD", texture ) )
+		{
+			Warning( "Could not write lightprobe texture '%s'.\n", path );
+			return;
+		}
 	}
-
-	GetModContentSubdirectory( pTemp, pMaterialSrcPath, sizeof(pMaterialSrcPath) );
-	BuildSingleCubemap( pMaterialSrcPath, MainViewOrigin(), nTGASize, false, pGameDir, pIVTex, NULL );
-
-	VTex_Unload( pModule );
-
 	// Get the lighting at the point
 	LightingState_t lightingState;
 	LightcacheGetDynamic_Stats stats;
-	LightcacheGetDynamic( MainViewOrigin(), lightingState, stats, NULL );
+	LightcacheGetDynamic( origin, lightingState, stats, NULL );
 
 	Q_snprintf( pBasePath, sizeof(pBasePath), "materials/lightprobes/%s", args[1] );
 	WriteLightProbe( pBasePath, lightingState, bHDR );
@@ -817,46 +824,8 @@ static void CubemapSampleName( char *path, int size, const char *directory, cons
 			static_cast<int>( sample.origin.y ), static_cast<int>( sample.origin.z ), suffix );
 }
 
-static void AddSampleToBSPFile( bool bHDR, mcubemapsample_t *pSample, int index, const char *matDir, IBSPPack *iBSPPack, CCubemapCollection *pCC, const char* gameDir )
-{
-	if ( IsGameConsole() )
-		return;
 
-	char inputTextureName[512];
-	CubemapSampleName( inputTextureName, sizeof( inputTextureName ), matDir, *pSample, index, bHDR ? "_hdr.vtf" : ".vtf" );
-
-	if ( pCC && !pCC->Add( inputTextureName ) )
-		return; // Already added earlier
-
-	char localPath[1024];
-	if ( !g_pFileSystem->GetLocalPath( inputTextureName, localPath, sizeof(localPath) ) )
-	{
-		Warning( "vtex failed to compile cubemap '%s'!\n", inputTextureName );
-	}
-	else
-	{
-		// Rename the cubemap for storage in the BPS ( "blah_hdr.vtf" -> "blah.hdr.vtf" )
-		char outputTextureName[512];
-		CubemapSampleName( outputTextureName, sizeof( outputTextureName ), matDir, *pSample, index, bHDR ? ".hdr.vtf" : ".vtf" );
-		Q_FixSlashes( localPath );
-		iBSPPack->AddFileToPack( outputTextureName, localPath );
-	}
-
-	char fullPath[MAX_PATH];
-	V_snprintf( fullPath, MAX_PATH, "%s%s", gameDir, inputTextureName );
-	g_pFileSystem->RemoveFile( fullPath );
-}
-
-
-/*
-===============
-R_BuildCubemapSamples
-
-Take a cubemap at each "cubemap" entity in the current map.
-===============
-*/
-// HOLY CRAP THIS NEEDS TO BE CLEANED UP
-
+static int savedMouseEnable, savedOpenPortals;
 //Added these to seperate from R_BuildCubemapSamples to a) clean it up abit and b) fix the issue where if it fails, mouse is disabled.
 static bool saveShadows = true;
 static bool bDrawWater = true;
@@ -885,6 +854,7 @@ void R_BuildCubemapSamples_PreBuild()
 	ConVarRef cl_mouseenable( "cl_mouseenable" );
 	if( cl_mouseenable.IsValid() )
 	{
+		savedMouseEnable = cl_mouseenable.GetInt();
 		cl_mouseenable.SetValue( 0 );
 	}
 	
@@ -940,6 +910,7 @@ void R_BuildCubemapSamples_PreBuild()
 	ConVarRef r_portalsopenall( "r_portalsopenall" );
 	if( r_portalsopenall.IsValid() )
 	{
+		savedOpenPortals = r_portalsopenall.GetInt();
 		r_portalsopenall.SetValue( 1 );
 	}
 
@@ -970,7 +941,7 @@ void R_BuildCubemapSamples_PostBuild()
 	ConVarRef cl_mouseenable( "cl_mouseenable" );
 	if( cl_mouseenable.IsValid() )
 	{
-		cl_mouseenable.SetValue( 1 );
+		cl_mouseenable.SetValue( savedMouseEnable );
 	}
 	ConVarRef r_shadows( "r_shadows" );
 	if( r_shadows.IsValid() )
@@ -1001,7 +972,7 @@ void R_BuildCubemapSamples_PostBuild()
 	ConVarRef r_portalsopenall( "r_portalsopenall" );
 	if( r_portalsopenall.IsValid() )
 	{
-		r_portalsopenall.SetValue( 0 );
+		r_portalsopenall.SetValue( savedOpenPortals );
 	}
 	ConVarRef r_occlusion( "r_occlusion" );
 	if( r_occlusion.IsValid() )
@@ -1029,6 +1000,8 @@ void R_BuildCubemapSamples( int numIterations )
 	if ( IsGameConsole() )
 		return;
 
+	if ( !entitylist->GetClientEntity( 0 ) || numIterations < 1 )
+		return;
 	// Make sure that the file is writable before building cubemaps.
 	Assert( g_pFileSystem->FileExists( GetBaseLocalClient().m_szLevelName, "GAME" ) );
 	if( !g_pFileSystem->IsFileWritable( GetBaseLocalClient().m_szLevelName, "GAME" ) )
@@ -1080,37 +1053,6 @@ void R_BuildCubemapSamples( int numIterations )
 			return;
 		}
 		
-		int oldDrawMRMModelsVal = 1;
-		ConVarRef drawMRMModelsCVar( "r_drawothermodels" );
-		if( drawMRMModelsCVar.IsValid() )
-		{
-			oldDrawMRMModelsVal = drawMRMModelsCVar.GetInt();
-			drawMRMModelsCVar.SetValue( 0 );
-		}
-
-		bool bOldLightSpritesActive = ActivateLightSprites( true );
-
-		// load the vtex dll
-		CSysModule *pModule;
-		IVTex *ivt = VTex_Load( &pModule );
-		if ( !ivt )
-			return;
-		
-		// materials dir
-		char pTemp[MAX_PATH], pMatDir[MAX_PATH];
-		Q_snprintf( pTemp, sizeof(pTemp), "materials/maps/%s", mapName );
-		GetModSubdirectory( pTemp, pMatDir, MAX_PATH );
-		g_pFileSystem->CreateDirHierarchy( pMatDir, NULL );
-
-		// materialsrc dir
-		char pMaterialSrcDir[MAX_PATH];
-		Q_snprintf( pTemp, sizeof( pTemp ), "materialsrc/maps/%s", mapName );
-		GetModContentSubdirectory( pTemp, pMaterialSrcDir, MAX_PATH );
-		g_pFileSystem->CreateDirHierarchy( pMaterialSrcDir, NULL );
-
-		char gameDir[MAX_OSPATH];
-		GetModSubdirectory( "", gameDir, sizeof( gameDir ) );
-		
 		model_t *pWorldModel = ( model_t *)world->GetModel();
 		char mapPath[MAX_PATH];
 		Q_snprintf( mapPath, sizeof( mapPath ), "maps/%s.bsp", mapName );
@@ -1124,80 +1066,92 @@ void R_BuildCubemapSamples( int numIterations )
 			g_pFileSystem->Close( bsp );
 		}
 		const bool bIndexed = LittleLong( header[0] ) == IDBSPHEADER && BSPVersionIsPunt( LittleLong( header[1] ) );
-		int i;
-		for( i = 0; i < pWorldModel->brush.pShared->m_nCubemapSamples; i++ )
+		const int count = pWorldModel->brush.pShared->m_nCubemapSamples;
+		if ( LittleLong( header[0] ) != IDBSPHEADER || !count )
 		{
-			mcubemapsample_t  *pCubemapSample = &pWorldModel->brush.pShared->m_pCubemapSamples[i];
-
-			int tgaSize = ( pCubemapSample->size == 0 ) ? mat_envmaptgasize.GetInt() : 1 << ( pCubemapSample->size-1 );
-			int screenBufSize = 4 * tgaSize;
-			if ( (screenBufSize > videomode->GetModeWidth()) || (screenBufSize > videomode->GetModeHeight()) )
-			{
-				Warning( "Cube map buffer size %d x %d is bigger than screen!\nRun at a higher resolution! or reduce your cubemap resolution (needs 4X)\n", screenBufSize, screenBufSize );
-				// BUGBUG: We'll leak DLLs/handles if we break out here, but this should be infrequent.
-				R_BuildCubemapSamples_PostBuild(); 
-				return;
-			}
+			Warning( "No local BSP or cubemap samples for '%s'.\n", mapName );
+			R_BuildCubemapSamples_PostBuild();
+			return;
 		}
 
-		bool bSupportsHDR = g_pMaterialSystemHardwareConfig->GetHDRType() != HDR_TYPE_NONE;
-
-		CCubemapCollection uniqueCubemaps;
-
-		for( i = 0; i < pWorldModel->brush.pShared->m_nCubemapSamples; i++ )
-		{
-			Warning( "bounce: %d/%d sample: %d/%d\n", bounce+1, numIterations, i+1, pWorldModel->brush.pShared->m_nCubemapSamples );
-			mcubemapsample_t  *pCubemapSample = &pWorldModel->brush.pShared->m_pCubemapSamples[i];
-
-			char pVTFName[ MAX_PATH ];
-			CubemapSampleName( pVTFName, sizeof( pVTFName ), pMaterialSrcDir, *pCubemapSample, bIndexed ? i : -1, bSupportsHDR ? "_hdr" : "" );
-
-			int nTgaSize = ( pCubemapSample->size == 0 ) ? mat_envmaptgasize.GetInt() : 1 << ( pCubemapSample->size-1 );
-			BuildSingleCubemap( pVTFName, pCubemapSample->origin, nTgaSize, bSupportsHDR, gameDir, ivt, &uniqueCubemaps );
-		}
-		uniqueCubemaps.Purge(); // Finished compiling cubemaps
-
-		ActivateLightSprites( bOldLightSpritesActive );
-
-		VTex_Unload( pModule );
-
-		// load the bsppack dll
-		IBSPPack *iBSPPack = NULL;
+		CSysModule *pModule;
+		IBSPPackUpdate *iBSPPack = NULL;
 		pModule = FileSystem_LoadModule( "bsppack" );
 		if ( pModule )
 		{
 			CreateInterfaceFn factory = Sys_GetFactory( pModule );
 			if ( factory )
 			{
-				iBSPPack = ( IBSPPack * )factory( IBSPPACK_VERSION_STRING, NULL );
+				iBSPPack = ( IBSPPackUpdate * )factory( IBSPPACK_UPDATE_VERSION, NULL );
 			}
 		}
 		if( !iBSPPack )
 		{
 			ConMsg( "Can't load bsppack.dll\n" );
+			if ( pModule )
+				FileSystem_UnloadModule( pModule );
 			R_BuildCubemapSamples_PostBuild(); 
 			return;
 		}
+		ConVarRef drawMRMModelsCVar( "r_drawothermodels" );
+		if( drawMRMModelsCVar.IsValid() )
+		{
+			drawMRMModelsCVar.SetValue( 0 );
+		}
 
+		bool bOldLightSpritesActive = ActivateLightSprites( true );
+		const bool bSupportsHDR = g_pMaterialSystemHardwareConfig->GetHDRType() != HDR_TYPE_NONE;
+		char pMatDir[MAX_PATH];
 		iBSPPack->SetHDRMode( bSupportsHDR );
 
-		iBSPPack->LoadBSPFile( g_pFileSystem, fullMapPath );
+		CUtlBuffer map;
+		bool ok = iBSPPack->BeginUpdate( g_pFullFileSystem, fullMapPath, map );
+		if ( !ok )
+			Warning( "Cannot update the embedded pack in %s.\n", fullMapPath );
 
 		// Cram the textures into the bsp.
 		Q_snprintf( pMatDir, sizeof(pMatDir), "materials/maps/%s", mapName );
-		
-		for ( i=0 ; i < pWorldModel->brush.pShared->m_nCubemapSamples ; i++ )
+		CCubemapCollection uniqueCubemaps;
+		for ( int i = 0; ok && i < count; ++i )
 		{
-			mcubemapsample_t *pSample = &pWorldModel->brush.pShared->m_pCubemapSamples[i];
-			AddSampleToBSPFile( bSupportsHDR, pSample, bIndexed ? i : -1, pMatDir, iBSPPack, &uniqueCubemaps, gameDir );
-		}
-		uniqueCubemaps.Purge(); // Finished adding cubemaps to BSP file
+			const mcubemapsample_t &sample = pWorldModel->brush.pShared->m_pCubemapSamples[i];
+			char name[MAX_PATH];
+			CubemapSampleName( name, sizeof( name ), pMatDir, sample, bIndexed ? i : -1,
+				bSupportsHDR ? ".hdr.vtf" : ".vtf" );
+			if ( !uniqueCubemaps.Add( name ) )
+				continue;
 
-		Cubemap_CreateDefaultCubemap( mapName, iBSPPack );
-		
-		iBSPPack->WriteBSPFile( fullMapPath );
+			Msg( "bounce: %d/%d sample: %d/%d\n", bounce+1, numIterations, i+1, count );
+			int size = sample.size == 0 ? mat_envmaptgasize.GetInt() :
+				( sample.size > 0 && sample.size <= 11 ? 1 << (sample.size - 1) : 0 );
+			CUtlBuffer texture;
+			if ( !BuildSingleCubemap( sample.origin, size, bSupportsHDR, texture ) )
+			{
+				ok = false;
+				break;
+			}
+			iBSPPack->AddBufferToPack( name, texture.Base(), texture.TellPut(), false );
+		}
+		ActivateLightSprites( bOldLightSpritesActive );
+		if ( ok )
+		{
+			if ( !bIndexed )
+				Cubemap_CreateDefaultCubemap( mapName, iBSPPack );
+			ok = iBSPPack->CommitUpdate( fullMapPath, map );
+			if ( !ok )
+				Warning( "Could not replace %s with the updated BSP.\n", fullMapPath );
+		}
 		iBSPPack->ClearPackFile();
 		FileSystem_UnloadModule( pModule );
+		if ( !ok )
+		{
+			Warning( "Cubemap capture failed, map left unchanged.\n" );
+			R_BuildCubemapSamples_PostBuild();
+			UpdateMaterialSystemConfig();
+			return;
+		}
+		if ( bounce + 1 != numIterations )
+			continue;
 
 		if ( Host_IsSinglePlayerGame() )
 		{
@@ -1223,12 +1177,7 @@ void R_BuildCubemapSamples( int numIterations )
 #if !defined( DEDICATED ) && !defined( _GAMECONSOLE )
 CON_COMMAND( buildcubemaps, "Rebuild cubemaps." )
 {
-	extern void V_RenderVGuiOnly();
-
-	bool bAllow = Host_AllowQueuedMaterialSystem(false);
-
-	// do this to force a frame to render so the material system syncs up to single thread mode
-	V_RenderVGuiOnly();
+	CCubemapRenderScope renderScope;
 	if ( args.ArgC() == 1 )
 	{
 		R_BuildCubemapSamples( 1 );
@@ -1241,7 +1190,6 @@ CON_COMMAND( buildcubemaps, "Rebuild cubemaps." )
 	{
 		ConMsg( "Usage: buildcubemaps [numBounces]\n" );
 	}
-	Host_AllowQueuedMaterialSystem(bAllow);
 }
 #endif // DEDICATED
 

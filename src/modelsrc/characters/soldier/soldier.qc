@@ -5,9 +5,9 @@ $body "gloves" "soldier_gloves.smd"
 $body "rifle" "soldier_rifle.smd"
 $cdmaterials "models/characters/soldier/"
 $surfaceprop "flesh"
-$bbox -16 -16 0 16 16 72
-$cbox -16 -16 0 16 16 72
-$illumposition 0 0 36
+$bbox -16 -16 0 16 16 77
+$cbox -16 -16 0 16 16 77
+$illumposition 0 0 55
 $sequence sentry_idle "sentry_idle.smd" fps 30 loop
 $sequence intercept "intercept.smd" fps 30
 $sequence cover "cover.smd" fps 30

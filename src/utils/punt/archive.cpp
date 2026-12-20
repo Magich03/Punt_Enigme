@@ -283,51 +283,135 @@ static Bytes MakeZip(const Files &files)
     return result;
 }
 
+static string FoldName(string name)
+{
+    for (char &c : name) c = char(tolower((unsigned char)c));
+    return name;
+}
+
+static bool IsCubemap(const string &name, const Bytes &file)
+{
+    // Keep parallax tables, ordinary textures and custom environment maps intact.
+    if (file.size() < 24 || Get(file,0) != 0x00465456 || !(Get(file,20) & 0x4000)) return false;
+    string path = FoldName(name);
+    if (path.compare(0,15,"materials/maps/") || fs::path(path).extension() != ".vtf") return false;
+    string stem = fs::path(path).stem().string();
+    if (stem.size() >= 4 && stem.compare(stem.size()-4,4,".hdr") == 0) stem.resize(stem.size()-4);
+    if (stem == "cubemapdefault") return true;
+    if (stem.compare(0,12,"env_cubemap_") == 0)
+        return stem.size() > 12 && stem.find_first_not_of("0123456789",12) == string::npos;
+    // Legacy maps use c<x>_<y>_<z> instead of numbered samples.
+    if (stem.empty() || stem[0] != 'c') return false;
+    size_t i = 1;
+    for (int axis = 0; axis < 3; ++axis)
+    {
+        if (axis && (i == stem.size() || stem[i++] != '_')) return false;
+        if (i < stem.size() && stem[i] == '-') ++i;
+        size_t first = i;
+        while (i < stem.size() && isdigit((unsigned char)stem[i])) ++i;
+        if (i == first) return false;
+    }
+    return i == stem.size();
+}
+
+static void AddList(Files &files, const char *list, const char *prefix, bool update)
+{
+    ifstream in(list);
+    Require(bool(in),"List file missing");
+    map<string,string> names;
+    if (update)
+        for (const auto &entry : files) names.emplace(FoldName(entry.first),entry.first);
+    string name,path;
+    while (getline(in,name))
+    {
+        if (name.empty()) continue;
+        if (prefix)
+        {
+            path = name;
+            name = (fs::path(prefix) / fs::path(path).filename()).generic_string();
+        }
+        else Require(bool(getline(in,path)),"Expected disk path after archive name");
+        name = SafeName(name);
+        if (update) name = names.emplace(FoldName(name),name).first->second;
+        files[name] = Read(path);
+    }
+    Require(in.eof() && !in.bad(),"Error reading file list");
+}
+
 static void Run(int argc, char **argv)
 {
-    const char *usage = "bspzip -dir map.bsp | -extract map.bsp out.zip | -extractfiles map.bsp folder\n"
-                        "       -addfile map.bsp path diskfile out.bsp | -addlist map.bsp list.txt out.bsp";
+    const char *usage = "bspzip -dir map.bsp | -extract map.bsp out.zip | -extractfiles map.bsp [folder]\n"
+                        "       -extractcubemaps map.bsp folder | -deletecubemaps map.bsp\n"
+                        "       -addfile map.bsp path diskfile out.bsp | -addfiles map.bsp prefix list.txt out.bsp\n"
+                        "       -addlist map.bsp list.txt out.bsp | -addorupdatelist map.bsp list.txt out.bsp";
     Require(argc >= 3,usage);
-    string mode = argv[1];
+    string mode = FoldName(argv[1]);
     Bytes map = Read(argv[2]);
-    constexpr size_t pak = 8+16*40, header = 8+16*64+4;
+    constexpr size_t pak = 8+16*40;
+    const unsigned version = Get(map,4);
+    const unsigned lumps = (version == 32 || version == 33) ? 66 : 64;
+    const size_t header = 8+16*lumps+4;
     Require(map.size() >= header && Get(map,0) == 0x50534256,"Expected a VBSP map");
     size_t pos = Get(map,pak), len = Get(map,pak+4);
     Require(pos <= map.size() && len <= map.size()-pos && (!len || pos >= header));
     Bytes zip(map.begin()+pos,map.begin()+pos+len);
     if (mode == "-extract" && argc == 4) return Write(argv[3],zip);
     Files files = ReadZip(zip);
-    if ((mode == "-dir" && argc == 3) || (mode == "-extractfiles" && argc == 4))
+    if ((mode == "-dir" && argc == 3) || (mode == "-extractfiles" && (argc == 3 || argc == 4)) ||
+        (mode == "-extractcubemaps" && argc == 4))
     {
-        for (auto &[name,file] : files)
+        for (const auto &[name,file] : files)
         {
+            if (mode == "-extractcubemaps" && !IsCubemap(name,file)) continue;
             cout << name << "\n";
-            if (mode == "-extractfiles") Extract(argv[3],name,file);
+            if (mode != "-dir") Extract(argc == 4 ? argv[3] : ".",name,file);
         }
         return;
     }
     if (mode == "-addfile" && argc == 6) files[SafeName(argv[3])] = Read(argv[4]);
-    else if (mode == "-addlist" && argc == 5)
+    else if (mode == "-addfiles" && argc == 6) AddList(files,argv[4],argv[3],false);
+    else if ((mode == "-addlist" || mode == "-addorupdatelist") && argc == 5)
+        AddList(files,argv[3],nullptr,mode == "-addorupdatelist");
+    else if (mode == "-deletecubemaps" && argc == 3)
     {
-        ifstream in(argv[3]);
-        Require(bool(in),"List file missing");
-        string name,path;
-        while (getline(in,name))
+        size_t before = files.size();
+        for (auto it = files.begin(); it != files.end();)
         {
-            if (name.empty()) continue;
-            Require(bool(getline(in,path)),"Expected disk path after archive name");
-            files[SafeName(name)] = Read(path);
+            if (IsCubemap(it->first,it->second)) it = files.erase(it);
+            else ++it;
         }
+        if (before == files.size()) return;
     }
     else throw runtime_error(usage);
 
     // Keep absolute game-lump offsets intact even if the pak is not the final lump.
     zip = MakeZip(files);
-    if (len && pos+len == map.size()) map.resize(pos);
-    while (map.size()%4) map.push_back(0);
-    uint32_t fields[] = { Size(map.size()),Size(zip.size()) };
+    if (len)
+    {
+        bool last = true;
+        for (unsigned i = 0; i < lumps; ++i)
+        {
+            if (i == 40) continue;
+            size_t start = Get(map,8+16*i), size = Get(map,12+16*i);
+            Require(!size || start >= pos+len || (start <= pos && size <= pos-start),"Overlapping BSP lumps");
+            if (size && start >= pos+len) last = false;
+        }
+        if (last && map.size()-pos-len < 4 &&
+            all_of(map.begin()+pos+len,map.end(),[](unsigned char value){ return value == 0; }))
+            map.resize(pos);
+        else fill(map.begin()+pos,map.begin()+pos+len,0);
+    }
+    if (pos+len <= map.size() && zip.size() <= len)
+        copy(zip.begin(),zip.end(),map.begin()+pos);
+    else
+    {
+        while (map.size()%4) map.push_back(0);
+        pos = map.size();
+        Require(pos <= INT32_MAX && zip.size() <= INT32_MAX-pos,"BSP too large");
+        Append(map,zip);
+    }
+    uint32_t fields[] = { Size(pos),Size(zip.size()) };
     memcpy(map.data()+pak,fields,sizeof(fields));
-    Append(map,zip);
     Write(argv[argc-1],map);
 }
 #endif

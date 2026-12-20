@@ -77,6 +77,10 @@
 #include "clientmode_asw.h"
 #endif
 
+#if defined( PUNT )
+#include "punt/narthex_core.h"
+#endif
+
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
@@ -6959,6 +6963,10 @@ void CBaseWorldView::DrawExecute( float waterHeight, view_id_t viewID, float wat
 			DrawRecursivePortalViews();
 #endif
 			DrawDeferredClippedOpaqueRenderables( pRenderContext, RENDERABLES_RENDER_PATH_NORMAL, pArrFastClippedOpaqueRenderables );
+#if defined( PUNT )
+			if ( viewID == VIEW_MAIN && !building_cubemaps.GetBool() )
+				DrawNarthexCore( pRenderContext, CurrentViewOrigin() );
+#endif
 			DrawTranslucentRenderables( false, false );
 			DrawNoZBufferTranslucentRenderables();
 		}

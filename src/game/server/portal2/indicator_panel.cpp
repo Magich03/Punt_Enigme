@@ -262,6 +262,24 @@ DEFINE_INPUTFUNC( FIELD_VOID, "Start",		InputStart ),
 DEFINE_INPUTFUNC( FIELD_VOID, "Stop",		InputStop ),
 DEFINE_INPUTFUNC( FIELD_VOID, "Reset",		InputReset ),
 
+#ifdef PUNT
+DEFINE_FIELD( m_bPuntPanel, FIELD_BOOLEAN ),
+DEFINE_FIELD( m_bPuntActive, FIELD_BOOLEAN ),
+DEFINE_KEYFIELD( m_bPuntTimed, FIELD_BOOLEAN, "timed" ),
+DEFINE_KEYFIELD( m_bPuntQuiet, FIELD_BOOLEAN, "quiet" ),
+DEFINE_KEYFIELD( m_flPuntTimeAmount, FIELD_FLOAT, "timeamount" ),
+DEFINE_KEYFIELD( m_iszPuntIndicator2, FIELD_STRING, "indicator2" ),
+DEFINE_KEYFIELD( m_iszPuntIndicator3, FIELD_STRING, "indicator3" ),
+DEFINE_KEYFIELD( m_bPuntInvert, FIELD_BOOLEAN, "invertindicator" ),
+DEFINE_KEYFIELD( m_bPuntInvert2, FIELD_BOOLEAN, "invertindicator2" ),
+DEFINE_KEYFIELD( m_bPuntInvert3, FIELD_BOOLEAN, "invertindicator3" ),
+DEFINE_INPUTFUNC( FIELD_VOID, "Activate", InputPuntActivate ),
+DEFINE_INPUTFUNC( FIELD_VOID, "Deactivate", InputPuntDeactivate ),
+DEFINE_OUTPUT( m_OnPuntActivate, "OnActivate" ),
+DEFINE_OUTPUT( m_OnPuntDeactivate, "OnDeactivate" ),
+DEFINE_THINKFUNC( PuntTimerExpired ),
+#endif
+
 DEFINE_THINKFUNC( ToggleThink ),
 
 END_DATADESC()
@@ -269,8 +287,88 @@ END_DATADESC()
 LINK_ENTITY_TO_CLASS( prop_indicator_panel, CPropIndicatorPanel );
 
 
+#ifdef PUNT
+static const char *const s_PuntIndicatorModel = "models/props_vectech/indicator_panel.mdl";
+
+bool CPropIndicatorPanel::KeyValue( const char *key, const char *value )
+{
+	if ( !Q_stricmp( key, "timed" ) || !Q_stricmp( key, "timeamount" ) || !Q_stricmp( key, "quiet" ) ||
+		!Q_stricmp( key, "indicator2" ) || !Q_stricmp( key, "indicator3" ) || !Q_stricmp( key, "invertindicator" ) ||
+		!Q_stricmp( key, "invertindicator2" ) || !Q_stricmp( key, "invertindicator3" ) ||
+		!Q_stricmp( key, "OnActivate" ) || !Q_stricmp( key, "OnDeactivate" ) )
+		m_bPuntPanel = true;
+	return BaseClass::KeyValue( key, value );
+}
+
+void CPropIndicatorPanel::Activate()
+{
+	CBaseAnimating::Activate();
+	if ( m_bPuntPanel ) UpdatePuntIndicators();
+}
+
+void CPropIndicatorPanel::UpdatePuntIndicators()
+{
+	m_nSkin = m_bPuntActive ? 1 : 0;
+	const string_t groups[] = { m_target, m_iszPuntIndicator2, m_iszPuntIndicator3 };
+	const bool invert[] = { m_bPuntInvert, m_bPuntInvert2, m_bPuntInvert3 };
+	for ( int i = 0; i < ARRAYSIZE( groups ); ++i )
+	{
+		if ( groups[i] == NULL_STRING ) continue;
+		CBaseEntity *pLight = NULL;
+		while ( ( pLight = gEntList.FindEntityByName( pLight, groups[i] ) ) != NULL )
+			pLight->SetTextureFrameIndex( m_bPuntActive != invert[i] );
+	}
+}
+
+void CPropIndicatorPanel::SetPuntActive( bool active, CBaseEntity *pActivator )
+{
+	if ( !m_bPuntPanel || m_bPuntActive == active ) return;
+	m_bPuntActive = active;
+	UpdatePuntIndicators();
+	if ( m_bPuntTimed )
+	{
+		if ( active )
+		{
+			if ( !m_bPuntQuiet ) EmitSound( "Punt.TickTock_Loop" );
+			SetThink( &CPropIndicatorPanel::PuntTimerExpired );
+			SetNextThink( gpGlobals->curtime + ( m_flPuntTimeAmount > 0.0f ? m_flPuntTimeAmount : 1.0f ) );
+		}
+		else
+		{
+			if ( !m_bPuntQuiet ) StopSound( "Punt.TickTock_Loop" );
+			SetThink( NULL );
+		}
+	}
+	if ( active ) m_OnPuntActivate.FireOutput( pActivator, this );
+	else m_OnPuntDeactivate.FireOutput( pActivator, this );
+}
+
+void CPropIndicatorPanel::PuntTimerExpired()
+{
+	SetPuntActive( false, this );
+}
+
+void CPropIndicatorPanel::InputPuntActivate( inputdata_t &data )
+{
+	SetPuntActive( true, data.pActivator );
+}
+
+void CPropIndicatorPanel::InputPuntDeactivate( inputdata_t &data )
+{
+	SetPuntActive( false, data.pActivator );
+}
+#endif
+
 void CPropIndicatorPanel::Precache( void )
 {
+#ifdef PUNT
+	if ( m_bPuntPanel )
+	{
+		PrecacheModel( s_PuntIndicatorModel );
+		if ( m_bPuntTimed && !m_bPuntQuiet ) PrecacheScriptSound( "Punt.TickTock_Loop" );
+		return;
+	}
+#endif
 	UTIL_PrecacheOther( "vgui_indicator_panel" );
 }
 
@@ -283,12 +381,22 @@ void CPropIndicatorPanel::Spawn( void )
 	SetMoveType( MOVETYPE_NONE );
 	AddEFlags( EFL_FORCE_CHECK_TRANSMIT );
 
+#ifdef PUNT
+	if ( m_bPuntPanel )
+	{
+		SetModel( s_PuntIndicatorModel );
+		return;
+	}
+#endif
 	CreateIndicatorPanel();
 }
 
 //-----------------------------------------------------------------------------
 void CPropIndicatorPanel::UpdateOnRemove( void )
 {
+#ifdef PUNT
+	if ( m_bPuntActive && m_bPuntTimed && !m_bPuntQuiet ) StopSound( "Punt.TickTock_Loop" );
+#endif
 	UTIL_Remove( m_hIndicatorPanel );
 	
 	BaseClass::UpdateOnRemove();

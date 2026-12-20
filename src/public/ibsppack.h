@@ -42,4 +42,14 @@ public:
 
 #define IBSPPACK_VERSION_STRING "IBSPPACK003"
 
+class CUtlBuffer;
+abstract_class IBSPPackUpdate : public IBSPPack
+{
+public:
+	virtual bool BeginUpdate( IFileSystem *fs, const char *path, CUtlBuffer &map ) = 0;
+	virtual bool CommitUpdate( const char *path, CUtlBuffer &map ) = 0;
+};
+
+#define IBSPPACK_UPDATE_VERSION "IBSPPackUpdate001"
+
 #endif // IBSPPACK_H

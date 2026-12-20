@@ -43,21 +43,40 @@ public:
 			return;
 		}
 		if ( m_bLocked ) SetPuntable( false );
-		else if ( m_nCharge > 0 && m_bShouldTickDown )
-		{
-			--m_nCharge;
-			if ( m_nCharge == 0 )
-			{
-				PlaySound( m_FullyDischargedSound );
-				m_OnFullyDischarged.FireOutput( this, this );
-			}
-			else
-			{
-				PlaySound( m_PartialDischargedSound );
-				m_OnPartialDischarge.FireOutput( this, this );
-			}
-		}
+		else if ( m_bShouldTickDown ) DischargeStep();
 		this->SetNextThink( gpGlobals->curtime + m_DischargeRate );
+	}
+	void DischargeStep()
+	{
+		if ( m_nCharge <= 0 ) return;
+		--m_nCharge;
+		if ( m_nCharge == 0 )
+		{
+			PlaySound( m_FullyDischargedSound );
+			m_OnFullyDischarged.FireOutput( this, this );
+		}
+		else
+		{
+			PlaySound( m_PartialDischargedSound );
+			m_OnPartialDischarge.FireOutput( this, this );
+		}
+	}
+	void InputForceTickUp( inputdata_t & )
+	{
+		if ( m_bIsTimed ? m_bActive : m_nCharge >= m_intActivationLevel ) return;
+		OnPuntActivate();
+	}
+	void InputForceTickDown( inputdata_t & )
+	{
+		if ( !m_bIsTimed )
+		{
+			DischargeStep();
+			return;
+		}
+		if ( !m_bActive ) return;
+		this->SetNextThink( TICK_NEVER_THINK, "CountDown" );
+		this->SetNextThink( TICK_NEVER_THINK, "Timer" );
+		TimerReset();
 	}
 	void OnPuntActivate() override
 	{
@@ -178,6 +197,7 @@ protected:
 	}
 	void CoilSpawn()
 	{
+		if ( m_intActivationLevel < 1 ) m_intActivationLevel = 1;
 		m_bLocked = false;
 		m_bActive = false;
 		SetPuntable( true );
@@ -277,6 +297,8 @@ BEGIN_DATADESC( CPropPUNTCoil )
 	DEFINE_FIELD( m_nCharge, FIELD_INTEGER ),
 	DEFINE_FIELD( m_nSecondsLeft, FIELD_INTEGER ),
 	DEFINE_FIELD( m_flActivationTime, FIELD_TIME ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ForceTickUp", InputForceTickUp ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ForceTickDown", InputForceTickDown ),
 	DEFINE_INPUTFUNC( FIELD_VOID, "Reset", InputReset ),
 	DEFINE_INPUTFUNC( FIELD_VOID, "Lock", InputLock ),
 	DEFINE_INPUTFUNC( FIELD_VOID, "Unlock", InputUnlock ),
@@ -316,6 +338,8 @@ BEGIN_DATADESC( CFuncPUNTCoil )
 	DEFINE_FIELD( m_nCharge, FIELD_INTEGER ),
 	DEFINE_FIELD( m_nSecondsLeft, FIELD_INTEGER ),
 	DEFINE_FIELD( m_flActivationTime, FIELD_TIME ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ForceTickUp", InputForceTickUp ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ForceTickDown", InputForceTickDown ),
 	DEFINE_INPUTFUNC( FIELD_VOID, "Reset", InputReset ),
 	DEFINE_INPUTFUNC( FIELD_VOID, "Lock", InputLock ),
 	DEFINE_INPUTFUNC( FIELD_VOID, "Unlock", InputUnlock ),

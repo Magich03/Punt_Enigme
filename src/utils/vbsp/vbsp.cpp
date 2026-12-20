@@ -1079,6 +1079,10 @@ int RunVBSP( int argc, char **argv )
 		{
 			g_BSPWriteVersion = PUNT_BSPVERSION;
 		}
+		else if (!Q_stricmp(argv[i], "-use_cubemap_patches"))
+		{
+			Msg( "Obsolete option -use_cubemap_patches ignored. PUNT stores cubemap indices in brush data.\n" );
+		}
 		else if (!Q_stricmp(argv[i], "-onlyents"))
 		{
 			Msg ("onlyents = true\n");
