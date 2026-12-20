@@ -11,6 +11,16 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
+#ifdef PUNT
+// where the world model of the gun sits relative to the hand (forward, left, up) and how it is turned
+static ConVar punt_w_gun_x( "punt_w_gun_x", "4", FCVAR_CHEAT );
+static ConVar punt_w_gun_y( "punt_w_gun_y", "0", FCVAR_CHEAT );
+static ConVar punt_w_gun_z( "punt_w_gun_z", "1", FCVAR_CHEAT );
+static ConVar punt_w_gun_pitch( "punt_w_gun_pitch", "0", FCVAR_CHEAT );
+static ConVar punt_w_gun_yaw( "punt_w_gun_yaw", "90", FCVAR_CHEAT );
+static ConVar punt_w_gun_roll( "punt_w_gun_roll", "0", FCVAR_CHEAT );
+#endif
+
 
 C_CombatWeaponClone::C_CombatWeaponClone( CBaseCombatWeapon *pWeaponParent ) 
 : m_pWeaponParent( pWeaponParent ) 
@@ -136,8 +146,38 @@ void C_CombatWeaponClone::UpdateClone( void )
 	}
 }
 
+#ifdef PUNT
+// w_puntgun shares no bone with Daniel, so bone merging leaves it at the carrier's feet.
+// Put it in his right hand, pointing where he looks. Only the co-op partner sees this.
+bool C_CombatWeaponClone::UpdateCarriedInHand( void )
+{
+	C_BasePlayer *pOwner = ToBasePlayer( m_pWeaponParent->GetOwner() );
+	const int nHand = pOwner ? pOwner->LookupBone( "daniel_arm_r_hand" ) : -1;
+	if ( nHand < 0 )
+		return false;
+
+	QAngle angHand;
+	pOwner->GetBonePosition( nHand, m_vCarriedOrigin, angHand );
+
+	Vector vecForward, vecRight, vecUp;
+	AngleVectors( pOwner->EyeAngles(), &vecForward, &vecRight, &vecUp );
+	m_vCarriedOrigin += vecForward * punt_w_gun_x.GetFloat() - vecRight * punt_w_gun_y.GetFloat() + vecUp * punt_w_gun_z.GetFloat();
+
+	matrix3x4_t matEye, matOffset, matGun;
+	AngleMatrix( pOwner->EyeAngles(), matEye );
+	AngleMatrix( QAngle( punt_w_gun_pitch.GetFloat(), punt_w_gun_yaw.GetFloat(), punt_w_gun_roll.GetFloat() ), matOffset );
+	ConcatTransforms( matEye, matOffset, matGun );
+	MatrixAngles( matGun, m_angCarriedAngles );
+	return true;
+}
+#endif
+
 const Vector& C_CombatWeaponClone::GetRenderOrigin( void )
 {
+#ifdef PUNT
+	if ( UpdateCarriedInHand() )
+		return m_vCarriedOrigin;
+#endif
 	if( m_nWeaponBoneIndex >= 0 )
 	{
 		return m_vWeaponBonePosition;
@@ -147,6 +187,10 @@ const Vector& C_CombatWeaponClone::GetRenderOrigin( void )
 
 const QAngle& C_CombatWeaponClone::GetRenderAngles( void )
 {
+#ifdef PUNT
+	if ( UpdateCarriedInHand() )
+		return m_angCarriedAngles;
+#endif
 	if( m_nWeaponBoneIndex >= 0 )
 	{
 		return m_qWeaponBoneAngle;

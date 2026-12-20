@@ -376,6 +376,14 @@ ESC_PATH = [(10.00, (2752, -3962, 448)), (16.60, (2752, -3962, 448)), (17.25, (2
     (47.15, (3284, -4044, 78)), (48.75, (3297, -3931, 61)), (50.45, (3320, -3808, 41)), (51.69, (3393, -3718, 31)), (52.74, (3426, -3630, 31)),
     (54.07, (3454, -3505, 49)), (55.74, (3465, -3349, 56)), (56.96, (3480, -3240, 59)), (57.65, (3530, -3188, 59)), (58.75, (3622, -3159, 61)),
     (59.36, (3672, -3140, 81)), (59.78, (3680, -3122, 74)), (60.00, (3680, -3122, 74))]
+# ---- gunpoint start: he waits covering the player, barks, jabs the rifle at him, turns and leads (path retimed to 36 s)
+ESC_GO = 18.55
+# hold at the foot of the ramp (where the original walk had him at 18.25) and keep the original timing from 19.65 on,
+# so the player stays ~120 units behind him once he leads
+ESC_PATH = [(10.00, (2756, -3990, 448)), (ESC_GO, (2756, -3990, 448))] + [(t, p) for t, p in ESC_PATH if t >= 19.6]
+ESC_STEPS = [18.40, 18.68, 18.98, 19.30] + [t for t in ESC_STEPS if t >= 19.6]
+POSES['jab'] = dict(grip=[-3.4, -15.5, 57.5], rot=(-5, 2, -6), lean=11, head=10)
+ESC_KEYS = [(10.0, 'aim'), (17.85, 'aim'), (18.02, 'jab'), (18.20, 'aim'), (18.40, 'aim'), (18.95, 'port'), (19.75, 'low'), (61.0, 'low')]
 def body_idle(t, amp):
     D, P = RT.STAND.deltas((t * RT.STAND.fps / RT.STAND.n) % 1.0, {k: amp for k in ('j:pelvis', 'j:spine_1', 'j:spine_2', 'j:spine_3', 'j:spine_4', 'j:neck', 'j:neck_head')}, 0.0)
     return {k: v for k, v in D.items() if 'leg' not in k}
@@ -389,7 +397,7 @@ def seq_escort():
     for f in range(1001):
         t = 10.0 + f / 20.0
         D, root = walk(g, t, 0.3)
-        D, W, _g, _r = solve(POSES['low'], D, root=root, breathe=0.3 * math.sin(t * 2.0)); fr.append(W)
+        D, W, _g, _r = solve(keyed(t, ESC_KEYS), D, root=root, breathe=0.3 * math.sin(t * 2.0)); fr.append(W)
     return fr
 
 def write_qc():

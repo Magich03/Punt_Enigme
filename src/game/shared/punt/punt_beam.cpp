@@ -29,6 +29,15 @@ public:
 	virtual void ClientThink()
 	{
 		C_BaseEntity *pEntity = ClientEntityList().GetBaseEntity( m_nAttachEntity );
+		// The shooter's view model is not sent to the co-op partner; start the beam at the world model instead.
+		if ( !pEntity || pEntity->IsDormant() )
+		{
+			C_BaseEntity *pWeapon = GetOwnerEntity();
+			if ( pWeapon && pWeapon->GetBaseAnimating() && pWeapon->GetBaseAnimating()->LookupAttachment( m_szAttachment ) > 0 )
+				pEntity = pWeapon;
+			else
+				pEntity = NULL;
+		}
 		if ( pEntity )
 		{
 			CNewParticleEffect *pEffect = pEntity->ParticleProp()->Create( "puntgun_fire", PATTACH_POINT_FOLLOW, m_szAttachment );

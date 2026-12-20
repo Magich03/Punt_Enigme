@@ -54,6 +54,15 @@ extern ConVar sv_punt_min_fling_speed;
 #undef CPortal_Player
 #endif
 
+#ifdef PUNT
+// hands of the co-op partner, measured from the middle of the chest
+static ConVar punt_hand_x( "punt_hand_x", "14", FCVAR_CHEAT );		// forward
+static ConVar punt_hand_z( "punt_hand_z", "9", FCVAR_CHEAT );		// down
+static ConVar punt_hand_r( "punt_hand_r", "5", FCVAR_CHEAT );		// right hand to the right
+static ConVar punt_hand_l( "punt_hand_l", "2", FCVAR_CHEAT );		// left hand to the left
+static ConVar punt_hand_lx( "punt_hand_lx", "2", FCVAR_CHEAT );	// left hand further forward
+#endif
+
 ConVar cl_portal_camera_orientation_max_speed("cl_portal_camera_orientation_max_speed", "375.0f" );
 ConVar cl_portal_camera_orientation_rate("cl_portal_camera_orientation_rate", "480.0f" );
 ConVar cl_portal_camera_orientation_rate_base("cl_portal_camera_orientation_rate_base", "45.0f" );
@@ -477,6 +486,12 @@ C_Portal_Player::C_Portal_Player()
 	m_bIsBendy( false )
 {
 	m_PlayerAnimState = CreatePortalPlayerAnimState( this );
+#ifdef PUNT
+	m_bDanielPose = false;
+	m_angDanielBody.Init();
+	m_flWalkPhase = m_flCrouchPose = m_flAirPose = 0.0f;
+	m_vecWalk.Init();
+#endif
 
 	m_iSpawnInterpCounterCache = 0;
 
@@ -1614,6 +1629,10 @@ const QAngle& C_Portal_Player::GetRenderAngles()
 		return m_TempRenderAngles;
 	}
 
+#ifdef PUNT
+	if ( m_bDanielPose )
+		return m_angDanielBody;
+#endif
 	return m_PlayerAnimState->GetRenderAngles();
 }
 
@@ -1645,7 +1664,258 @@ void C_Portal_Player::UpdateClientSideAnimation( void )
 	}
 
 	BaseClass::UpdateClientSideAnimation();
+#ifdef PUNT
+	UpdateDanielWalk();
+#endif
 }
+
+#ifdef PUNT
+//-----------------------------------------------------------------------------
+// Daniel has no player animations, he would stand in his T-pose. For the co-op partner the pose is built here:
+// both hands on the gun, the gun following the view, legs walking with the real speed, crouching and jumping.
+//-----------------------------------------------------------------------------
+void C_Portal_Player::UpdateDanielWalk( void )
+{
+	const float dt = clamp( gpGlobals->frametime, 0.0f, 0.1f );
+	Vector vecVelocity;
+	EstimateAbsVelocity( vecVelocity );
+
+	const float flEyeYaw = EyeAngles()[YAW];
+	if ( !m_bDanielPose )
+		m_angDanielBody.Init( 0, flEyeYaw, 0 );
+	m_bDanielPose = GameRules() && GameRules()->IsMultiplayer() && LookupBone( "daniel_ROOT" ) >= 0;
+	// walking turns the body with the view, standing still the head and arms lead by up to 35 degrees
+	float flLag = AngleNormalize( m_angDanielBody[YAW] - flEyeYaw );
+	if ( vecVelocity.Length2D() > 20.0f )
+		flLag *= expf( -12.0f * dt );
+	m_angDanielBody[YAW] = AngleNormalize( flEyeYaw + clamp( flLag, -35.0f, 35.0f ) );
+
+	Vector vecForward, vecRight;
+	AngleVectors( QAngle( 0, GetRenderAngles()[YAW], 0 ), &vecForward, &vecRight, NULL );
+	Vector2D vecWish( DotProduct( vecVelocity, vecForward ) / 175.0f, -DotProduct( vecVelocity, vecRight ) / 175.0f );
+	const float flWish = vecWish.Length();
+	if ( flWish > 1.0f )
+		vecWish /= flWish;
+
+	const float flBlend = 1.0f - expf( -10.0f * dt );
+	m_vecWalk += ( vecWish - m_vecWalk ) * flBlend;
+	m_flCrouchPose += ( ( ( GetFlags() & FL_DUCKING ) ? 1.0f : 0.0f ) - m_flCrouchPose ) * flBlend;
+	m_flAirPose += ( ( ( GetFlags() & FL_ONGROUND ) ? 0.0f : 1.0f ) - m_flAirPose ) * flBlend;
+	m_flWalkPhase = fmodf( m_flWalkPhase + dt * 10.5f * MIN( m_vecWalk.Length() * 1.25f, 1.0f ), 2.0f * M_PI );
+}
+
+// rotation that turns direction a into direction b by the shortest way
+static void ShortestArc( const Vector &a, const Vector &b, matrix3x4_t &out )
+{
+	Vector from = a, to = b;
+	VectorNormalize( from );
+	VectorNormalize( to );
+	Vector axis = CrossProduct( from, to );
+	const float flSin = VectorNormalize( axis );
+	if ( flSin < 0.0001f )
+	{
+		SetIdentityMatrix( out );
+		return;
+	}
+	MatrixBuildRotationAboutAxis( axis, RAD2DEG( atan2f( flSin, DotProduct( from, to ) ) ), out );
+}
+
+// elbow position of a two-bone limb; vecTarget is pulled in when it is out of reach
+static Vector SolveElbow( const Vector &vecRoot, Vector &vecTarget, float flUpper, float flLower, const Vector &vecPole )
+{
+	Vector vecDir = vecTarget - vecRoot;
+	float flDist = VectorNormalize( vecDir );
+	flDist = clamp( flDist, fabsf( flUpper - flLower ) + 0.1f, ( flUpper + flLower ) * 0.995f );
+	vecTarget = vecRoot + vecDir * flDist;
+	const float flAlong = ( flUpper * flUpper - flLower * flLower + flDist * flDist ) / ( 2.0f * flDist );
+	const float flOut = sqrtf( MAX( flUpper * flUpper - flAlong * flAlong, 0.0f ) );
+	Vector vecOut = vecPole - vecDir * DotProduct( vecPole, vecDir );
+	VectorNormalize( vecOut );
+	return vecRoot + vecDir * flAlong + vecOut * flOut;
+}
+
+// leg direction tilted by x (forward) and y (left) radians from straight down
+static Vector LegDirection( float x, float y )
+{
+	Vector v( sinf( x ), sinf( y ), -cosf( x ) * cosf( y ) );
+	VectorNormalize( v );
+	return v;
+}
+
+void C_Portal_Player::PoseDaniel( CStudioHdr *pStudioHdr, Vector *pos, Quaternion q[], int boneMask )
+{
+	enum { ROOT, SPINE, HEAD, R_UPPER, R_FORE, R_HAND, L_UPPER, L_FORE, L_HAND, R_THIGH, R_CALF, R_FOOT, L_THIGH, L_CALF, L_FOOT, NUM_POSED };
+	static const char *s_pszBones[NUM_POSED] = { "daniel_ROOT", "daniel_spine_2", "daniel_neck_head",
+		"daniel_arm_r_upper", "daniel_arm_r_forearm_1", "daniel_arm_r_hand", "daniel_arm_l_upper", "daniel_arm_l_forearm_1", "daniel_arm_l_hand",
+		"daniel_leg_r_thigh", "daniel_leg_r_calf", "daniel_leg_r_foot", "daniel_leg_l_thigh", "daniel_leg_l_calf", "daniel_leg_l_foot" };
+	int nBone[NUM_POSED];
+	for ( int i = 0; i < NUM_POSED; ++i )
+	{
+		nBone[i] = LookupBone( s_pszBones[i] );
+		if ( nBone[i] < 0 || !( pStudioHdr->boneFlags( nBone[i] ) & boneMask ) )
+			return;
+	}
+
+	const int nBones = pStudioHdr->numbones();
+	matrix3x4_t matRest[MAXSTUDIOBONES], matPose[MAXSTUDIOBONES], matLocal, matRotate, matInverse;
+	for ( int i = 0; i < nBones; ++i )
+	{
+		if ( pStudioHdr->boneFlags( i ) & boneMask )
+			QuaternionMatrix( q[i], pos[i], matLocal );
+		else
+			QuaternionMatrix( pStudioHdr->pBone( i )->quat, pStudioHdr->pBone( i )->pos, matLocal );
+		if ( pStudioHdr->boneParent( i ) < 0 )
+			matRest[i] = matLocal;
+		else
+			ConcatTransforms( matRest[pStudioHdr->boneParent( i )], matLocal, matRest[i] );
+	}
+	Vector vecRest[NUM_POSED];
+	for ( int i = 0; i < NUM_POSED; ++i )
+		MatrixGetColumn( matRest[nBone[i]], 3, vecRest[i] );
+
+	// legs: the swing follows the direction of travel, the knee of the leg that moves forward bends
+	const float flSpeed = MIN( m_vecWalk.Length(), 1.0f );
+	Vector vecThigh[2], vecCalf[2];
+	float flReach = 0.0f;
+	const float flThighLen = ( vecRest[R_CALF] - vecRest[R_THIGH] ).Length(), flCalfLen = ( vecRest[R_FOOT] - vecRest[R_CALF] ).Length();
+	for ( int i = 0; i < 2; ++i )
+	{
+		const float flPhase = m_flWalkPhase + ( i ? M_PI : 0.0f );
+		const float flSwing = 0.62f * sinf( flPhase ) * ( 1.0f - m_flAirPose );
+		const float flLift = ( 0.10f + 0.95f * MAX( cosf( flPhase ), 0.0f ) ) * flSpeed * ( 1.0f - m_flAirPose );
+		const float flSide = i ? 0.07f : -0.07f;
+		const float flBend = 0.95f * m_flCrouchPose + ( i ? 0.75f : 0.25f ) * m_flAirPose;
+		const float flForward = flSwing * m_vecWalk.x + flBend + 0.35f * flLift;
+		vecThigh[i] = LegDirection( flForward, flSwing * 0.6f * m_vecWalk.y + flSide );
+		vecCalf[i] = LegDirection( flForward - flLift - 1.75f * flBend, flSwing * 0.6f * m_vecWalk.y + flSide * 0.5f );
+		flReach = MAX( flReach, -vecThigh[i].z * flThighLen - vecCalf[i].z * flCalfLen );
+	}
+	// the hips sink so that the lower foot stays on the floor
+	const float flDrop = ( vecRest[R_THIGH].z - vecRest[R_FOOT].z ) - flReach;
+
+	// arms: both hands on the gun, in front of the chest, turned with the view
+	const QAngle angEye = EyeAngles();
+	const float flPitch = clamp( AngleNormalize( angEye[PITCH] ), -80.0f, 80.0f );
+	const float flYaw = clamp( AngleNormalize( angEye[YAW] - GetRenderAngles()[YAW] ), -70.0f, 70.0f );
+	Vector vecForward, vecRight, vecUp;
+	AngleVectors( QAngle( flPitch * 0.85f, flYaw, 0 ), &vecForward, &vecRight, &vecUp );
+	Vector vecElbow, vecHand;
+
+	for ( int i = 0; i < nBones; ++i )
+	{
+		if ( !( pStudioHdr->boneFlags( i ) & boneMask ) )
+			continue;
+		const int nParent = pStudioHdr->boneParent( i );
+		if ( i == nBone[ROOT] )
+		{
+			pos[i].z -= flDrop;
+			pos[i].x -= 5.0f * m_flCrouchPose;
+		}
+		QuaternionMatrix( q[i], pos[i], matLocal );
+		if ( nParent < 0 )
+			matPose[i] = matLocal;
+		else
+			ConcatTransforms( matPose[nParent], matLocal, matPose[i] );
+
+		int nPart = 0;
+		while ( nPart < NUM_POSED && nBone[nPart] != i )
+			++nPart;
+		if ( nPart == NUM_POSED )
+			continue;
+
+		Vector vecPos;
+		MatrixGetColumn( matPose[i], 3, vecPos );
+		SetIdentityMatrix( matRotate );
+		bool bAim = false;
+		Vector vecWant;
+		switch ( nPart )
+		{
+		case SPINE:
+			MatrixBuildRotationAboutAxis( Vector( 0, 1, 0 ), flPitch * 0.18f + 6.0f * flSpeed + 14.0f * m_flCrouchPose, matRotate );
+			break;
+		case HEAD:
+		{
+			matrix3x4_t matPitch, matYaw;
+			MatrixBuildRotationAboutAxis( Vector( 0, 1, 0 ), flPitch * 0.45f - 4.0f * flSpeed - 12.0f * m_flCrouchPose, matPitch );
+			MatrixBuildRotationAboutAxis( Vector( 0, 0, 1 ), flYaw * 0.7f, matYaw );
+			ConcatTransforms( matYaw, matPitch, matRotate );
+			break;
+		}
+		case R_UPPER:
+		case L_UPPER:
+		{
+			const bool bRight = ( nPart == R_UPPER );
+			// both shoulders are level with the middle of the chest at y = 0
+			const Vector vecChest( vecPos.x, 0, vecPos.z );
+			vecHand = vecChest + vecForward * punt_hand_x.GetFloat() - vecUp * punt_hand_z.GetFloat() + vecRight * ( bRight ? punt_hand_r.GetFloat() : -punt_hand_l.GetFloat() );
+			if ( !bRight )
+				vecHand += vecForward * punt_hand_lx.GetFloat();
+			const Vector *pRest = &vecRest[nPart];
+			vecElbow = SolveElbow( vecPos, vecHand, ( pRest[1] - pRest[0] ).Length(), ( pRest[2] - pRest[1] ).Length(), Vector( -0.35f, bRight ? -0.55f : 0.55f, -1.0f ) );
+			vecWant = vecElbow - vecPos;
+			bAim = true;
+			break;
+		}
+		case R_FORE:
+		case L_FORE:
+			vecWant = vecHand - vecPos;
+			bAim = true;
+			break;
+		case R_THIGH:
+		case L_THIGH:
+			vecWant = vecThigh[nPart == L_THIGH];
+			bAim = true;
+			break;
+		case R_CALF:
+		case L_CALF:
+			vecWant = vecCalf[nPart == L_CALF];
+			bAim = true;
+			break;
+		case R_FOOT:
+		case L_FOOT:
+		{
+			// keep the sole mostly level
+			matPose[i] = matRest[nBone[nPart]];
+			MatrixBuildRotationAboutAxis( Vector( 0, 1, 0 ), 25.0f * m_flAirPose, matRotate );
+			break;
+		}
+		default:
+			continue;
+		}
+
+		if ( bAim )
+		{
+			// where the next joint of the limb points right now
+			Vector vecNow;
+			VectorIRotate( vecRest[nPart + 1] - vecRest[nPart], matRest[i], vecNow );
+			Vector vecNowModel;
+			VectorRotate( vecNow, matPose[i], vecNowModel );
+			ShortestArc( vecNowModel, vecWant, matRotate );
+		}
+
+		matrix3x4_t matTurned;
+		ConcatTransforms( matRotate, matPose[i], matTurned );
+		matPose[i] = matTurned;
+		MatrixSetColumn( vecPos, 3, matPose[i] );
+
+		if ( nParent < 0 )
+			matLocal = matPose[i];
+		else
+		{
+			MatrixInvert( matPose[nParent], matInverse );
+			ConcatTransforms( matInverse, matPose[i], matLocal );
+		}
+		MatrixQuaternion( matLocal, q[i] );
+	}
+}
+
+void C_Portal_Player::BuildTransformations( CStudioHdr *pStudioHdr, Vector *pos, Quaternion q[], const matrix3x4_t &cameraTransform, int boneMask, CBoneBitList &boneComputed )
+{
+	if ( pStudioHdr && !m_pRagdoll && GameRules() && GameRules()->IsMultiplayer() && IsAlive() )
+		PoseDaniel( pStudioHdr, pos, q, boneMask );
+	BaseClass::BuildTransformations( pStudioHdr, pos, q, cameraTransform, boneMask, boneComputed );
+}
+#endif
 
 void C_Portal_Player::DoAnimationEvent( PlayerAnimEvent_t event, int nData )
 {

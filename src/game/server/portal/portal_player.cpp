@@ -114,7 +114,12 @@ extern ConVar breakable_multiplayer;
 ConVar mp_server_player_team( "mp_server_player_team", "0", FCVAR_DEVELOPMENTONLY );
 ConVar mp_wait_for_other_player_timeout( "mp_wait_for_other_player_timeout", "100", FCVAR_CHEAT, "Maximum time that we wait in the transition loading screen for the other player." );
 ConVar mp_wait_for_other_player_notconnecting_timeout( "mp_wait_for_other_player_notconnecting_timeout", "10", FCVAR_CHEAT, "Maximum time that we wait in the transition loading screen after we fully loaded for partner to start loading." );
+#ifdef PUNT
+// PUNT co-op is hosted from the console: the host may walk in alone and the partner joins at any time.
+ConVar mp_dev_wait_for_other_player( "mp_dev_wait_for_other_player", "0", FCVAR_DEVELOPMENTONLY, "Force waiting for the other player." );
+#else
 ConVar mp_dev_wait_for_other_player( "mp_dev_wait_for_other_player", "1", FCVAR_DEVELOPMENTONLY, "Force waiting for the other player." );
+#endif
 
 extern ConVar sv_speed_normal;
 extern ConVar sv_post_teleportation_box_time;
@@ -462,11 +467,13 @@ extern const char *g_pszPlayerModel;
 
 #ifdef PUNT
 const char* g_pszPlayerAnimations = "models/player/daniel/daniel_animations.mdl";
+const char* g_pszBallBotAnimations = g_pszPlayerAnimations;
+const char* g_pszEggBotAnimations = g_pszPlayerAnimations;
 #else
 const char* g_pszPlayerAnimations = "models/player_animations.mdl";
-#endif
 const char* g_pszBallBotAnimations = "models/ballbot_animations.mdl";
 const char* g_pszEggBotAnimations = "models/eggbot_animations.mdl";
+#endif
 
 
 class CPortalPlayerModelPrecacher : public CBaseResourcePrecacher
@@ -498,10 +505,12 @@ public:
 			pPrecacheHandler->CacheResource( MODEL, g_pszEggBotAnimations, bPrecache, hResourceList, NULL );
 			PrecacheGibsForModel( iModelIndex );
 
+#ifndef PUNT
 			pPrecacheHandler->CacheResource( MODEL, g_pszBallBotHelmetModel, bPrecache, hResourceList, NULL );
 			pPrecacheHandler->CacheResource( MODEL, g_pszEggBotHelmetModel, bPrecache, hResourceList, NULL );
 			pPrecacheHandler->CacheResource( MODEL, g_pszBallBotAntennaModel, bPrecache, hResourceList, NULL );
 			pPrecacheHandler->CacheResource( MODEL, g_pszEggBotAntennaModel, bPrecache, hResourceList, NULL );
+#endif
 		}
 
 		if( !bIsMultiplayer || bIgnoreConditionals )
@@ -816,10 +825,12 @@ void CPortal_Player::Precache( void )
 		iModelIndex = PrecacheModel( GetEggBotModel() );
 		PrecacheGibsForModel( iModelIndex );
 
+#ifndef PUNT
 		PrecacheModel( g_pszBallBotHelmetModel );
 		PrecacheModel( g_pszEggBotHelmetModel );
 		PrecacheModel( g_pszBallBotAntennaModel );
 		PrecacheModel( g_pszEggBotAntennaModel );
+#endif
 	}
 	else
 	{
@@ -891,6 +902,11 @@ void CPortal_Player::GiveAllItems( void )
 
 void CPortal_Player::GiveDefaultItems( void )
 {
+#ifdef PUNT
+	// Co-op players always carry the ECHO, also after a respawn. Single player maps hand it out themselves.
+	if ( GameRules()->IsMultiplayer() && !Weapon_OwnsThisType( "weapon_echo", 0 ) )
+		GiveNamedItem( "weapon_echo", 0, true );
+#else
 	if ( GameRules()->IsMultiplayer() )
 	{
 		if ( PortalMPGameRules() && !PortalMPGameRules()->SupressSpawnPortalgun( GetTeamNumber() ) )
@@ -964,6 +980,7 @@ void CPortal_Player::GiveDefaultItems( void )
 			}
 		}
 	}
+#endif
 
 	m_bReadyForDLCItemUpdates = true;
 }

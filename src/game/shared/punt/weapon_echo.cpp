@@ -54,6 +54,7 @@ CWeaponECHO::CWeaponECHO()
 #ifndef CLIENT_DLL
 	m_pHoldLoop = NULL;
 	m_bPulledFromFrozen = false;
+	m_bSecondaryLatched = false;
 	m_flRemoveTime = 0.0f;
 #endif
 }
@@ -274,8 +275,6 @@ void CWeaponECHO::ItemPostFrame()
 
 void CWeaponECHO::HandleButtons()
 {
-	static bool s_bSecondaryLatched = false;
-
 	CBasePlayer *pOwner = ToBasePlayer( GetOwner() );
 	if ( !pOwner )
 		return;
@@ -285,19 +284,19 @@ void CWeaponECHO::HandleButtons()
 
 	if ( pOwner->m_nButtons & IN_ATTACK )
 	{
-		s_bSecondaryLatched = false;
+		m_bSecondaryLatched = false;
 		PrimaryAttack();
 	}
 	else if ( pOwner->m_nButtons & IN_ATTACK2 )
 	{
-		if ( !s_bSecondaryLatched )
+		if ( !m_bSecondaryLatched )
 			SecondaryAttack();
 		if ( IsHoldingObject() )
-			s_bSecondaryLatched = true;
+			m_bSecondaryLatched = true;
 	}
 	else
 	{
-		s_bSecondaryLatched = false;
+		m_bSecondaryLatched = false;
 	}
 
 	WeaponIdle();
@@ -587,6 +586,19 @@ void CWeaponECHO::PrimaryAttack()
 	if ( !bMayPunt )
 	{
 		DryFire( EMPTY );
+		return;
+	}
+
+	// Co-op: the ECHO launches the partner along the beam (and the shooter the other way) instead of hurting them.
+	if ( bEnabled && pTarget && pTarget->IsPlayer() && GameRules()->IsMultiplayer() )
+	{
+		CBasePlayer *pPartner = ToBasePlayer( pTarget );
+		RecoilPlayer( pOwner, vecForward );
+		RecoilPlayer( pPartner, -vecForward );
+		PuntFlash( pOwner );
+		CreateBeam( vecMuzzle, tr.endpos );
+		SendWeaponAnim( ACT_VM_SECONDARYATTACK );
+		m_flNextPrimaryAttack = gpGlobals->curtime + puntgun_delay_secondary.GetFloat();
 		return;
 	}
 

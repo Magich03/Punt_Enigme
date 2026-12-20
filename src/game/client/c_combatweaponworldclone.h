@@ -38,6 +38,12 @@ public:
 
 	void UpdateClone( void );
 
+#ifdef PUNT
+	bool UpdateCarriedInHand( void );
+	Vector				m_vCarriedOrigin;
+	QAngle				m_angCarriedAngles;
+#endif
+
 private:
 	CBaseCombatWeapon	*m_pWeaponParent;
 	int					m_nLastUpdatedWorldModelClone;

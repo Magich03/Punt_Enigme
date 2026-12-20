@@ -58,6 +58,7 @@ private:
 	CGrabController m_grabController;
 	CSoundPatch *m_pHoldLoop;
 	bool m_bPulledFromFrozen;
+	bool m_bSecondaryLatched;	// per gun: two players can hold attack2 at the same time
 	float m_flRemoveTime;
 #endif
 };

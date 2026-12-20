@@ -91,6 +91,18 @@ public:
 	virtual void	SetAnimation( PLAYER_ANIM playerAnim );
 
 	virtual void UpdateClientSideAnimation();
+#ifdef PUNT
+	virtual void BuildTransformations( CStudioHdr *pStudioHdr, Vector *pos, Quaternion q[], const matrix3x4_t &cameraTransform, int boneMask, CBoneBitList &boneComputed );
+	void PoseDaniel( CStudioHdr *pStudioHdr, Vector *pos, Quaternion q[], int boneMask );
+	void UpdateDanielWalk( void );
+
+	QAngle	m_angDanielBody;	// the body turns after the eyes
+	bool	m_bDanielPose;
+	float	m_flWalkPhase;		// radians, advances with the distance walked
+	Vector2D m_vecWalk;			// smoothed horizontal speed in body space, 1 = running
+	float	m_flCrouchPose;		// 0 standing, 1 ducked
+	float	m_flAirPose;		// 0 on ground, 1 in the air
+#endif
 	void DoAnimationEvent( PlayerAnimEvent_t event, int nData );
 	virtual void FireEvent( const Vector& origin, const QAngle& angles, int event, const char *options );
 

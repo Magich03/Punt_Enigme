@@ -139,6 +139,11 @@ char const* g_pszPredictedPowerIgnoreFilter[] =
 	"prop_weighted_cube"
 };
 
+#ifdef PUNT
+// PUNT has no robots: both co-op players are Daniel.
+const char *GetEggBotModel( bool bLowRes ) { return "models/player/daniel/daniel.mdl"; }
+const char *GetBallBotModel( bool bLowRes ) { return "models/player/daniel/daniel.mdl"; }
+#else
 const char *GetEggBotModel( bool bLowRes )
 {
 	if ( bLowRes) 
@@ -154,6 +159,7 @@ const char *GetBallBotModel( bool bLowRes )
 
 	return "models/player/ballbot/ballbot.mdl";
 }
+#endif
 
 #ifdef PUNT
 const char *g_pszPlayerModel = "models/player/daniel/daniel.mdl";
@@ -231,7 +237,11 @@ ConVar sv_wall_jump_help_debug("sv_wall_jump_help_debug", "0", FCVAR_REPLICATED)
 
 //Debug convars
 ConVar show_player_paint_power_debug( "show_player_paint_power_debug", "0", FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY );
+#ifdef PUNT
+ConVar mp_should_gib_bots("mp_should_gib_bots", "0", FCVAR_REPLICATED | FCVAR_CHEAT);
+#else
 ConVar mp_should_gib_bots("mp_should_gib_bots", "1", FCVAR_REPLICATED | FCVAR_CHEAT);
+#endif
 ConVar sv_debug_bounce_reflection("sv_debug_bounce_reflection", "0", FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY );
 ConVar sv_debug_bounce_reflection_time("sv_debug_bounce_reflection_time", "15.f", FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY );
 ConVar paint_compute_contacts_simd("paint_compute_contacts_simd", "1", FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY, "Compute the contacts with paint in fast SIMD (1) or with slower FPU (0)." );
