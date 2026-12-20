@@ -1,0 +1,7 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "metal/narthex_generic_diffuse"
+	"$color2" "[.32 .51 .61]"
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[0.0858 0.1012 0.11]"
+}

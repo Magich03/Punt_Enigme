@@ -1,7 +1,8 @@
 "LightmappedGeneric"
 {
-	"$basetexture" "VGUI/white"
-	"$color" "[0.02 0.022 0.025]"
-	"$surfaceprop" "wood"
-	"%keywords" "punt"
+	"$basetexture" "glass/glass_building_opaque"
+	"$surfaceprop" "glass"
+	"$color" "[.42 .47 .51]"
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[.15 .19 .22]"
 }

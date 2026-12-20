@@ -1,10 +1,15 @@
 "VertexLitGeneric"
 {
-	// ushanka - sukno
-	"$basetexture"			"VGUI/white"
-	"$color2"				"[0.27 0.265 0.25]"
-	"$detail"				"models/characters/punt_char_detail_cloth"
-	"$detailscale"			"20"
-	"$detailblendfactor"	"1.0"
-	"$lightwarptexture"		"models/characters/punt_char_lightwarp"
+	"$basetexture" "models/characters/soldier/wool"
+	"$color2" "[.94 1.02 1.05]"
+    "$phong" "1"
+    "$phongboost" "0.16"
+    "$phongexponent" "16"
+    "$phongfresnelranges" "[.08 .45 1]"
+    "$rimlight" "1"
+    "$rimlightexponent" "4"
+    "$rimlightboost" "0.46"
+    "$detail" "models/characters/punt_char_detail_cloth"
+    "$detailscale" "6"
+    "$detailblendfactor" ".58"
 }

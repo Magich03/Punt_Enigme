@@ -1,10 +1,14 @@
 "VertexLitGeneric"
 {
-	// AK - celik (originalna Punt tekstura)
-	"$basetexture"			"Metal/metalwall_light_diffuse"
-	"$color2"				"[0.2 0.2 0.21]"
-	"$phong"				"1"
-	"$phongexponent"		"35"
-	"$phongboost"			"1.2"
-	"$phongfresnelranges"	"[0.4 0.8 1]"
+	"$basetexture" "metal/metalwall_light_diffuse"
+	"$color2" "[.26 .28 .28]"
+    "$phong" "1"
+    "$phongboost" "1.25"
+    "$phongexponent" "16"
+    "$phongfresnelranges" "[.08 .45 1]"
+    "$rimlight" "1"
+    "$rimlightexponent" "4"
+    "$rimlightboost" "0.84"
+    "$envmap" "env_cubemap"
+    "$envmaptint" "[0.05246 0.05673 0.061]"
 }

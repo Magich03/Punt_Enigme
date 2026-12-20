@@ -1,0 +1,9 @@
+"LightmappedGeneric"
+{
+ "$basetexture" "metal/grate_experiment2_diffuse"
+ "$color" "[0.34 0.32 0.29]"
+ "$alphatest" "1"
+ "$alphatestreference" "0.43"
+ "$nocull" "0"
+ "$surfaceprop" "metalgrate"
+}

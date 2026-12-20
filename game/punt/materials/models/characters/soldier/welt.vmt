@@ -1,0 +1,15 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "models/characters/soldier/wool"
+	"$color2" "[.66 .65 .61]"
+    "$phong" "1"
+    "$phongboost" "0.16"
+    "$phongexponent" "16"
+    "$phongfresnelranges" "[.08 .45 1]"
+    "$rimlight" "1"
+    "$rimlightexponent" "4"
+    "$rimlightboost" "0.46"
+    "$detail" "models/characters/punt_char_detail_cloth"
+    "$detailscale" "6"
+    "$detailblendfactor" ".58"
+}

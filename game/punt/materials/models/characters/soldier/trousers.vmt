@@ -1,10 +1,15 @@
 "VertexLitGeneric"
 {
-	// vatirane hlace
-	"$basetexture"			"VGUI/white"
-	"$color2"				"[0.2 0.2 0.15]"
-	"$detail"				"models/characters/punt_char_detail_cloth"
-	"$detailscale"			"30"
-	"$detailblendfactor"	"0.8"
-	"$lightwarptexture"		"models/characters/punt_char_lightwarp"
+	"$basetexture" "models/characters/soldier/wool"
+	"$color2" "[.91 .95 .88]"
+    "$phong" "1"
+    "$phongboost" "0.16"
+    "$phongexponent" "16"
+    "$phongfresnelranges" "[.08 .45 1]"
+    "$rimlight" "1"
+    "$rimlightexponent" "4"
+    "$rimlightboost" "0.46"
+    "$detail" "models/characters/punt_char_detail_cloth"
+    "$detailscale" "6"
+    "$detailblendfactor" ".58"
 }

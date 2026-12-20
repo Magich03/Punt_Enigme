@@ -1,10 +1,15 @@
 "VertexLitGeneric"
 {
-	// platnena torbica za okvire
-	"$basetexture"			"VGUI/white"
-	"$color2"				"[0.26 0.245 0.17]"
-	"$detail"				"models/characters/punt_char_detail_cloth"
-	"$detailscale"			"14"
-	"$detailblendfactor"	"0.9"
-	"$lightwarptexture"		"models/characters/punt_char_lightwarp"
+	"$basetexture" "models/characters/soldier/wool"
+	"$color2" "[1.43 1.41 1.26]"
+    "$phong" "1"
+    "$phongboost" "0.16"
+    "$phongexponent" "16"
+    "$phongfresnelranges" "[.08 .45 1]"
+    "$rimlight" "1"
+    "$rimlightexponent" "4"
+    "$rimlightboost" "0.46"
+    "$detail" "models/characters/punt_char_detail_cloth"
+    "$detailscale" "6"
+    "$detailblendfactor" ".58"
 }

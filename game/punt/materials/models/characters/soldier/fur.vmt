@@ -1,11 +1,15 @@
 "VertexLitGeneric"
 {
-	// krzno usanke
-	"$basetexture"			"VGUI/white"
-	"$color2"				"[0.33 0.31 0.28]"
-	"$detail"				"models/characters/punt_char_detail_hair"
-	"$detailscale"			"10"
-	"$detailblendfactor"	"1.6"
-	"$lightwarptexture"		"models/characters/punt_char_lightwarp"
-	"$nocull"				"1"
+	"$basetexture" "models/characters/soldier/wool"
+	"$color2" "[1.13 1.14 1.15]"
+    "$phong" "1"
+    "$phongboost" "0.16"
+    "$phongexponent" "16"
+    "$phongfresnelranges" "[.08 .45 1]"
+    "$rimlight" "1"
+    "$rimlightexponent" "4"
+    "$rimlightboost" "0.46"
+    "$detail" "models/characters/punt_char_detail_hair"
+    "$detailscale" "6"
+    "$detailblendfactor" ".58"
 }

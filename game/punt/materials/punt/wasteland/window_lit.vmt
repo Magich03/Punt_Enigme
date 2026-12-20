@@ -1,6 +1,6 @@
 "UnlitGeneric"
 {
-	"$basetexture" "VGUI/white"
-	"$color" "[1.0 0.72 0.38]"
-	"%keywords" "punt"
+	"$basetexture" "glass/offlightcover_punt"
+	"$color" "[.75 .58 .34]"
+	"$surfaceprop" "glass"
 }

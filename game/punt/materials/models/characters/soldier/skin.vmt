@@ -2,7 +2,7 @@
 {
 	// lice - Danielova originalna tekstura koze, promrzli ton
 	"$basetexture"				"models/characters/daniel/head_d"
-	"$color2"					"[0.8 0.74 0.72]"
+	"$color2"					"[.75 .75 .82]"
 	"$phong"					"1"
 	"$phongboost"				"0.6"
 	"$phongfresnelranges"		"[2.0 1.0 0.0]"

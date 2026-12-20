@@ -1,0 +1,7 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "metal/metalwall_light_diffuse"
+	"$color2" "[.085 .087 .09]"
+	"$envmap" "env_cubemap"
+	"$envmaptint" "[0.0195 0.023 0.025]"
+}
