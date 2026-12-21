@@ -63,6 +63,7 @@ public:
 	virtual void Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
 	virtual bool CreateVPhysics();
 	virtual void OnPuntActivate();
+	void OnPuntActivate( CBasePlayer *pPlayer );
 	virtual void UpdateOnRemove();
 
 	virtual void ConvertToBomb();

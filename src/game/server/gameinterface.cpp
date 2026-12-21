@@ -2078,7 +2078,12 @@ CEG_NOINLINE void CServerGameDLL::ApplyGameSettings( KeyValues *pKV )
 
 		bAlreadyLoadingMap = true;
 
-		if ( FindLaunchOptionByValue( pLaunchOptions, "reserved" ) )
+		bool useReservation = FindLaunchOptionByValue( pLaunchOptions, "reserved" ) != NULL;
+#ifdef PUNT
+		if ( FindLaunchOptionByValue( pLaunchOptions, "load" ) )
+			useReservation = false;
+#endif
+		if ( useReservation )
 		{
 			// We are already reserved, but we still need to let the engine
 			// baseserver know how many human slots to allocate
@@ -2151,6 +2156,15 @@ CEG_NOINLINE void CServerGameDLL::ApplyGameSettings( KeyValues *pKV )
 		// Determine player slots
 		{
 			int numSlots = 1;
+#ifdef PUNT
+			const int requestedPlayers = pKV->GetInt( "map/requestedPlayers", 0 );
+			if ( FindLaunchOptionByValue( pLaunchOptions, "load" ) || FindLaunchOptionByValue( pLaunchOptions, "*sp" ) )
+				numSlots = 1;
+			else if ( requestedPlayers > 1 )
+				numSlots = MIN( requestedPlayers, MAX_PLAYERS );
+			else if ( FindLaunchOptionByValue( pLaunchOptions, "*mp" ) || !V_strnicmp( V_UnqualifiedFileName( szNewMap ), "mp_", 3 ) )
+				numSlots = 2;
+#else
 			if ( FindLaunchOptionByValue( pLaunchOptions, "*mp" ) )
 				numSlots = 2;
 			else if ( FindLaunchOptionByValue( pLaunchOptions, "*sp" ) )
@@ -2159,6 +2173,7 @@ CEG_NOINLINE void CServerGameDLL::ApplyGameSettings( KeyValues *pKV )
 				numSlots = 2;
 			else if ( cm_is_current_community_map_coop.GetBool() )
 				numSlots = 2;
+#endif
 			else
 				numSlots = 1;
 

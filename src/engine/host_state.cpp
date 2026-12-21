@@ -12,6 +12,8 @@
 #include "server.h"
 #include "sv_main.h"
 #include "host_cmd.h"
+#include "net.h"
+#include "common.h"
 #include "host.h"
 #include "screen.h"
 #include "icliententity.h"
@@ -641,6 +643,17 @@ void CHostState::State_GameShutdown()
 	saverestore->ClearSaveDir();
 #endif
 	Host_ShutdownServer();
+
+#ifndef DEDICATED
+	if ( m_nextState == HS_GAME_SHUTDOWN && !sv.IsDedicated() && !Q_stricmp( COM_GetModDirectory(), "punt" )
+		&& GetBaseLocalClient().m_nSignonState == SIGNONSTATE_NONE )
+	{
+		if ( NET_IsMultiplayer() )
+			NET_SetMutiplayer( false );
+		if ( sv.IsMultiplayer() )
+			sv.SetMaxClients( 1 );
+	}
+#endif
 
 	MapReslistGenerator().OnLevelShutdown();
 

@@ -138,6 +138,7 @@ int			NET_SendPacket ( INetChannel *chan, int sock,  const netadr_t &to, const  
 // Called periodically to maybe send any queued packets (up to 4 per frame)
 void		NET_SendQueuedPackets();
 // Start set current network configuration
+bool		NET_RequiresMultiplayer();
 void		NET_SetMutiplayer(bool multiplayer);
 // Set net_time
 void		NET_SetTime( double realtime );

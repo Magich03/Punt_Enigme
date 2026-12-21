@@ -3295,10 +3295,12 @@ void NET_Config ( void )
 	{
 		// allocate loopback buffers
 		NET_ConfigLoopbackBuffers( true );
+		net_local_adr.Clear();
+		return;
 	}
 
-	Msg( "Network: IP %s, mode %s, dedicated %s, ports %i SV / %i CL\n", 
-		net_local_adr.ToString(true), net_multiplayer?"MP":"SP", net_dedicated?"Yes":"No", 
+	Msg( "Network: IP %s, mode MP, dedicated %s, ports %i SV / %i CL\n",
+		net_local_adr.ToString(true), net_dedicated?"Yes":"No",
 		net_sockets[NS_SERVER].nPort, net_sockets[NS_CLIENT].nPort );
 }
 
@@ -3382,6 +3384,16 @@ void NET_ListenSocket( int sock, bool bListen )
 
 		netsock->bListening = true;
 	}
+}
+
+bool NET_RequiresMultiplayer()
+{
+	if ( net_dedicated )
+		return true;
+	if ( !Q_stricmp( COM_GetModDirectory(), "punt" ) )
+		return false;
+
+	return ( g_pMatchFramework->GetMatchTitle()->GetTitleSettingsFlags() & MATCHTITLE_SETTING_MULTIPLAYER ) != 0;
 }
 
 void NET_SetMutiplayer(bool multiplayer)
@@ -3653,7 +3665,7 @@ void NET_Init( bool bIsDedicated )
 
 	NET_InitParanoidMode();
 
-	NET_SetMutiplayer( !!( g_pMatchFramework->GetMatchTitle()->GetTitleSettingsFlags() & MATCHTITLE_SETTING_MULTIPLAYER ) );
+	NET_SetMutiplayer( NET_RequiresMultiplayer() );
 #endif
 }
 
@@ -3766,8 +3778,10 @@ CON_COMMAND( net_status, "Shows current network status" )
 	AUTO_LOCK_FM( s_NetChannels );
 	int numChannels = s_NetChannels.Count();
 
-	ConMsg("Net status for host %s:\n", 
-		net_local_adr.ToString(true) );
+	if ( net_multiplayer )
+		ConMsg( "Net status for host %s:\n", net_local_adr.ToString(true) );
+	else
+		ConMsg( "Net status: local loopback only\n" );
 
 	ConMsg("- Config: %s, %s, %i connections\n",
 		net_multiplayer?"Multiplayer":"Singleplayer",

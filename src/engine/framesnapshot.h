@@ -173,6 +173,14 @@ public:
 	void			BuildSnapshotList( CFrameSnapshot *pCurrentSnapshot, CFrameSnapshot *pLastSnapshot, CReferencedSnapshotList &list );
 
 private:
+	PackedEntity *LookupPackedEntity( PackedEntityHandle_t handle )
+	{
+#ifdef _WIN64
+		AUTO_LOCK_FM( m_WriteMutex );
+#endif
+		return m_PackedEntities[handle];
+	}
+
 	void					DeleteFrameSnapshot( CFrameSnapshot* pSnapshot );
 	// Non-threadsafe call, used with BuildSnapshotList which acquires the mutex
 	CFrameSnapshot			*NextSnapshot( CFrameSnapshot *pSnapshot );

@@ -1371,6 +1371,19 @@ void Host_Changelevel_f( const CCommand &args )
 		return;	
 	}
 
+	if ( !sv.IsDedicated() && !Q_stricmp( COM_GetModDirectory(), "punt" ) )
+	{
+		const bool forceMP = args.FindArg( "*mp" ) != NULL;
+		const bool forceSP = args.FindArg( "*sp" ) != NULL;
+		const bool multiplayer = forceMP || ( !forceSP && !V_strnicmp( V_UnqualifiedFileName( args[1] ), "mp_", 3 ) );
+		if ( multiplayer != sv.IsMultiplayer() )
+		{
+			const char *mapArgs[] = { "map", args[1], multiplayer ? "*mp" : "*sp" };
+			Host_Map_f( CCommand( ARRAYSIZE( mapArgs ), mapArgs ) );
+			return;
+		}
+	}
+
 	SetLaunchOptions( args );
 
 	HostState_ChangeLevelMP( args[1], args[2] );
@@ -2184,11 +2197,11 @@ CON_COMMAND( killserver, "Shutdown the server." )
 {
 	Host_Disconnect(true);
 	
-	if ( !sv.IsDedicated() )
+	if ( !sv.IsDedicated() && Q_stricmp( COM_GetModDirectory(), "punt" ) )
 	{
 		// close network sockets and reopen if multiplayer game
 		NET_SetMutiplayer( false );
-		NET_SetMutiplayer( !!( g_pMatchFramework->GetMatchTitle()->GetTitleSettingsFlags() & MATCHTITLE_SETTING_MULTIPLAYER ) );
+		NET_SetMutiplayer( NET_RequiresMultiplayer() );
 	}
 }
 

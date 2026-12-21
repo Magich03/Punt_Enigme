@@ -218,7 +218,11 @@ void CPuntBox::HitEffect( const char *pszParticle )
 
 void CPuntBox::OnPuntActivate()
 {
-	CBasePlayer *pPlayer = UTIL_PlayerByIndex( 1 );
+	OnPuntActivate( gpGlobals->maxClients == 1 ? UTIL_GetLocalPlayer() : NULL );
+}
+
+void CPuntBox::OnPuntActivate( CBasePlayer *pPlayer )
+{
 	if ( !m_bisToggled )
 	{
 		m_OnPhysGunPunt.FireOutput( pPlayer, this );

@@ -223,7 +223,7 @@ void CFrameSnapshotManager::RemoveEntityReference( PackedEntityHandle_t handle )
 {
 	Assert( handle != INVALID_PACKED_ENTITY_HANDLE );
 
-	PackedEntity *packedEntity = m_PackedEntities[ handle ];
+	PackedEntity *packedEntity = LookupPackedEntity( handle );
 
 	if ( --packedEntity->m_ReferenceCount <= 0)
 	{
@@ -250,7 +250,7 @@ void CFrameSnapshotManager::AddEntityReference( PackedEntityHandle_t handle )
 {
 	Assert( handle != INVALID_PACKED_ENTITY_HANDLE );
 
-	m_PackedEntities[ handle ]->m_ReferenceCount++;
+	LookupPackedEntity( handle )->m_ReferenceCount++;
 }
 
 void CFrameSnapshotManager::AddExplicitDelete( int iSlot )
@@ -271,7 +271,7 @@ bool CFrameSnapshotManager::ShouldForceRepack( CFrameSnapshot* pSnapshot, int en
 {
 	if ( sv_creationtickcheck.GetBool() )
 	{
-		PackedEntity *pe = m_PackedEntities[ handle ];
+		PackedEntity *pe = LookupPackedEntity( handle );
 		Assert( pe );
 		if ( pe && pe->ShouldCheckCreationTick() )
 		{
@@ -305,7 +305,7 @@ bool CFrameSnapshotManager::UsePreviouslySentPacket( CFrameSnapshot* pSnapshot,
 
 			Assert( entity < pSnapshot->m_nNumEntities );
 			pSnapshot->m_pEntities[entity].m_pPackedData = handle;
-			m_PackedEntities[handle]->m_ReferenceCount++;
+			LookupPackedEntity( handle )->m_ReferenceCount++;
 			return true;
 		}
 		else
@@ -327,7 +327,7 @@ PackedEntity* CFrameSnapshotManager::GetPreviouslySentPacket( int iEntity, int i
 		// serial number change....
 		if ( m_pSerialNumber[iEntity] == iSerialNumber )
 		{
-			return m_PackedEntities[handle];
+			return LookupPackedEntity( handle );
 		}
 		else
 		{
@@ -387,9 +387,10 @@ PackedEntity* CFrameSnapshotManager::GetPackedEntity( CFrameSnapshot* pSnapshot,
 	if ( index == INVALID_PACKED_ENTITY_HANDLE )
 		return NULL;
 
-	Assert( m_PackedEntities[index]->m_nEntityIndex == entity );
+	PackedEntity *packedEntity = LookupPackedEntity( index );
+	Assert( packedEntity->m_nEntityIndex == entity );
 
-	return m_PackedEntities[index];
+	return packedEntity;
 }
 
 

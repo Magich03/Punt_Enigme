@@ -1051,6 +1051,8 @@ bool GrabSourceMutex()
 	{
 		// don't allow more than one instance to run
 		g_hMutex = ::CreateMutex(NULL, FALSE, TEXT("hl2_singleton_mutex"));
+		if ( !g_hMutex )
+			return false;
 
 		unsigned int waitResult = ::WaitForSingleObject(g_hMutex, 0);
 
@@ -1060,6 +1062,7 @@ bool GrabSourceMutex()
 
 		// couldn't get the mutex, we must be running another instance
 		::CloseHandle(g_hMutex);
+		g_hMutex = NULL;
 
 		// If there is a VPROJECT defined, we assume you are a developer and know the risks
 		// of running multiple copies of the engine

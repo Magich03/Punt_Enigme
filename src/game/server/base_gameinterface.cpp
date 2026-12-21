@@ -13,7 +13,7 @@
 
 void CServerGameClients::GetPlayerLimits( int& minplayers, int& maxplayers, int &defaultMaxPlayers ) const
 {
-#ifdef PORTAL2
+#if defined( PORTAL2 ) && !defined( PUNT )
 	minplayers = defaultMaxPlayers = 1;
 	maxplayers = CommandLine()->FindParm( "-allowspectators" ) ? 3 : 2;
 #else

@@ -72,14 +72,16 @@ END_DATADESC()
 
 CON_COMMAND_F( give_echo, "Gives the ECHO.", FCVAR_CHEAT )
 {
-	CBasePlayer *pPlayer = UTIL_GetLocalPlayer();
+	CBasePlayer *pPlayer = UTIL_GetCommandClient();
+	if ( !pPlayer )
+		pPlayer = UTIL_GetLocalPlayerOrListenServerHost();
 	if ( pPlayer )
 		pPlayer->GiveNamedItem( "weapon_echo", 0, true );
 }
 
 static void SetPuntgunEnabled( bool bEnabled )
 {
-	CBasePlayer *pPlayer = UTIL_GetLocalPlayer();
+	CBasePlayer *pPlayer = UTIL_GetLocalPlayerOrListenServerHost();
 	CWeaponECHO *pEcho = pPlayer ? dynamic_cast< CWeaponECHO * >( pPlayer->Weapon_OwnsThisType( "weapon_echo" ) ) : NULL;
 	if ( !pEcho )
 		return;
@@ -352,6 +354,8 @@ bool CWeaponECHO::PickupObject( CBaseEntity *pEntity )
 	IPhysicsObject *pPhys = pEntity->VPhysicsGetObject();
 	CBasePlayer *pOwner = ToBasePlayer( GetOwner() );
 	if ( !pPhys || !pOwner )
+		return false;
+	if ( GameRules()->IsMultiplayer() && ( pPhys->GetGameFlags() & FVPHYSICS_PLAYER_HELD ) )
 		return false;
 
 	m_grabController.SetAngleAlignment( 0.0f );
@@ -686,7 +690,10 @@ void CWeaponECHO::PrimaryAttack()
 
 	if ( pTarget->GetPuntState() == PUNTSTATE_ACTIVATION )
 	{
-		pTarget->OnPuntActivate();
+		if ( CPuntBox *pBox = dynamic_cast<CPuntBox *>( pTarget ) )
+			pBox->OnPuntActivate( pOwner );
+		else
+			pTarget->OnPuntActivate();
 		return;
 	}
 	if ( pTarget->GetPuntState() != PUNTSTATE_NORECOIL )

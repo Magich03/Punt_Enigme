@@ -1057,7 +1057,11 @@ int CPortalMPGameRules::PlayerRelationship( CBaseEntity *pPlayer, CBaseEntity *p
 
 const char *CPortalMPGameRules::GetGameDescription( void )
 {
+#ifdef PUNT
+	return "PUNT";
+#else
 	return "Portal 2 Coop";
+#endif
 } 
 
 

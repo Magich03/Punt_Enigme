@@ -156,9 +156,16 @@ public:
 	}
 	void InputSnapToPlacementHelper( inputdata_t &data )
 	{
-		CBasePlayer *pPlayer = UTIL_GetLocalPlayer();
-		CWeaponECHO *pEcho = pPlayer ? dynamic_cast<CWeaponECHO *>( pPlayer->GetActiveWeapon() ) : NULL;
-		if ( pEcho ) pEcho->DetachObject( false );
+		for ( int i = 1; i <= gpGlobals->maxClients; ++i )
+		{
+			CBasePlayer *pPlayer = UTIL_PlayerByIndex( i );
+			CWeaponECHO *pEcho = pPlayer ? dynamic_cast<CWeaponECHO *>( pPlayer->GetActiveWeapon() ) : NULL;
+			if ( pEcho && pEcho->GetHeldObject() == this )
+			{
+				pEcho->DetachObject( false );
+				break;
+			}
+		}
 		CBaseEntity *pHelper = m_hPlacementHelper.Get();
 		if ( !pHelper ) pHelper = gEntList.FindEntityByName( NULL, m_pPlacementHelper );
 		if ( !pHelper ) return;

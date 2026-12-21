@@ -988,6 +988,40 @@ void CPortal_Player::GiveDefaultItems( void )
 //-----------------------------------------------------------------------------
 // Purpose: Sets  specific defaults.
 //-----------------------------------------------------------------------------
+#ifdef PUNT
+static void SeparatePuntSpawn( CPortal_Player *pPlayer )
+{
+	const Vector origin = pPlayer->GetAbsOrigin();
+	trace_t tr;
+	UTIL_TraceHull( origin, origin, VEC_HULL_MIN, VEC_HULL_MAX, MASK_PLAYERSOLID, pPlayer, COLLISION_GROUP_NONE, &tr );
+	if ( !tr.startsolid || !tr.m_pEnt || !tr.m_pEnt->IsPlayer() )
+		return;
+
+	CTraceFilterNoPlayers pathFilter( pPlayer, COLLISION_GROUP_PLAYER_MOVEMENT );
+	const float step = VEC_HULL_MAX.x - VEC_HULL_MIN.x + 8.0f;
+	for ( int radius = 1; radius <= 3; ++radius )
+	{
+		for ( int x = -radius; x <= radius; ++x )
+		{
+			for ( int y = -radius; y <= radius; ++y )
+			{
+				if ( abs( x ) != radius && abs( y ) != radius )
+					continue;
+				const Vector pos = origin + Vector( x * step, y * step, 0 );
+				UTIL_TraceHull( origin, pos, VEC_HULL_MIN, VEC_HULL_MAX, MASK_PLAYERSOLID, &pathFilter, &tr );
+				if ( tr.DidHit() )
+					continue;
+				UTIL_TraceHull( pos, pos - Vector( 0, 0, 32 ), VEC_HULL_MIN, VEC_HULL_MAX, MASK_PLAYERSOLID, pPlayer, COLLISION_GROUP_NONE, &tr );
+				if ( tr.startsolid || !tr.DidHit() || tr.plane.normal.z < 0.7f || ( tr.m_pEnt && tr.m_pEnt->IsPlayer() ) )
+					continue;
+				pPlayer->SetAbsOrigin( pos );
+				return;
+			}
+		}
+	}
+}
+#endif
+
 void CPortal_Player::Spawn(void)
 {
 	Precache();
@@ -1005,6 +1039,11 @@ void CPortal_Player::Spawn(void)
 	SetPlayerModel();
 
 	BaseClass::Spawn();
+
+#ifdef PUNT
+	if ( g_pGameRules->IsMultiplayer() )
+		SeparatePuntSpawn( this );
+#endif
 
 #if !defined( NO_STEAM ) && !defined( NO_STEAM_GAMECOORDINATOR )
 	// Check the make sure we have our inventory each time we spawn
@@ -1092,7 +1131,7 @@ void CPortal_Player::Spawn(void)
 	if ( GameRules() && GameRules()->IsMultiplayer() )
 	{
 		bool bIsBlue = GetTeamNumber() == TEAM_BLUE;
-		if ( IsFullyConnected() )
+		if ( IsFullyConnected() || !mp_dev_wait_for_other_player.GetBool() )
 		{
 			if ( bIsBlue )
 			{
@@ -1187,7 +1226,7 @@ void CPortal_Player::Activate( void )
 void CPortal_Player::OnFullyConnected()
 {
 	// Don't worry about waiting for the other player in dev 0
-	if ( GameRules()->IsMultiplayer() )
+	if ( GameRules()->IsMultiplayer() && mp_dev_wait_for_other_player.GetBool() )
 	{
 		// Waiting for the other player
 		m_takedamage = DAMAGE_NO;
@@ -1225,8 +1264,7 @@ void CPortal_Player::OnFullyConnected()
 	}
 	else
 	{
-		// Single player just needs to shut down the transition video
-		const char *szVideoCommand = "stopvideos_fadeout";
+		const char *szVideoCommand = GameRules()->IsMultiplayer() ? "stop_transition_videos_fadeout" : "stopvideos_fadeout";
 		char szClientCmd[256];
 		Q_snprintf( szClientCmd, sizeof(szClientCmd), "%s %f\n", szVideoCommand, 1.5f );
 		engine->ClientCommand( edict(), szClientCmd );
@@ -3891,6 +3929,14 @@ void CPortal_Player::UpdateVMGrab( CBaseEntity *pEntity )
 	if ( !pEntity )
 		return;
 
+#ifdef PUNT
+	if ( GameRules() && GameRules()->IsMultiplayer() && GetActiveWeapon() && GetActiveWeapon()->ClassMatches( "weapon_echo" ) )
+	{
+		m_bUseVMGrab = false;
+		return;
+	}
+#endif
+
 	switch( m_ForcedGrabController )
 	{
 	case FORCE_GRAB_CONTROLLER_VM:
@@ -4712,6 +4758,23 @@ CBaseEntity* CPortal_Player::EntSelectSpawnPoint( void )
 			return pSpawnLocation;
 	}
 
+#ifdef PUNT
+	CBaseEntity *arrival = NULL;
+	while ( ( arrival = gEntList.FindEntityByClassname( arrival, "point_teleport" ) ) != NULL )
+	{
+		const char *suffix = Q_strrchr( STRING( arrival->GetEntityName() ), '-' );
+		if ( suffix && !Q_stricmp( suffix, "-dev_teleporter" ) )
+			return arrival;
+	}
+
+	extern CBaseEntity *FindPlayerStart( const char *pszClassName );
+	if ( CBaseEntity *pStart = FindPlayerStart( "info_player_start" ) )
+	{
+		g_pLastSpawn = pStart;
+		return pStart;
+	}
+	return BaseClass::EntSelectSpawnPoint();
+#else
 	CBaseEntity *pSpot = NULL;
 	CBaseEntity *pLastSpawnPoint = g_pLastSpawn;
 	const char *pSpawnpointName = "info_player_start";
@@ -4777,6 +4840,7 @@ ReturnSpot:
 	//m_flSlamProtectTime = gpGlobals->curtime + 0.5;
 
 	return pSpot;
+#endif
 }
 
 

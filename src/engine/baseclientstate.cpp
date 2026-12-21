@@ -793,11 +793,10 @@ void CBaseClientState::Disconnect( bool bShowMainMenu )
 		Steam3Client().TerminateConnection( 0, 0 );
 	}
 	else
-#else
+#endif
 	{
 		Steam3Client().TerminateConnection( checkAdr.GetIP(), adr.GetPort() );
 	}
-#endif
 #endif
 
 	if ( m_NetChannel )
@@ -952,7 +951,8 @@ void CBaseClientState::CheckForResend ( bool bForceResendNow /* = false */ )
 		for ( int i = 0; i < m_Remote.Count(); ++i )
 		{
 			const Remote_t &remote = m_Remote.Get( i );
-			ConColorMsg( Color( 0, 255, 0, 255 ), "%.3f:  Sending UDP connect to %s IP %s\n", net_time, remote.m_szAlias.String(), remote.m_adrRemote.ToString() );
+			if ( NET_IsMultiplayer() )
+				ConColorMsg( Color( 0, 255, 0, 255 ), "%.3f:  Sending UDP connect to %s IP %s\n", net_time, remote.m_szAlias.String(), remote.m_adrRemote.ToString() );
 			NET_OutOfBandDelayedPrintf( m_Socket, remote.m_adrRemote, GetPrivateIPDelayMsecs() * i, payload, Q_strlen( payload ) + 1 );
 		}
 	}
@@ -1454,6 +1454,9 @@ void CBaseClientState::SetConnectionPassword( char const *pchCurrentPW )
 
 void CBaseClientState::RememberIPAddressForLobby( uint64 unLobbyID, const netadr_t &adrRemote )
 {
+	if ( !NET_IsMultiplayer() )
+		return;
+
 	ConColorMsg( Color( 0, 255, 0, 255 ), "RememberIPAddressForLobby: lobby %llx from address %s\n", unLobbyID, adrRemote.ToString() );
 
 	m_DirectConnectLobby.m_unLobbyID = unLobbyID;
@@ -2405,6 +2408,9 @@ int CBaseClientState::GetViewEntity()
 
 bool CBaseClientState::ShouldUseDirectConnectAddress( const CAddressList &list ) const
 {
+	if ( !NET_IsMultiplayer() )
+		return false;
+
 	// Expired?
 	if ( realtime > m_DirectConnectLobby.m_flEndTime )
 		return false;

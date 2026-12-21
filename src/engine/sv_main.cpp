@@ -815,6 +815,8 @@ void CGameServer::InitMaxClients( void )
 	SetMaxClients( newmaxplayers );
 }
 
+static int s_nPuntNextMapPlayers = 0;
+
 //-----------------------------------------------------------------------------
 // Purpose: Changes the maximum # of players allowed on the server.
 //  Server cannot be running when command is issued.
@@ -823,7 +825,7 @@ CON_COMMAND( maxplayers, "Change the maximum number of players allowed on this s
 {
 	if ( args.ArgC () != 2 )
 	{
-		ConMsg ("\"maxplayers\" is \"%u\"\n", sv.GetMaxClients() );
+		ConMsg ("\"maxplayers\" is \"%u\"\n", s_nPuntNextMapPlayers ? s_nPuntNextMapPlayers : sv.GetMaxClients() );
 		if ( serverGameClients )
 		{
 			int minmaxplayers = 1;
@@ -855,6 +857,13 @@ CON_COMMAND( maxplayers, "Change the maximum number of players allowed on this s
 		return;
 	}
 
+	if ( !sv.IsDedicated() && !Q_stricmp( COM_GetModDirectory(), "punt" ) )
+	{
+		int slots = clamp( Q_atoi( args[1] ), sv.m_nMinClientsLimit, sv.m_nMaxClientsLimit );
+		s_nPuntNextMapPlayers = slots > 1 ? slots : 0;
+		ConMsg( "maxplayers set to %d for the next map\n", slots );
+		return;
+	}
 	sv.SetMaxClients( Q_atoi( args[ 1 ] ) );
 }
 
@@ -2488,6 +2497,11 @@ void CGameServer::ExecGameTypeCfg( const char *mapname )
 	KeyValues::AutoDelete autodelete( pGameSettings );
 
 	pGameSettings->SetString( "map/mapname", mapname );
+	if ( s_nPuntNextMapPlayers )
+	{
+		pGameSettings->SetInt( "map/requestedPlayers", s_nPuntNextMapPlayers );
+		s_nPuntNextMapPlayers = 0;
+	}
 
 	serverGameDLL->ApplyGameSettings( pGameSettings );
 

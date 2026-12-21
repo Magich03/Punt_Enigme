@@ -5411,9 +5411,7 @@ bool Host_NewGame( char *mapName, bool loadGame, bool bBackgroundLevel, bool bSp
 	// init network mode
 	VPROF_SCOPE_BEGIN( "Host_NewGame_SpawnServer" );
 
-	NET_SetMutiplayer( sv.IsMultiplayer() );
-	if ( !sv.IsMultiplayer() )
-		NET_SetMutiplayer( ( g_pMatchFramework->GetMatchTitle()->GetTitleSettingsFlags() & MATCHTITLE_SETTING_MULTIPLAYER ) != 0 );
+	NET_SetMutiplayer( sv.IsMultiplayer() || NET_RequiresMultiplayer() );
 
 	NET_ListenSocket( sv.m_Socket, true );	// activated server TCP socket
 
